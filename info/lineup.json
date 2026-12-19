@@ -1,0 +1,9 @@
+{
+ "_help": "KR Motorsport line-up. One list per team: [number, first name, last name, class, nationality]. Number can be null until it is known.",
+ "season": 2027,
+ "teams": {
+  "oknj": [],
+  "ok": [],
+  "academy": []
+ }
+}

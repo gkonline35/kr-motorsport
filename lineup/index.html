@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script src="../assets/gate.js" data-home="../"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Line-up · KR Motorsport</title>
+<meta name="theme-color" content="#161617">
+<link rel="stylesheet" href="../assets/kr.css">
+<script src="../assets/kr.js"></script>
+<style>
+.team{margin-bottom:34px}
+.team h2{margin:0 0 12px;font-weight:800;text-transform:uppercase;letter-spacing:-.01em;font-size:22px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.team h2 span{font-weight:700;font-size:12.5px;letter-spacing:.18em;color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.dr{display:flex;align-items:center;gap:14px;padding:14px 16px;border-left:5px solid var(--c,#6b6e75)}
+.dr .no{font-weight:800;font-size:26px;font-variant-numeric:tabular-nums;min-width:52px;text-align:center;color:var(--c)}
+.dr .nm{line-height:1.2;min-width:0}
+.dr .nm b{display:block;font-weight:800;font-size:17px;text-transform:uppercase;letter-spacing:-.01em}
+.dr .nm small{color:var(--mute);font-size:13.5px}
+.dr .chip{margin-left:auto;flex:none}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap"><a class="back" href="../team/">← KR Motorsport</a></div></div>
+<main class="wrap">
+ <section class="hero"><p class="eyebrow">2027 season</p><h1>Line-up</h1><p class="lead">Our drivers, team by team.</p></section>
+ <div id="teams"><p class="empty">Loading…</p></div>
+</main>
+<footer><div class="wrap">KR MOTOR SPORT SRL · Viale Montesi 5, 35025 Cartura (PD), Italy</div></footer>
+<div class="krc" style="font-size:11px;line-height:1;color:#6b6e75;text-align:center;padding:0 16px 16px;margin-top:-6px">© <script>document.write(new Date().getFullYear())</script> KR Servizi</div>
+<script>
+(async()=>{
+ const {TEAMS,COL,esc,get}=KR;
+ let d={teams:{}};try{d=await get('../','info/lineup.json')}catch(e){}
+ const box=document.getElementById('teams');
+ const order=['oknj','ok','academy'];
+ box.innerHTML=order.map(t=>{const L=(d.teams&&d.teams[t])||[];
+  return `<section class="team"><h2>${esc(TEAMS[t].name)}<span>${L.length?L.length+(L.length>1?' drivers':' driver'):''}</span></h2>${
+   L.length?`<div class="grid">${L.map(([n,f,l,k,nat])=>`<div class="panel dr" style="--c:${COL[k]||'#6b6e75'}"><span class="no">${n??'–'}</span><span class="nm"><b>${esc(l)}</b><small>${esc(f)}${nat?' · '+esc(nat):''}</small></span>${k?`<span class="chip" style="--c:${COL[k]||'#6b6e75'}">${esc(k==='MINI 60'?'Mini 60':k==='MINI U10'?'Mini U10':k==='MINI GR3'?'Mini GR3':k)}</span>`:''}</div>`).join('')}</div>`
+   :'<div class="panel empty">Line-up coming soon.</div>'}</section>`}).join('');
+})();
+</script>
+</body>
+</html>

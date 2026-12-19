@@ -37,6 +37,7 @@
 .gt3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}.gt3 .box{display:flex;flex-direction:column;gap:6px;align-items:flex-start}.gt3 p{margin:0}
 .gt3 .k{font-weight:700;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}.gt3 .v{font-weight:800;font-size:16.5px;line-height:1.25}.gt3 .mu{color:var(--mute);font-size:14.5px}
 .gt3 .btn{margin-top:auto}.ap{display:block;width:100%;text-decoration:none;padding:7px 0;border-top:1px solid var(--line)}.ap:first-of-type{border-top:0}.ap span{font-weight:700;font-size:12px;color:var(--mute);letter-spacing:.08em}.ap small{display:block;color:var(--mute);font-size:13px}.ap:hover b{text-decoration:underline}
+.more{width:100%}.more summary{cursor:pointer;font-weight:700;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);padding:9px 0;border-top:1px solid var(--line);list-style:none}.more summary::-webkit-details-marker{display:none}.more summary::after{content:' ▾'}.more[open] summary::after{content:' ▴'}.more summary:hover{color:var(--ink)}
 @media(max-width:800px){.gt3{grid-template-columns:1fr}}.hbox{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;justify-content:space-between}.hbox p{margin:0;color:var(--mute)}.hbox b{color:var(--ink)}
 .gt{display:flex;flex-direction:column;font-size:14.5px}
 .gsec{margin-bottom:28px}
@@ -123,7 +124,8 @@
  const drvBox=!ven?`<section id="getting" class="hsec"><h2 class="sec">Getting there</h2><div class="panel box"><p class="empty" style="padding:0">Track not announced yet.</p></div></section>`:
   `<section id="getting" class="hsec"><h2 class="sec">Getting there</h2><div class="gt3">
    <div class="panel box"><p class="k">Track</p><p class="v">${esc(ven)}</p>${pl?`<p class="mu">${esc(pl[0])}</p>`:''}<a class="btn sm" href="${mapsDir(ven)}" target="_blank" rel="noopener">Directions ↗</a></div>
-   <div class="panel box"><p class="k">Closest airports</p>${pl?pl[1].map(([n,code,km])=>`<a class="ap" href="${mapsDir(ven,n+' Airport '+code)}" target="_blank" rel="noopener"><b>${esc(n)}</b> <span>${code}</span><small>about ${km} km · route ↗</small></a>`).join(''):`<p class="mu">Not known yet.</p>`}</div>
+   <div class="panel box"><p class="k">Airports within 350 km</p>${pl?(()=>{const ap=([n,code,km])=>`<a class="ap" href="${mapsDir(ven,n.replace(/ \(\w+\)$/,'')+' Airport '+code)}" target="_blank" rel="noopener"><b>${esc(n)}</b> <span>${code}</span><small>about ${km} km · route ↗</small></a>`;
+     const L=pl[1];return L.slice(0,5).map(ap).join('')+(L.length>5?`<details class="more"><summary>Show all ${L.length} airports within 350 km</summary>${L.slice(5).map(ap).join('')}</details>`:'')})():`<p class="mu">Not known yet.</p>`}</div>
    <div class="panel box"><p class="k">Hotels nearby</p><p class="mu">Hotels close to the track on Google Maps, with prices and reviews.</p><a class="btn sm" href="${hotelsNear(c)}" target="_blank" rel="noopener">Find hotels ↗</a></div>
   </div></section>`;
  const pad=n=>String(n).padStart(2,'0');
