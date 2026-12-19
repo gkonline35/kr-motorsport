@@ -572,10 +572,10 @@
    "file": null
   },
   {
-   "id": "2027-cotfa-sarno-sarno",
-   "series": "cotfa",
-   "name": "Champions of the Future Academy",
-   "round": "",
+   "id": "2027-cotf-sarno-oknj",
+   "series": "cotf",
+   "name": "Champions of the Future",
+   "round": "OK-N & OK-NJ",
    "track": "Sarno",
    "start": "2027-08-19",
    "end": "2027-08-21",
@@ -584,7 +584,7 @@
     "OKN",
     "OKNJ"
    ],
-   "source": "https://www.championskartingacademy.com/",
+   "source": "https://www.championskarting.com/",
    "file": null
   },
   {
