@@ -47,7 +47,7 @@ h1::after{content:"";position:absolute;left:0;bottom:0;width:96px;height:5px;bac
 .tag{margin:18px 0 0;color:var(--mute);font-size:clamp(17px,2vw,21px)}
 
 /* menu */
-.menu{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;padding-bottom:56px}
+.menu{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;padding-bottom:40px}
 .tile{grid-column:span 2;position:relative;display:flex;flex-direction:column;gap:10px;min-height:190px;padding:22px 22px 20px;
  background:var(--panel);border:1px solid var(--line);border-radius:2px;text-decoration:none;overflow:hidden;
  transition:border-color .15s,background .15s,transform .15s}
@@ -78,6 +78,7 @@ footer a{text-decoration:none;border-bottom:1px solid var(--line)}
 footer a:hover{color:var(--ink)}
 footer .r{margin-left:auto}
 
+.news{margin:0 0 8px}.news ul{list-style:none;margin:0;padding:0}.news li{display:grid;grid-template-columns:78px minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:15px}.news li:first-child{border-top:0}.news time{font-weight:700;font-size:12.5px;letter-spacing:.06em;color:var(--mute);padding-top:2px;font-variant-numeric:tabular-nums}.news a{text-decoration:none}.news a:hover{text-decoration:underline}.news .nw{display:inline-block;font-weight:800;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#161617;background:var(--kr-orange);padding:1px 6px;border-radius:2px;margin-right:6px;vertical-align:1px}
 .tile.w3{grid-column:span 3}
 .tile.lv::before{background:var(--kr-stripe)}
 .ne{font-size:14px;border-left:3px solid var(--kr-orange);padding-left:10px;display:flex;flex-direction:column;gap:2px}
@@ -86,7 +87,11 @@ footer .r{margin-left:auto}
 .ne .wh{color:var(--mute)}
 .ne .cd{font-weight:800;font-size:22px;font-variant-numeric:tabular-nums;margin-top:4px}
 .ne .cd small{font-size:.55em;color:var(--mute);margin:0 .1em}
-.ne.big{margin-top:30px;padding:2px 0 2px 16px;border-left-width:4px;max-width:720px}
+.nes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 28px;margin-top:30px}
+.ne.big{padding:2px 0 2px 16px;border-left-width:4px;min-width:0}
+.ne .tm{font-weight:800;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);margin-bottom:4px}
+.ne.big[data-team=oknj]{border-left-color:var(--oknj)}.ne.big[data-team=ok]{border-left-color:var(--ok)}
+@media(max-width:700px){.nes{grid-template-columns:1fr}}
 .ne.big b{font-size:12.5px;letter-spacing:.22em}
 .ne.big .ev{font-weight:800;font-size:clamp(20px,2.6vw,28px);line-height:1.15;margin-top:4px}
 .ne.big .wh{font-size:15px}
@@ -117,7 +122,10 @@ footer .r{margin-left:auto}
  <section class="hero">
   <p class="eyebrow" style="font-weight:700;font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--kr-orange);margin:0 0 12px">KR Motorsport</p>
   <h1>Team</h1>
-  <div class="ne big" id="next" aria-live="polite"><b>Next event</b><span class="wh">Loading…</span></div>
+  <div class="nes">
+   <div class="ne big" data-team="oknj" aria-live="polite"><b>Next event</b><span class="wh">Loading…</span></div>
+   <div class="ne big" data-team="ok" aria-live="polite"><b>Next event</b><span class="wh">Loading…</span></div>
+  </div>
  </section>
 
  <nav class="menu" aria-label="Main menu">
@@ -135,15 +143,8 @@ footer .r{margin-left:auto}
    <div class="foot"><span class="go">Open calendar →</span></div>
   </a>
 
-  <a class="tile" href="../lineup/" style="--c:#e10600">
-   <span class="n">03</span>
-   <h2>Line-up</h2>
-   <p>Our 2027 drivers, team by team.</p>
-   <div class="foot"><span class="go">Open →</span></div>
-  </a>
-
   <a class="tile" href="../races/?team=oknj" style="--c:var(--oknj)">
-   <span class="n">04</span>
+   <span class="n">03</span>
    <h2>OKNJ &amp; Mini Team</h2>
    <p>WSK, ACI Italian Championship and the Trofeos.</p>
    <p class="nxr" data-team="oknj"></p>
@@ -151,7 +152,7 @@ footer .r{margin-left:auto}
   </a>
 
   <a class="tile" href="../races/?team=ok" style="--c:var(--ok)">
-   <span class="n">05</span>
+   <span class="n">04</span>
    <h2>OK &amp; OKJ Team</h2>
    <p>FIA Karting, Champions of the Future and the Winter Series.</p>
    <p class="nxr" data-team="ok"></p>
@@ -159,11 +160,18 @@ footer .r{margin-left:auto}
   </a>
 
   <a class="tile" href="../races/?team=academy" style="--c:#2846e0">
-   <span class="n">06</span>
+   <span class="n">05</span>
    <h2>Academy Team</h2>
    <p>Champions of the Future Academy races.</p>
    <p class="nxr" data-team="academy"></p>
-   <div class="foot"><span class="chip" style="--c:#e10600">OKN</span><span class="chip" style="--c:var(--oknj)">OKNJ</span><span class="chip" style="--c:var(--mini)">Mini 60</span><span class="go">All races →</span></div>
+   <div class="foot"><span class="chip" style="--c:#e10600">OKN</span><span class="chip" style="--c:var(--oknj)">OKNJ</span><span class="go">All races →</span></div>
+  </a>
+
+  <a class="tile" href="../lineup/" style="--c:#e10600">
+   <span class="n">06</span>
+   <h2>Line-up</h2>
+   <p>Our 2027 drivers, team by team.</p>
+   <div class="foot"><span class="go">Open →</span></div>
   </a>
 
   <a class="tile w3" href="../spare/" style="--c:var(--kr-yellow)">
@@ -180,11 +188,11 @@ footer .r{margin-left:auto}
    <div class="foot"><span class="go">Open KR Live →</span></div>
   </a>
 
-  <a class="tile w3" href="#" aria-disabled="true" style="--c:var(--kr-blue)">
+  <a class="tile w3" href="../restricted/" style="--c:var(--kr-blue)">
    <span class="n">09</span>
    <h2><svg class="lock" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="1"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> KR Restricted</h2>
-   <p>Staff only.</p>
-   <div class="foot"><span class="soon">Menu coming soon</span></div>
+   <p>Staff only. Extra code needed.</p>
+   <div class="foot"><span class="go">Open →</span></div>
   </a>
 
   <a class="tile w3" href="../invoice/" style="--c:var(--ink)">
@@ -194,6 +202,7 @@ footer .r{margin-left:auto}
    <div class="foot"><span class="go">Open →</span></div>
   </a>
  </nav>
+ <section class="news" style="padding:0 0 50px"><h2 style="margin:0 0 12px;font-weight:700;font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--mute)">What's new</h2><div class="panel" style="padding:6px 20px;background:var(--panel);border:1px solid var(--line);border-radius:2px"><ul id="news"></ul></div></section>
 </main>
 
 <footer><div class="wrap">
@@ -220,20 +229,22 @@ document.querySelectorAll('a[aria-disabled="true"]').forEach(a=>a.addEventListen
  }catch(e){}
  const TST=window.KR?await KR.tests('../'):[];
  // every 30 s: the event on now shows as live; once it is over the next one takes its place
+ const TNAME={oknj:'OKNJ & Mini',ok:'OK & OKJ'};
  const draw=()=>{
   const today=dayNow(),cal=all.filter(c=>c.end>=today),cal2=cal.concat(TST.filter(t=>t.end>=today)).sort(KR.byDate);
-  if(!cal.length){box.innerHTML='<b>Next event</b><span class="wh">Calendar not available</span>';return}
-  const now=cal2.filter(c=>c.start<=today),ev=now[0]||cal2[0],live=!!now.length;
-  let cd='';
-  if(!live){let s=Math.max(0,Math.floor((Date.parse(ev.start+'T08:00:00+01:00')-Date.now())/1000));
-   const d=Math.floor(s/86400);s%=86400;cd=`<span class="cd">${d}<small>d</small> ${pad(Math.floor(s/3600))}<small>h</small> ${pad(Math.floor(s%3600/60))}<small>m</small></span>`}
-  const more=now.slice(1);
-  box.innerHTML=`<b>${live?'<span class="pulse"></span>'+(ev.test?'Testing now':'Live now'):(ev.test?'Next test':'Next event')}</b>
-   <span class="ev">${ev.test?'<span class="tb">Test</span>'+esc(ev.name==='Test'?ev.track:ev.name+' · '+ev.track):esc(ev.name)+(ev.round?' · '+esc(ev.round):'')}</span>
-   <span class="wh">${dm(ev.start)}–${dm(ev.end)}${ev.test&&ev.name==='Test'?'':' · '+esc(ev.track)}</span>${cd}
-   ${more.length?`<span class="wh">Also live: ${more.map(a=>esc(a.name.replace(/ Series$/,''))+' · '+esc(a.track)).join(', ')}</span>`:''}
-   <span class="qb"><a href="../race/?id=${encodeURIComponent(ev.id)}#rooming">Rooming list</a><a href="../race/?id=${encodeURIComponent(ev.id)}#travel">Travel plan</a></span>`;
-  box.classList.toggle('on',live);
+  // one box per team: its next race or test (or the one on now)
+  document.querySelectorAll('.nes .ne').forEach(box=>{const t=box.dataset.team;
+   const L=cal2.filter(c=>KR.teamOf(c,t));
+   if(!L.length){box.innerHTML=`<span class="tm">${TNAME[t]}</span><b>Next event</b><span class="wh">Nothing planned</span>`;box.classList.remove('on');return}
+   const now=L.filter(c=>c.start<=today),ev=now[0]||L[0],live=!!now.length;
+   let cd='';
+   if(!live){let s=Math.max(0,Math.floor((Date.parse(ev.start+'T08:00:00+01:00')-Date.now())/1000));
+    const d=Math.floor(s/86400);s%=86400;cd=`<span class="cd">${d}<small>d</small> ${pad(Math.floor(s/3600))}<small>h</small> ${pad(Math.floor(s%3600/60))}<small>m</small></span>`}
+   box.innerHTML=`<span class="tm">${TNAME[t]}</span><b>${live?'<span class="pulse"></span>'+(ev.test?'Testing now':'Live now'):(ev.test?'Next test':'Next race')}</b>
+    <span class="ev">${ev.test?'<span class="tb">Test</span>'+esc(ev.name==='Test'?ev.track:ev.name+' · '+ev.track):esc(ev.name)+(ev.round?' · '+esc(ev.round):'')}</span>
+    <span class="wh">${dm(ev.start)}–${dm(ev.end)}${ev.test&&ev.name==='Test'?'':' · '+esc(ev.track)}</span>${cd}
+    <span class="qb"><a href="../race/?id=${encodeURIComponent(ev.id)}#rooming">Rooming list</a><a href="../race/?id=${encodeURIComponent(ev.id)}#travel">Travel plan</a></span>`;
+   box.classList.toggle('on',live)});
   // next race on each team tile, shown as live while it is on
   document.querySelectorAll('.nxr').forEach(el=>{const t=el.dataset.team;
    const n=cal.find(c=>window.KR&&KR.teamOf(c,t));if(!n){el.innerHTML='';return}
@@ -242,6 +253,16 @@ document.querySelectorAll('a[aria-disabled="true"]').forEach(a=>a.addEventListen
  };
  draw();setInterval(draw,30000);
 })();
+</script>
+
+<script>
+// What's new: the newest 5 updates from info/news.json
+(async()=>{const box=document.getElementById('news');if(!box)return;let N=[];
+ try{N=((await KR.get('../','info/news.json')).news||[]).map((n,i)=>Object.assign({i},n)).sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:a.i-b.i).slice(0,5)}catch(e){}
+ if(!N.length){box.closest('section').hidden=true;return}
+ const today=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Rome'}).format(Date.now());
+ const fresh=d=>(Date.parse(today)-Date.parse(d))/864e5<=3;
+ box.innerHTML=N.map(n=>`<li><time>${KR.fmt(n.date,{day:'numeric',month:'short'})}</time><span>${fresh(n.date)?'<span class="nw">New</span>':''}${n.link?`<a href="${'../'+KR.esc(n.link)}">${KR.esc(n.text)} →</a>`:KR.esc(n.text)}</span></li>`).join('')})();
 </script>
 </body>
 </html>

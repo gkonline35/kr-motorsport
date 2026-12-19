@@ -34,7 +34,7 @@
  const {TEAMS,COL,esc,get}=KR;
  let d={teams:{}};try{d=await get('../','info/lineup.json')}catch(e){}
  const box=document.getElementById('teams');
- const order=['oknj','ok','academy'];
+ const order=['oknj','ok'];
  box.innerHTML=order.map(t=>{const L=(d.teams&&d.teams[t])||[];
   return `<section class="team"><h2>${esc(TEAMS[t].name)}<span>${L.length?L.length+(L.length>1?' drivers':' driver'):''}</span></h2>${
    L.length?`<div class="grid">${L.map(([n,f,l,k,nat])=>`<div class="panel dr" style="--c:${COL[k]||'#6b6e75'}"><span class="no">${n??'–'}</span><span class="nm"><b>${esc(l)}</b><small>${esc(f)}${nat?' · '+esc(nat):''}</small></span>${k?`<span class="chip" style="--c:${COL[k]||'#6b6e75'}">${esc(k==='MINI 60'?'Mini 60':k==='MINI U10'?'Mini U10':k==='MINI GR3'?'Mini GR3':k)}</span>`:''}</div>`).join('')}</div>`

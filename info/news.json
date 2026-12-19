@@ -1,0 +1,25 @@
+{
+ "_help": "What's new on the site, newest first. date (YYYY-MM-DD), text, optional link (path from the site root, e.g. race/?id=2027-wsk-sms-r1-la-conca). The newest 5 are shown.",
+ "news": [
+  {
+   "date": "2026-12-19",
+   "text": "New homepage, next event per team, KR Restricted area in the Team menu",
+   "link": "team/"
+  },
+  {
+   "date": "2026-12-19",
+   "text": "Line-up and Session Report in the Team menu",
+   "link": "team/"
+  },
+  {
+   "date": "2026-12-19",
+   "text": "Driver area with race pages, groups, airports and hotels nearby",
+   "link": "driver/"
+  },
+  {
+   "date": "2026-12-19",
+   "text": "2027 calendar and tests online",
+   "link": "calendar/"
+  }
+ ]
+}

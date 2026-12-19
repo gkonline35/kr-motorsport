@@ -20,13 +20,16 @@
 .bar nav a:hover{border-color:var(--ink)}
 .bar nav a.fill{background:var(--ink);color:#161617;border-color:var(--ink)}
 /* hero */
-.wrap.hero{padding:72px 24px 56px;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:40px;align-items:end}
+.wrap.hero{padding:72px 24px 56px}
 .hero h1{font-size:clamp(46px,6vw,88px)}
 .hero .lead{font-size:clamp(18px,2vw,22px)}
 blockquote{margin:28px 0 0;padding:0 0 0 18px;border-left:4px solid var(--kr-red);font-weight:800;font-size:clamp(20px,2.4vw,28px);line-height:1.15;text-transform:uppercase;letter-spacing:-.01em}
 blockquote cite{display:block;margin-top:8px;font-style:normal;font-weight:700;font-size:12.5px;letter-spacing:.18em;color:var(--mute)}
 .nextbox{padding:22px 22px 20px;position:relative;overflow:hidden;display:flex;flex-direction:column;gap:4px}
+.nes2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .nextbox::before{content:"";position:absolute;left:0;top:0;right:0;height:5px;background:var(--kr-stripe)}
+.nextbox[data-team=oknj]::before{background:#ff8a00}.nextbox[data-team=ok]::before{background:#1e6fff}.nextbox.on::before{background:var(--green)!important}
+.nextbox .tm{font-weight:800;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);margin-bottom:6px}
 .nextbox .lbl{font-weight:700;font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--kr-orange)}
 .nextbox .ev{font-weight:800;font-size:clamp(20px,2.2vw,26px);line-height:1.15;margin-top:6px}
 .nextbox .wh{color:var(--mute)}
@@ -66,12 +69,13 @@ section.blk{padding:44px 0;border-top:1px solid var(--line)}
 .contact p{margin:0}
 .contact a{text-decoration:none;border-bottom:1px solid var(--line)}
 .contact a:hover{border-color:var(--ink)}
+.news{margin-bottom:8px}.wrap.news{margin:0 auto}.news ul{list-style:none;margin:0;padding:0}.news li{display:grid;grid-template-columns:78px minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:15px}.news li:first-child{border-top:0}.news time{font-weight:700;font-size:12.5px;letter-spacing:.06em;color:var(--mute);padding-top:2px;font-variant-numeric:tabular-nums}.news a{text-decoration:none}.news a:hover{text-decoration:underline}.news .nw{display:inline-block;font-weight:800;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#161617;background:var(--kr-orange);padding:1px 6px;border-radius:2px;margin-right:6px;vertical-align:1px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px}
 footer a{text-decoration:none;color:var(--mute)}footer a:hover{color:var(--ink)}
 footer .r{margin-left:auto}
-@media(max-width:960px){.wrap.hero{grid-template-columns:1fr;align-items:start}.nextbox{max-width:520px}.up{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:960px){.up{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){.bar img{height:28px}.bar .sep{display:none}.bar .wrap{gap:12px;padding-top:24px}.bar nav a{padding:0 12px;font-size:11.5px}
- .wrap.hero{padding:44px 16px 40px}.hero h1{font-size:clamp(40px,12vw,60px)}.pick,.up,.contact{grid-template-columns:1fr}.pick a{min-height:170px}footer .r{margin-left:0}}
+ .wrap.hero{padding:44px 16px 40px}.nes2{grid-template-columns:1fr}.hero h1{font-size:clamp(40px,12vw,60px)}.pick,.up,.contact{grid-template-columns:1fr}.pick a{min-height:170px}footer .r{margin-left:0}}
 @media(max-width:560px){.bar .wrap{flex-wrap:wrap;row-gap:14px}.bar img{height:30px}.bar .sep{display:block;height:26px}.bar nav{margin-left:0;width:100%}.bar nav a{flex:1;justify-content:center}}
 @media(prefers-reduced-motion:reduce){.pick a{transition:none}.pick a:hover{transform:none}.pulse{animation:none}}
 </style>
@@ -81,7 +85,6 @@ footer .r{margin-left:auto}
  <img src="img/logo-korus.png" alt="Korus Motorsport Group">
  <span class="sep" aria-hidden="true"></span>
  <img src="img/logo-kr-global.png" alt="KR Global Motorsport Company">
- <nav aria-label="Access"><a href="driver/">Driver</a><a class="fill" href="team/">Team</a></nav>
 </div></header>
 
 <main>
@@ -91,7 +94,6 @@ footer .r{margin-left:auto}
    <p class="lead">The race team of Kart Republic</p>
    <blockquote>“We are republic, we are one.”<cite>Dino Chiesa</cite></blockquote>
   </div>
-  <div class="panel nextbox" id="next" aria-live="polite"><span class="lbl">Next event</span><span class="wh">Loading…</span></div>
  </div>
 
  <section class="blk"><div class="wrap">
@@ -110,6 +112,19 @@ footer .r{margin-left:auto}
     <span class="go">Enter →</span>
    </a>
   </nav>
+ </div></section>
+
+ <section class="blk"><div class="wrap news">
+  <h2>What's new</h2>
+  <div class="panel" style="padding:6px 20px"><ul id="news"></ul></div>
+ </div></section>
+
+ <section class="blk"><div class="wrap">
+  <h2>Next events</h2>
+  <div class="nes2">
+   <div class="panel nextbox" data-team="oknj" aria-live="polite"><span class="tm">OKNJ &amp; Mini</span><span class="lbl">Next event</span><span class="wh">Loading…</span></div>
+   <div class="panel nextbox" data-team="ok" aria-live="polite"><span class="tm">OK &amp; OKJ</span><span class="lbl">Next event</span><span class="wh">Loading…</span></div>
+  </div>
  </div></section>
 
  <section class="blk"><div class="wrap">
@@ -139,21 +154,22 @@ footer .r{margin-left:auto}
  let all=[];try{all=((await get('','live/data/calendar.json')).events||[]).sort((a,b)=>a.start<b.start?-1:a.start>b.start?1:0)}catch(e){}
  let tests=[];try{tests=(await get('','info/tests.json')).tests||[]}catch(e){}
  const TST=await KR.tests('');
- const box=document.getElementById('next'),up=document.getElementById('up');
+ const up=document.getElementById('up');
  const draw=()=>{
   const today=dayNow(),cal=all.filter(c=>c.end>=today),cal2=cal.concat(TST.filter(t=>t.end>=today)).sort(KR.byDate);
-  if(!cal.length){box.innerHTML='<span class="lbl">Next event</span><span class="wh">Calendar not available</span>';up.innerHTML='';return}
-  const now=cal2.filter(c=>c.start<=today),ev=now[0]||cal2[0],live=!!now.length;
-  let cd='';
-  if(!live){let s=Math.max(0,Math.floor((Date.parse(ev.start+'T08:00:00+01:00')-Date.now())/1000));const d=Math.floor(s/86400);s%=86400;
-   cd=`<span class="cd">${d}<small>d</small> ${pad(Math.floor(s/3600))}<small>h</small> ${pad(Math.floor(s%3600/60))}<small>m</small></span>`}
-  box.classList.toggle('on',live);
-  box.innerHTML=`<span class="lbl">${live?'<span class="pulse"></span>'+(ev.test?'Testing now':'Live now'):(ev.test?'Next test':'Next event')}</span>
-   <span class="ev">${ev.test?'<span class="tb">Test</span>'+esc(ev.name==='Test'?ev.track:ev.name+' · '+ev.track):esc(ev.name)+(ev.round?' · '+esc(ev.round):'')}</span>
-   <span class="wh">${range(ev.start,ev.end)}${ev.test&&ev.name==='Test'?'':' · '+esc(ev.track)}</span>${cd}`;
+  const shown=[];
+  // one box per team: its next race or test, or the one on now
+  document.querySelectorAll('.nes2 .nextbox').forEach(box=>{const t=box.dataset.team,tm=box.querySelector('.tm').outerHTML;
+   const L=cal2.filter(c=>KR.teamOf(c,t));
+   if(!L.length){box.innerHTML=tm+'<span class="lbl">Next event</span><span class="wh">Nothing planned</span>';box.classList.remove('on');return}
+   const now=L.filter(c=>c.start<=today),ev=now[0]||L[0],live=!!now.length;shown.push(ev.id);
+   box.classList.toggle('on',live);
+   box.innerHTML=tm+`<span class="lbl">${live?'<span class="pulse"></span>'+(ev.test?'Testing now':'Live now'):(ev.test?'Next test':'Next race')}</span>
+    <span class="ev">${ev.test?'<span class="tb">Test</span>'+esc(ev.name==='Test'?ev.track:ev.name+' · '+ev.track):esc(ev.name)+(ev.round?' · '+esc(ev.round):'')}</span>
+    <span class="wh">${range(ev.start,ev.end)}${ev.test&&ev.name==='Test'?'':' · '+esc(ev.track)}</span>`});
   // races and tests together, in date order
   const T=tests.filter(t=>t.end>=today).map(t=>Object.assign({test:true},t));
-  const L=cal.concat(T).filter(c=>c.id!==ev.id).sort((a,b)=>a.start<b.start?-1:a.start>b.start?1:0).slice(0,8);
+  const L=cal.concat(T).filter(c=>!shown.includes(c.id)).sort((a,b)=>a.start<b.start?-1:a.start>b.start?1:0).slice(0,8);
   const tchips=t=>t.classes.map(k=>`<span class="chip" style="--c:${k==='MINI'?'#e64980':(KR.COL[k]||'#6b6e75')}">${k==='MINI'?'Mini':k}</span>`).join('');
   up.innerHTML=L.map(c=>c.test?`<div class="panel r t" style="--s:#fdc619">
    <span class="d">${range(c.start,c.end)}</span><span class="n"><span class="tb">Test</span>${c.name!=='Test'?esc(c.name):''}</span><span class="m">${esc(c.track)}</span>
@@ -163,6 +179,16 @@ footer .r{margin-left:auto}
  };
  draw();setInterval(draw,30000);
 })();
+</script>
+
+<script>
+// What's new: the newest 5 updates from info/news.json
+(async()=>{const box=document.getElementById('news');if(!box)return;let N=[];
+ try{N=((await KR.get('','info/news.json')).news||[]).map((n,i)=>Object.assign({i},n)).sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:a.i-b.i).slice(0,5)}catch(e){}
+ if(!N.length){box.closest('section').hidden=true;return}
+ const today=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Rome'}).format(Date.now());
+ const fresh=d=>(Date.parse(today)-Date.parse(d))/864e5<=3;
+ box.innerHTML=N.map(n=>`<li><time>${KR.fmt(n.date,{day:'numeric',month:'short'})}</time><span>${fresh(n.date)?'<span class="nw">New</span>':''}${n.link?`<a href="${''+KR.esc(n.link)}">${KR.esc(n.text)} →</a>`:KR.esc(n.text)}</span></li>`).join('')})();
 </script>
 </body>
 </html>

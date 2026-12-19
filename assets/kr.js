@@ -3,8 +3,8 @@ window.KR=(()=>{
  const TEAMS={
   oknj:{name:'OKNJ & Mini Team',lead:'WSK Super Master, WSK Open, WSK Final Cup, ACI Italian Championship and the Trofeos.',
    classes:['OKN','OKNJ','MINI U10','MINI GR3'],not:['cotfa']},
-  academy:{name:'Academy Team',lead:'Champions of the Future Academy: Mini 60, OK-N Junior and OK-N.',
-   classes:['OKN','OKNJ','MINI 60'],only:['cotfa']},
+  academy:{name:'Academy Team',lead:'Champions of the Future Academy: OK-N and OK-N Junior.',
+   classes:['OKN','OKNJ'],only:['cotfa']},
   ok:{name:'OK & OKJ Team',lead:'FIA Karting, Champions of the Future and the Winter Series.',classes:['OK','OKJ']}};
  const COL={OKN:'#e10600',OKNJ:'#ff8a00',OK:'#1e6fff',OKJ:'#12b886','MINI U10':'#e64980','MINI GR3':'#9c36b5','MINI 60':'#e64980',KZ2:'#6b6e75'};
  // colour of each championship, as in the team calendar

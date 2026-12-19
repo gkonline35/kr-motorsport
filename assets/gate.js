@@ -1,11 +1,15 @@
 // Team passcode. Keeps the Team pages closed until the passcode is typed once on a device.
 // Note: this is a lock on the pages, not real security. The files are still on a public website.
 (()=>{
- const KEY='kr-team-pass',DAYS=30;
- const HASH='fdc422fd'; // hash of the current passcode (see h() below)
+ const ds=(document.currentScript&&document.currentScript.dataset)||{};
+ // A page can use its own lock: data-key, data-hash, data-title, data-label, data-session ("1" = ask again in each new browser session)
+ const KEY=ds.key||'kr-team-pass',DAYS=30;
+ const HASH=ds.hash||'fdc422fd'; // hash of the passcode (see h() below); fdc422fd = 1234
+ const TITLE=ds.title||'Team',LABEL=ds.label||'Enter the team passcode';
+ const store=ds.session==='1'?sessionStorage:localStorage;
  const h=s=>{let x=0x811c9dc5;for(const c of String(s)){x^=c.charCodeAt(0);x=Math.imul(x,0x01000193)>>>0}return x.toString(16).padStart(8,'0')};
  if(new URLSearchParams(location.search).get('mode')==='driver'&&/\/(races|race)\//.test(location.pathname))return;
- let ok=false;try{const v=JSON.parse(localStorage.getItem(KEY)||'null');ok=v&&v.h===HASH&&Date.now()<v.until}catch(e){}
+ let ok=false;try{const v=JSON.parse(store.getItem(KEY)||'null');ok=v&&v.h===HASH&&Date.now()<v.until}catch(e){}
  if(ok)return;
  const root=document.documentElement;root.classList.add('kr-locked');
  const st=document.createElement('style');
@@ -25,18 +29,18 @@
 #krGate a:hover{color:#f4f4f2}
 #krGate.shake form{animation:krs .35s}@keyframes krs{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}`;
  document.head.appendChild(st);
- const home=(document.currentScript&&document.currentScript.dataset.home)||'../';
+ const home=ds.home||'../',back=ds.back||'← Home';
  const build=()=>{
   const g=document.createElement('div');g.id='krGate';
-  g.innerHTML=`<form autocomplete="off"><p class="e">KR Motorsport</p><h1>Team</h1>
-   <label for="krPass">Enter the team passcode</label>
+  g.innerHTML=`<form autocomplete="off"><p class="e">KR Motorsport</p><h1>${TITLE}</h1>
+   <label for="krPass">${LABEL}</label>
    <input id="krPass" type="password" inputmode="numeric" autocomplete="off" aria-describedby="krErr">
    <p class="err" id="krErr" role="alert"></p>
-   <button type="submit">Enter</button><a href="${home}">← Home</a></form>`;
+   <button type="submit">Enter</button><a href="${home}">${back}</a></form>`;
   document.body.appendChild(g);
   const inp=g.querySelector('input');inp.focus();
   g.querySelector('form').addEventListener('submit',e=>{e.preventDefault();
-   if(h(inp.value.trim())===HASH){try{localStorage.setItem(KEY,JSON.stringify({h:HASH,until:Date.now()+DAYS*864e5}))}catch(x){}
+   if(h(inp.value.trim())===HASH){try{store.setItem(KEY,JSON.stringify({h:HASH,until:Date.now()+DAYS*864e5}))}catch(x){}
     root.classList.remove('kr-locked');g.remove();window.dispatchEvent(new Event('resize'))}
    else{g.querySelector('#krErr').textContent='Wrong passcode';inp.value='';g.classList.remove('shake');void g.offsetWidth;g.classList.add('shake');inp.focus()}});
  };
