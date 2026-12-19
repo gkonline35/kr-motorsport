@@ -4,6 +4,7 @@
  const KEY='kr-team-pass',DAYS=30;
  const HASH='fdc422fd'; // hash of the current passcode (see h() below)
  const h=s=>{let x=0x811c9dc5;for(const c of String(s)){x^=c.charCodeAt(0);x=Math.imul(x,0x01000193)>>>0}return x.toString(16).padStart(8,'0')};
+ if(new URLSearchParams(location.search).get('mode')==='driver'&&/\/(races|race)\//.test(location.pathname))return;
  let ok=false;try{const v=JSON.parse(localStorage.getItem(KEY)||'null');ok=v&&v.h===HASH&&Date.now()<v.until}catch(e){}
  if(ok)return;
  const root=document.documentElement;root.classList.add('kr-locked');

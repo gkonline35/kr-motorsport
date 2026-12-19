@@ -33,6 +33,11 @@
 .also a:hover{color:#fff}
 .also small{display:block;color:var(--mute)}
 .side{display:flex;flex-direction:column;gap:22px}
+.hsec{margin-bottom:28px}
+.gt3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}.gt3 .box{display:flex;flex-direction:column;gap:6px;align-items:flex-start}.gt3 p{margin:0}
+.gt3 .k{font-weight:700;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}.gt3 .v{font-weight:800;font-size:16.5px;line-height:1.25}.gt3 .mu{color:var(--mute);font-size:14.5px}
+.gt3 .btn{margin-top:auto}.ap{display:block;width:100%;text-decoration:none;padding:7px 0;border-top:1px solid var(--line)}.ap:first-of-type{border-top:0}.ap span{font-weight:700;font-size:12px;color:var(--mute);letter-spacing:.08em}.ap small{display:block;color:var(--mute);font-size:13px}.ap:hover b{text-decoration:underline}
+@media(max-width:800px){.gt3{grid-template-columns:1fr}}.hbox{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;justify-content:space-between}.hbox p{margin:0;color:var(--mute)}.hbox b{color:var(--ink)}
 .gt{display:flex;flex-direction:column;font-size:14.5px}
 .gsec{margin-bottom:28px}
 .gh,.gr{display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));gap:8px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
@@ -58,10 +63,12 @@
 <div class="krc" style="font-size:11px;line-height:1;color:#6b6e75;text-align:center;padding:0 16px 16px;margin-top:-6px">© <script>document.write(new Date().getFullYear())</script> KR Servizi</div>
 <script>
 (async()=>{
- const {TEAMS,COL,SER,esc,get,fmt,range,status,title,chips,tests}=KR;
+ const {TEAMS,COL,SER,esc,get,fmt,range,status,title,chips,tests,hotelsNear,venueOf,placeOf,mapsDir}=KR;
  const qs=new URLSearchParams(location.search),id=qs.get('id'),team=TEAMS[qs.get('team')]?qs.get('team'):null;
  const only=team?TEAMS[team].classes:null;
- if(team){const b=document.getElementById('back');b.href='../races/?team='+team;b.textContent='← '+TEAMS[team].name}
+ const DRV=qs.get('mode')==='driver';
+ if(team){const b=document.getElementById('back');b.href='../races/?team='+team+(DRV?'&mode=driver':'');b.textContent='← '+(DRV?TEAMS[team].name.replace(/ Team$/,''):TEAMS[team].name)}
+ else if(DRV){const b=document.getElementById('back');b.href='../driver/';b.textContent='← Driver'}
  const M=document.getElementById('main');
  let cal=[];try{cal=(await get('../','live/data/calendar.json')).events||[]}catch(e){}
  const TS=await tests('../');
@@ -69,7 +76,7 @@
  if(!c){M.innerHTML='<p class="empty panel">Race not found.</p>';return}
  document.title=title(c)+' · KR Motorsport';
  let ev=null;if(c.file){try{ev=await get('../','live/data/'+c.file)}catch(e){}}
- let info={};try{info=(await get('../','info/races.json'))[c.id]||{}}catch(e){}
+ let info={};if(!DRV){try{info=(await get('../','info/races.json'))[c.id]||{}}catch(e){}}
  const cls=c.test?(c.classes||[]):(c.classes||[]).filter(k=>!only||only.includes(k));
  const st=status(c);
  const also=cal.filter(x=>x.id!==c.id&&x.start<=c.end&&x.end>=c.start);
@@ -111,23 +118,31 @@
     const cell=(v,all,has)=>v?'Group '+v:all?'All together':has?'–':'<i>soon</i>';
     return `<div class="gr" role="row"><span class="gd"><b style="--c:${COL[k]||'#6b6e75'}">${n}</b><span>${esc(f)} <strong>${esc(l)}</strong></span></span><span data-l="Free practice">${esc(fpGroup(k,n))}</span><span data-l="Qualifying">${cell(q,qAll,hasQ)}</span><span data-l="Heats">${cell(h,hAll,hasH)}</span></div>`}).join('')}</div>`;
  }
+ const hn=hotelsNear(c);
+ const ven=venueOf(c),pl=placeOf(c);
+ const drvBox=!ven?`<section id="getting" class="hsec"><h2 class="sec">Getting there</h2><div class="panel box"><p class="empty" style="padding:0">Track not announced yet.</p></div></section>`:
+  `<section id="getting" class="hsec"><h2 class="sec">Getting there</h2><div class="gt3">
+   <div class="panel box"><p class="k">Track</p><p class="v">${esc(ven)}</p>${pl?`<p class="mu">${esc(pl[0])}</p>`:''}<a class="btn sm" href="${mapsDir(ven)}" target="_blank" rel="noopener">Directions ↗</a></div>
+   <div class="panel box"><p class="k">Closest airports</p>${pl?pl[1].map(([n,code,km])=>`<a class="ap" href="${mapsDir(ven,n+' Airport '+code)}" target="_blank" rel="noopener"><b>${esc(n)}</b> <span>${code}</span><small>about ${km} km · route ↗</small></a>`).join(''):`<p class="mu">Not known yet.</p>`}</div>
+   <div class="panel box"><p class="k">Hotels nearby</p><p class="mu">Hotels close to the track on Google Maps, with prices and reviews.</p><a class="btn sm" href="${hotelsNear(c)}" target="_blank" rel="noopener">Find hotels ↗</a></div>
+  </div></section>`;
  const pad=n=>String(n).padStart(2,'0');
  M.innerHTML=c.test?`<section class="hero"><p class="eyebrow">${esc(c.name==='Test'?'Testing':c.name)}</p><h1>${esc(c.track)}</h1>
    <div class="meta"><span><b>${range(c.start,c.end)}</b></span><span class="chips">${chips(cls)}</span></div></section>
   <section class="panel status" style="--s:#fdc619"><div><div class="lbl" id="sl"></div><div class="cd" id="cd"></div></div></section>
-  <div class="trio">
+  ${DRV?drvBox:`<div class="trio">
    <section id="hotel"><h2 class="sec">Hotel</h2><div class="panel box">${hotel}</div></section>
    <section id="rooming"><h2 class="sec">Rooming list</h2><div class="panel box">${rooming}</div></section>
    <section id="travel"><h2 class="sec">Travel plan</h2><div class="panel box">${travel}</div></section>
-  </div>`:`<section class="hero"><p class="eyebrow">${esc(c.name)}</p><h1>${esc(c.round||c.name)}</h1>
+  </div>`}`:`<section class="hero"><p class="eyebrow">${esc(c.name)}</p><h1>${esc(c.round||c.name)}</h1>
    <div class="meta"><span><b>${range(c.start,c.end)}</b></span><span>${esc(c.track)}</span><span class="chips">${chips(cls)}</span></div></section>
   <section class="panel status" style="--s:${SER[c.series]||''}"><div><div class="lbl" id="sl"></div><div class="cd" id="cd"></div></div>
-   <div class="acts"><a class="btn" href="../live/?event=${encodeURIComponent(c.id)}">Open in KR Live →</a>${c.source?`<a class="btn ghost" href="${esc(c.source)}" target="_blank" rel="noopener">Organiser website</a>`:''}</div></section>
-  <div class="trio">
+   <div class="acts">${DRV?'':`<a class="btn" href="../live/?event=${encodeURIComponent(c.id)}">Open in KR Live →</a>`}${c.source?`<a class="btn ghost" href="${esc(c.source)}" target="_blank" rel="noopener">Organiser website</a>`:''}</div></section>
+  ${DRV?drvBox:`  <div class="trio">
    <section id="hotel"><h2 class="sec">Hotel</h2><div class="panel box">${hotel}</div></section>
    <section id="rooming"><h2 class="sec">Rooming list</h2><div class="panel box">${rooming}</div></section>
    <section id="travel"><h2 class="sec">Travel plan</h2><div class="panel box">${travel}</div></section>
-  </div>
+  </div>`}
   <section id="groups" class="gsec"><h2 class="sec">Groups</h2><div class="panel box">${grp}</div></section>
   <div class="grid">
    <section><h2 class="sec">Timetable${ev&&ev.timetable?' · '+esc(ev.timetable):''}</h2><div class="panel box">${tt}</div></section>

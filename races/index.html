@@ -58,13 +58,14 @@
 <script>
 (async()=>{
  const {TEAMS,SER,esc,get,today,fmt,range,status,title,chips,teamOf,tests,byDate}=KR;
- const qs=new URLSearchParams(location.search),team=TEAMS[qs.get('team')]?qs.get('team'):'oknj',T=TEAMS[team];
- document.getElementById('h').textContent=T.name;document.getElementById('lead').textContent=T.lead;document.title=T.name+' · KR Motorsport';
+ const qs=new URLSearchParams(location.search),team=TEAMS[qs.get('team')]?qs.get('team'):'oknj',T=TEAMS[team],DRV=qs.get('mode')==='driver';
+ if(DRV){const b=document.querySelector('.back');b.href='../driver/';b.textContent='← Driver'}
+ document.getElementById('h').textContent=DRV?T.name.replace(/ Team$/,''):T.name;document.getElementById('lead').textContent=T.lead;document.title=T.name+' · KR Motorsport';
  let cal=[];try{cal=(await get('../','live/data/calendar.json')).events||[]}catch(e){}
  // finished races drop off the list
  const T0=team==='academy'?[]:await tests('../');
  const races=cal.concat(T0).filter(c=>c.start>='2027-01-01'&&teamOf(c,team)&&status(c)!=='done').sort(byDate);
- const href=c=>`../race/?id=${encodeURIComponent(c.id)}&team=${team}`;
+ const href=c=>`../race/?id=${encodeURIComponent(c.id)}&team=${team}${DRV?'&mode=driver':''}`;
  // next race box
  const nx=races.find(c=>status(c)!=='done');
  const pad=n=>String(n).padStart(2,'0');

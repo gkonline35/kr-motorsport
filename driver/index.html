@@ -5,16 +5,185 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Driver · KR Motorsport</title>
 <meta name="theme-color" content="#161617">
-<link rel="stylesheet" href="../assets/kr.css">
-<style>.soon{max-width:640px;padding:22px 24px;margin-bottom:60px}.soon p{margin:0;color:var(--mute)}</style>
+<script src="../assets/kr.js"></script>
+<style>
+@font-face{font-family:Inter;font-weight:300;src:url(../fonts/inter-300.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Inter;font-weight:700;src:url(../fonts/inter-700.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Inter;font-weight:800;src:url(../fonts/inter-800.woff2) format("woff2");font-display:swap}
+:root{color-scheme:dark;--bg:#161617;--panel:#1d1e21;--raised:#25262a;--ink:#f4f4f2;--mute:#8e9198;--line:#2c2e33;
+ --kr-red:#b92630;--kr-orange:#f36527;--kr-blue:#59aee4;--kr-yellow:#fdc619;
+ --kr-stripe:linear-gradient(90deg,#b92630 0 33.4%,#f36527 0 66.7%,#59aee4 0);
+ --oknj:#ff8a00;--mini:#e64980;--green:#12b886;--ok:#1e6fff;--okj:#12b886}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;min-height:100vh;color:var(--ink);font:400 16px/1.45 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;position:relative;
+ display:flex;flex-direction:column}
+body::before{content:"";position:absolute;top:0;left:0;width:26px;height:28px;background:var(--kr-stripe)}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--kr-yellow);outline-offset:3px}
+.wrap{width:100%;max-width:1180px;margin:0 auto;padding:0 24px}
+
+/* top bar */
+.bar{border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;gap:20px;padding-top:30px;padding-bottom:14px}
+.bar .logos{display:flex;align-items:center;gap:20px;flex:none}
+.bar img{height:38px;width:auto}
+.bar .sep{width:1px;height:34px;background:var(--line)}
+.bar nav{margin-left:auto;display:flex;gap:8px}
+.bar nav a{font-weight:700;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;padding:0 16px;min-height:42px;display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:2px}
+.bar nav a:hover{border-color:var(--ink)}
+.bar nav a.fill{background:var(--ink);color:#161617;border-color:var(--ink)}
+.bar .ret{margin-left:auto;font-weight:700;font-size:12px;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;color:var(--mute);padding:0 12px;min-height:36px;display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:2px;white-space:nowrap}
+.bar .ret:hover{color:var(--ink);border-color:var(--ink)}
+@media(max-width:560px){.bar img{height:26px}.bar .logos{gap:10px}.bar .sep{height:22px}.bar .wrap{gap:10px}.bar .ret{padding:0 9px;font-size:11px}}
+@media(max-width:400px){.bar img{height:21px}.bar .logos{gap:8px}}
+
+/* hero */
+.hero{padding:56px 0 40px}
+h1{margin:0;font-weight:800;text-transform:uppercase;letter-spacing:-.025em;line-height:.95;font-size:clamp(44px,8vw,96px);
+ position:relative;padding-bottom:22px}
+h1::after{content:"";position:absolute;left:0;bottom:0;width:96px;height:5px;background:var(--kr-stripe)}
+.tag{margin:18px 0 0;color:var(--mute);font-size:clamp(17px,2vw,21px)}
+
+/* menu */
+.menu{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;padding-bottom:56px}
+.tile{grid-column:span 2;position:relative;display:flex;flex-direction:column;gap:10px;min-height:190px;padding:22px 22px 20px;
+ background:var(--panel);border:1px solid var(--line);border-radius:2px;text-decoration:none;overflow:hidden;
+ transition:border-color .15s,background .15s,transform .15s}
+.tile::before{content:"";position:absolute;left:0;top:0;right:0;height:4px;background:var(--c,var(--line))}
+a.tile:hover{background:var(--raised);border-color:#3a3c42;transform:translateY(-2px)}
+.tile .n{font-weight:700;font-size:12.5px;letter-spacing:.22em;color:var(--mute)}
+.tile h2{margin:0;font-weight:800;text-transform:uppercase;letter-spacing:-.02em;line-height:1;font-size:clamp(22px,2.4vw,28px)}
+.tile p{margin:0;color:var(--mute);font-size:15px;max-width:42ch}
+.tile .foot{margin-top:auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.chip{font-weight:700;font-size:12.5px;padding:3px 8px;border-radius:2px;color:#fff;background:var(--c)}
+.tile p.nxr{color:var(--ink);font-size:14px;border-left:3px solid var(--kr-orange);padding-left:10px}.tile p.nxr:empty{display:none}.tile p.nxr b{display:block;font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--kr-orange)}
+.go{margin-left:auto;font-weight:700;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase}
+.soon{margin-left:auto;font-weight:700;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);border:1px solid var(--line);padding:3px 8px;border-radius:2px}
+
+/* KR Live: the big one */
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--mute);margin-right:8px;vertical-align:middle}
+.on .dot{background:#12b886;box-shadow:0 0 0 4px rgba(18,184,134,.2)}
+.btn{align-self:flex-start;margin-top:auto;display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 20px;background:var(--ink);color:#161617;
+ font-weight:700;font-size:13px;letter-spacing:.12em;text-transform:uppercase;border-radius:2px}
+
+.lock{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;vertical-align:-3px}
+
+/* footer */
+footer{margin-top:auto;border-top:1px solid var(--line);padding:26px 0 34px;color:var(--mute);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center}
+footer b{color:var(--ink);font-weight:700}
+footer a{text-decoration:none;border-bottom:1px solid var(--line)}
+footer a:hover{color:var(--ink)}
+footer .r{margin-left:auto}
+
+.tile.w3{grid-column:span 3}
+.tile.full,.tile.full.w3{grid-column:1/-1!important}
+.tile.lv::before{background:var(--kr-stripe)}
+.ne{font-size:14px;border-left:3px solid var(--kr-orange);padding-left:10px;display:flex;flex-direction:column;gap:2px}
+.ne b{font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--kr-orange)}
+.ne .ev{font-weight:700;font-size:15.5px;line-height:1.25}
+.ne .wh{color:var(--mute)}
+.ne .cd{font-weight:800;font-size:22px;font-variant-numeric:tabular-nums;margin-top:4px}
+.ne .cd small{font-size:.55em;color:var(--mute);margin:0 .1em}
+.ne.big{margin-top:30px;padding:2px 0 2px 16px;border-left-width:4px;max-width:720px}
+.ne.big b{font-size:12.5px;letter-spacing:.22em}
+.ne.big .ev{font-weight:800;font-size:clamp(20px,2.6vw,28px);line-height:1.15;margin-top:4px}
+.ne.big .wh{font-size:15px}
+.ne.big .cd{font-size:17px;font-weight:700;color:var(--ink);margin-top:6px}
+.ne.big.on{border-left-color:var(--green)}
+.ne .tb{display:inline-block;font-weight:800;font-size:.55em;letter-spacing:.14em;text-transform:uppercase;color:#161617;background:#fdc619;padding:3px 7px;border-radius:2px;margin-right:8px;vertical-align:.3em}
+.qb{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.qb a{font-weight:700;font-size:12px;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;padding:8px 12px;min-height:36px;display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:2px;color:var(--ink)}.qb a:hover{border-color:var(--ink)}.ne.big.on b{color:var(--green)}
+/* live: the event is on now */
+.tile.on{border-color:var(--green);box-shadow:0 0 0 1px var(--green),0 0 28px rgba(18,184,134,.18)}
+.tile.on::before{background:var(--green)}
+.on .ne,.nxr.on{border-left-color:var(--green)!important}
+.on .ne b,.nxr.on b{color:var(--green)!important}
+.pulse{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--green);margin-right:7px;vertical-align:1px;animation:pl 1.6s ease-in-out infinite}
+@keyframes pl{0%,100%{box-shadow:0 0 0 0 rgba(18,184,134,.6)}50%{box-shadow:0 0 0 6px rgba(18,184,134,0)}}
+@media(prefers-reduced-motion:reduce){.pulse{animation:none}}
+@media(max-width:900px){.tile,.tile.w3{grid-column:span 3}
+@media(max-width:600px){.wrap{padding:0 16px}.menu{gap:10px}.tile,.tile.w3{grid-column:span 6;min-height:0}.hero{padding:40px 0 28px}footer .r{margin-left:0}}
+@media(prefers-reduced-motion:reduce){a.tile{transition:none}a.tile:hover{transform:none}}
+</style>
 </head>
 <body>
-<div class="top"><div class="wrap"><a class="back" href="../">← KR Motorsport</a></div></div>
+<header class="bar"><div class="wrap">
+ <a class="logos" href="../" aria-label="KR Motorsport home"><img src="../img/logo-korus.png" alt="Korus Motorsport Group"><span class="sep" aria-hidden="true"></span><img src="../img/logo-kr-global.png" alt="KR Global Motorsport Company"></a>
+ <a class="ret" href="../">← Home</a>
+</div></header>
+
 <main class="wrap">
- <section class="hero"><p class="eyebrow">Driver area</p><h1>Driver</h1><p class="lead">The area for our drivers.</p></section>
- <div class="panel soon"><p>Coming soon. The driver menus will appear here.</p></div>
+ <section class="hero">
+  <p class="eyebrow" style="font-weight:700;font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--kr-orange);margin:0 0 12px">KR Motorsport</p>
+  <h1>Driver</h1>
+  <div class="ne big" id="next" aria-live="polite"><b>Next event</b><span class="wh">Loading…</span></div>
+ </section>
+
+ <nav class="menu" aria-label="Driver menu">
+  <a class="tile full" href="../races/?team=oknj&mode=driver" style="--c:var(--oknj)">
+   <span class="n">01</span>
+   <h2>OKNJ &amp; Mini</h2>
+   <p>WSK, ACI Italian Championship and the Trofeos.</p>
+   <p class="nxr" data-team="oknj"></p>
+   <div class="foot"><span class="chip" style="--c:var(--oknj)">OKNJ</span><span class="chip" style="--c:var(--mini)">Mini U10</span><span class="chip" style="--c:#9c36b5">Mini GR3</span><span class="go">All races →</span></div>
+  </a>
+  <a class="tile full" href="../races/?team=ok&mode=driver" style="--c:var(--ok)">
+   <span class="n">02</span>
+   <h2>OK &amp; OKJ</h2>
+   <p>FIA Karting, Champions of the Future and the Winter Series.</p>
+   <p class="nxr" data-team="ok"></p>
+   <div class="foot"><span class="chip" style="--c:var(--ok)">OK</span><span class="chip" style="--c:var(--okj)">OKJ</span><span class="go">All races →</span></div>
+  </a>
+ </nav>
 </main>
-<footer><div class="wrap">KR MOTOR SPORT SRL · Viale Montesi 5, 35025 Cartura (PD), Italy</div></footer>
+
+<footer><div class="wrap">
+ <span><b>KR MOTOR SPORT SRL</b> · Viale Montesi 5, 35025 Cartura (PD), Italy</span>
+ <a href="mailto:racing@kartrepublic.com">racing@kartrepublic.com</a>
+ <a class="r" href="https://www.kartrepublic.com" target="_blank" rel="noopener">Visit Kart Republic →</a>
+</div></footer>
 <div class="krc" style="font-size:11px;line-height:1;color:#6b6e75;text-align:center;padding:0 16px 16px;margin-top:-6px">© <script>document.write(new Date().getFullYear())</script> KR Servizi</div>
+
+<script>
+// Disabled tiles: menus not built yet
+document.querySelectorAll('a[aria-disabled="true"]').forEach(a=>a.addEventListener('click',e=>e.preventDefault()));
+// Next event, from the KR Live calendar
+(async()=>{
+ const box=document.getElementById('next'),tile=document.getElementById('liveTile');
+ const pad=n=>String(n).padStart(2,'0');
+ const dm=d=>new Date(d+'T12:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',timeZone:'UTC'});
+ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ const dayNow=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Rome'}).format(Date.now());
+ let all=[];
+ try{
+  const t=window.KR_DATA&&KR_DATA['../live/data/calendar.json']||await (await fetch('../live/data/calendar.json?v='+Date.now(),{cache:'no-store'})).text();
+  all=(JSON.parse(t).events||[]).sort((a,b)=>a.start<b.start?-1:a.start>b.start?1:0);
+ }catch(e){}
+ const TST=window.KR?await KR.tests('../'):[];
+ // every 30 s: the event on now shows as live; once it is over the next one takes its place
+ const draw=()=>{
+  const today=dayNow(),cal=all.filter(c=>c.end>=today),cal2=cal.concat(TST.filter(t=>t.end>=today)).sort(KR.byDate);
+  if(!cal.length){box.innerHTML='<b>Next event</b><span class="wh">Calendar not available</span>';return}
+  const now=cal2.filter(c=>c.start<=today),ev=now[0]||cal2[0],live=!!now.length;
+  let cd='';
+  if(!live){let s=Math.max(0,Math.floor((Date.parse(ev.start+'T08:00:00+01:00')-Date.now())/1000));
+   const d=Math.floor(s/86400);s%=86400;cd=`<span class="cd">${d}<small>d</small> ${pad(Math.floor(s/3600))}<small>h</small> ${pad(Math.floor(s%3600/60))}<small>m</small></span>`}
+  const more=now.slice(1);
+  box.innerHTML=`<b>${live?'<span class="pulse"></span>'+(ev.test?'Testing now':'Live now'):(ev.test?'Next test':'Next event')}</b>
+   <span class="ev">${ev.test?'<span class="tb">Test</span>'+esc(ev.name==='Test'?ev.track:ev.name+' · '+ev.track):esc(ev.name)+(ev.round?' · '+esc(ev.round):'')}</span>
+   <span class="wh">${dm(ev.start)}–${dm(ev.end)}${ev.test&&ev.name==='Test'?'':' · '+esc(ev.track)}</span>${cd}
+   ${more.length?`<span class="wh">Also live: ${more.map(a=>esc(a.name.replace(/ Series$/,''))+' · '+esc(a.track)).join(', ')}</span>`:''}
+   <span class="qb"><a href="../race/?id=${encodeURIComponent(ev.id)}&mode=driver">Race page</a>${KR.hotelsNear(ev)?`<a href="${KR.hotelsNear(ev)}" target="_blank" rel="noopener">Hotels nearby ↗</a>`:''}</span>`;
+  box.classList.toggle('on',live);
+  // next race on each team tile, shown as live while it is on
+  document.querySelectorAll('.nxr').forEach(el=>{const t=el.dataset.team;
+   const n=cal.find(c=>window.KR&&KR.teamOf(c,t));if(!n){el.innerHTML='';return}
+   const on=n.start<=today;el.classList.toggle('on',on);el.closest('.tile').classList.toggle('on',on);
+   el.innerHTML=`<b>${on?'<span class="pulse"></span>Live now':'Next race'}</b>${esc(n.name)}${n.round?' · '+esc(n.round):''} · ${dm(n.start)}–${dm(n.end)} · ${esc(n.track)}`});
+ };
+ draw();setInterval(draw,30000);
+})();
+</script>
 </body>
 </html>
