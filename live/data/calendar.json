@@ -1,0 +1,835 @@
+{
+ "season": 2027,
+ "updated": "2026-12-19",
+ "note": "Races from the team calendar \"2027 KR Global Motorsport Company - Full\" (tests left out). file = event data once the timetable is out.",
+ "events": [
+  {
+   "id": "2026-wsk-final-cup-viterbo",
+   "name": "WSK Final Cup",
+   "track": "Leopard Circuit, Viterbo",
+   "start": "2026-11-25",
+   "end": "2026-11-29",
+   "classes": [
+    "OKN",
+    "OKNJ",
+    "OK",
+    "OKJ"
+   ],
+   "file": "events/2026-wsk-final-cup-viterbo.json",
+   "series": "wsk-final",
+   "round": "Round 3",
+   "timing": {
+    "type": "apex",
+    "ws": "wss://live-data.apex-timing.com:7433/",
+    "page": "http://live.apex-timing.com/wsk/"
+   }
+  },
+  {
+   "id": "2027-cotfa-macau-coloane",
+   "series": "cotfa",
+   "name": "Champions of the Future Academy",
+   "round": "Macau",
+   "track": "Coloane, Macau",
+   "start": "2027-01-15",
+   "end": "2027-01-17",
+   "tz": "Asia/Macau",
+   "classes": [
+    "OKN",
+    "OKNJ",
+    "MINI 60"
+   ],
+   "source": "https://www.championskartingacademy.com/",
+   "file": null
+  },
+  {
+   "id": "2027-wsk-sms-r1-la-conca",
+   "series": "wsk-sms",
+   "name": "WSK Super Master Series",
+   "round": "Round 1",
+   "track": "La Conca, Muro Leccese",
+   "start": "2027-01-21",
+   "end": "2027-01-24",
+   "tz": "Europe/Rome",
+   "classes": [
+    "OKNJ",
+    "MINI U10",
+    "MINI GR3"
+   ],
+   "source": "https://www.wskarting.it/",
+   "file": null,
+   "timing": {
+    "type": "apex",
+    "ws": "wss://live-data.apex-timing.com:7433/",
+    "page": "http://live.apex-timing.com/wsk/"
+   }
+  },
+  {
+   "id": "2027-wsk-sms-r2-sarno",
+   "series": "wsk-sms",
+   "name": "WSK Super Master Series",
+   "round": "Round 2",
+   "track": "Sarno",
+   "start": "2027-01-28",
+   "end": "2027-01-31",
+   "tz": "Europe/Rome",
+   "classes": [
+    "OKNJ",
+    "MINI U10",
+    "MINI GR3"
+   ],
+   "source": "https://www.wskarting.it/",
+   "file": null,
+   "timing": {
+    "type": "apex",
+    "ws": "wss://live-data.apex-timing.com:7433/",
+    "page": "http://live.apex-timing.com/wsk/"
+   }
+  },
+  {
+   "id": "2027-cotf-winter-r1-campillos",
+   "series": "cotf-winter",
+   "name": "Champions of the Future Winter Series",
+   "round": "Round 1",
+   "track": "Campillos",
+   "start": "2027-02-04",
+   "end": "2027-02-06",
+   "tz": "Europe/Madrid",
+   "classes": [
+    "OKJ",
+    "OK"
+   ],
+   "source": "https://www.championskarting.com/",
+   "file": null
+  },
+  {
+   "id": "2027-wsk-sms-r3-viterbo",
+   "series": "wsk-sms",
+   "name": "WSK Super Master Series",
+   "round": "Round 3",
+   "track": "Viterbo",
+   "start": "2027-02-11",
+   "end": "2027-02-14",
+   "tz": "Europe/Rome",
+   "classes": [
+    "OKNJ",
+    "MINI U10",
+    "MINI GR3"
+   ],
+   "source": "https://www.wskarting.it/",
+   "file": null,
+   "timing": {
+    "type": "apex",
+    "ws": "wss://live-data.apex-timing.com:7433/",
+    "page": "http://live.apex-timing.com/wsk/"
+   }
+  },
+  {
+   "id": "2027-cotf-winter-r2-zuera",
+   "series": "cotf-winter",
+   "name": "Champions of the Future Winter Series",
+   "round": "Round 2",
+   "track": "Zuera",
+   "start": "2027-02-25",
+   "end": "2027-02-27",
+   "tz": "Europe/Madrid",
+   "classes": [
+    "OKJ",
+    "OK"
+   ],
+   "source": "https://www.championskarting.com/",
+   "file": null
+  },
+  {
+   "id": "2027-wsk-sms-r4-franciacorta",
+   "series": "wsk-sms",
+   "name": "WSK Super Master Series",
+   "round": "Round 4",
+   "track": "Franciacorta",
+   "start": "2027-02-25",
+   "end": "2027-02-28",
+   "tz": "Europe/Rome",
+   "classes": [
+    "OKNJ",
+    "MINI U10",
+    "MINI GR3"
+   ],
+   "source": "https://www.wskarting.it/",
+   "file": null,
+   "timing": {
+    "type": "apex",
+    "ws": "wss://live-data.apex-timing.com:7433/",
+    "page": "http://live.apex-timing.com/wsk/"
+   }
+  },
+  {
+   "id": "2027-cotf-winter-r3-valencia",
+   "series": "cotf-winter",
+   "name": "Champions of the Future Winter Series",
+   "round": "Round 3",
+   "track": "Valencia",
+   "start": "2027-03-04",
+   "end": "2027-03-06",
+   "tz": "Europe/Madrid",
+   "classes": [
+    "OKJ",
+    "OK"
+   ],
+   "source": "https://www.championskarting.com/",
+   "file": null
+  },
+  {
+   "id": "2027-wsk-sms-r5-lonato",
+   "series": "wsk-sms",
+   "name": "WSK Super Master Series",
+   "round": "Round 5",
+   "track": "Lonato",
+   "start": "2027-03-11",
+   "end": "2027-03-14",
+   "tz": "Europe/Rome",
+   "classes": [
+    "OKNJ",
+    "MINI U10",
+    "MINI GR3"
+   ],
+   "source": "https://www.wskarting.it/",
+   "file": null,
+   "timing": {
+    "type": "apex",
+    "ws": "wss://live-data.apex-timing.com:7433/",
+    "page": "http://live.apex-timing.com/wsk/"
+   }
+  },
+  {
+   "id": "2027-trofeo-margutti-lonato",
+   "series": "trofeo",
+   "name": "Trofeo Margutti",
+   "round": "",
+   "track": "Lonato",
+   "start": "2027-03-18",
+   "end": "2027-03-21",
+   "tz": "Europe/Rome",
+   "classes": [
+    "OKNJ",
+    "MINI U10",
+    "MINI GR3"
+   ],
+   "source": "",
+   "file": null
+  },
+  {
+   "id": "2027-cotfa-r1-valencia",
+   "series": "cotfa",
+   "name": "Champions of the Future Academy",
+   "round": "Round 1",
+   "track": "Valencia",
+   "start": "2027-03-19",
+   "end": "2027-03-21",
+   "tz": "Europe/Madrid",
+   "classes": [
+    "OKN",
+    "OKNJ",
+    "MINI 60"
+   ],
+   "source": "https://www.championskartingacademy.com/",
+   "file": null
+  },
+  {
+   "id": "2027-cotf-r1-zuera",
+   "series": "cotf",
+   "name": "Champions of the Future Euro Series",
+   "round": "Round 1",
+   "track": "Zuera",
+   "start": "2027-03-24",
+   "end": "2027-03-27",
+   "tz": "Europe/Madrid",
+   "classes": [
+    "OKJ",
+    "OK"
+   ],
+   "source": "https://www.championskarting.com/",
+   "file": null
+  },
+  {
+   "id": "2027-fia-euro-r1-zuera",
+   "series": "fia-euro",
+   "name": "FIA Karting European Championship",
+   "round": "Round 1",
+   "track": "Zuera",
+   "start": "2027-04-01",
+   "end": "2027-04-04",
+   "tz": "Europe/Madrid",
+   "classes": [
+    "OKJ",
+    "OK"
+   ],
+   "source": "https://www.fiakarting.com/",
+   "file": null
+  },
+  {
+   "id": "2027-wsk-open-r1-lonato",
+   "series": "wsk-open",
+   "name": "WSK Open Master Series",
+   "round": "Round 1",
+   "track": "Lonato",
+   "start": "2027-04-01",
+   "end": "2027-04-04",
+   "tz": "Europe/Rome",
+   "classes": [
+    "OKNJ",
+    "MINI U10",
+    "MINI GR3"
+   ],
+   "source": "https://www.wskarting.it/",
+   "file": null,
+   "timing": {
+    "type": "apex",
+    "ws": "wss://live-data.apex-timing.com:7433/",
+    "page": "http://live.apex-timing.com/wsk/"
+   }
+  },
+  {
+   "id": "2027-cotfa-r2-portimão",
+   "series": "cotfa",
+   "name": "Champions of the Future Academy",
+   "round": "Round 2",
+   "track": "Portimão",
+   "start": "2027-04-09",
+   "end": "2027-04-11",
+   "tz": "Europe/Lisbon",
+   "classes": [
+    "OKN",
+    "OKNJ",
+    "MINI 60"
+   ],
+   "source": "https://www.championskartingacademy.com/",
+   "file": null
+  },
+  {
+   "id": "2027-aci-r1-la-conca",
+   "series": "aci",
+   "name": "ACI Italian Championship",
+   "round": "Round 1",
+   "track": "La Conca",
+   "start": "2027-04-15",
+   "end": "2027-04-18",
+   "tz": "Europe/Rome",
+   "classes": [
+    "OKNJ",
+    "MINI U10",
+    "MINI GR3"
+   ],
+   "source": "https://www.acisport.it/it/CIK",
+   "file": null
+  },
+  {
+   "id": "2027-fia-euro-r1-kz2-kristianstad",
+   "series": "fia-euro",
+   "name": "FIA Karting European Championship",
+   "round": "Round 1 KZ2",
+   "track": "Kristianstad",
+   "start": "2027-04-22",
+   "end": "2027-04-25",
+   "tz": "Europe/Stockholm",
+   "classes": [
+    "KZ2"
+   ],
+   "source": "https://www.fiakarting.com/",
+   "file": null
+  },
+  {
+   "id": "2027-wsk-open-r2-franciacorta",
+   "series": "wsk-open",
+   "name": "WSK Open Master Series",
+   "round": "Round 2",
+   "track": "Franciacorta",
+   "start": "2027-04-29",
+   "end": "2027-05-02",
+   "tz": "Europe/Rome",
+   "classes": [
+    "OKNJ",
+    "MINI U10",
+    "MINI GR3"
+   ],
+   "source": "https://www.wskarting.it/",
+   "file": null,
+   "timing": {
+    "type": "apex",
+    "ws": "wss://live-data.apex-timing.com:7433/",
+    "page": "http://live.apex-timing.com/wsk/"
+   }
+  },
+  {
+   "id": "2027-cotf-r2-silverstone",
+   "series": "cotf",
+   "name": "Champions of the Future Euro Series",
+   "round": "Round 2",
+   "track": "Silverstone",
+   "start": "2027-05-05",
+   "end": "2027-05-08",
+   "tz": "Europe/London",
+   "classes": [
+    "OKJ",
+    "OK"
+   ],
+   "source": "https://www.championskarting.com/",
+   "file": null
+  },
+  {
+   "id": "2027-fia-euro-r2-silverstone",
+   "series": "fia-euro",
+   "name": "FIA Karting European Championship",
+   "round": "Round 2",
+   "track": "Silverstone",
+   "start": "2027-05-13",
+   "end": "2027-05-16",
+   "tz": "Europe/London",
+   "classes": [
+    "OKJ",
+    "OK"
+   ],
+   "source": "https://www.fiakarting.com/",
+   "file": null
+  },
+  {
+   "id": "2027-aci-r2-triscina",
+   "series": "aci",
+   "name": "ACI Italian Championship",
+   "round": "Round 2",
+   "track": "Triscina",
+   "start": "2027-05-20",
+   "end": "2027-05-23",
+   "tz": "Europe/Rome",
+   "classes": [
+    "OKNJ",
+    "MINI U10",
+    "MINI GR3"
+   ],
+   "source": "https://www.acisport.it/it/CIK",
+   "file": null
+  },
+  {
+   "id": "2027-cotfa-r3-třinec",
+   "series": "cotfa",
+   "name": "Champions of the Future Academy",
+   "round": "Round 3",
+   "track": "Třinec",
+   "start": "2027-05-28",
+   "end": "2027-05-30",
+   "tz": "Europe/Prague",
+   "classes": [
+    "OKN",
+    "OKNJ",
+    "MINI 60"
+   ],
+   "source": "https://www.championskartingacademy.com/",
+   "file": null
+  },
+  {
+   "id": "2027-cotf-r3-genk",
+   "series": "cotf",
+   "name": "Champions of the Future Euro Series",
+   "round": "Round 3",
+   "track": "Genk",
+   "start": "2027-06-02",
+   "end": "2027-06-05",
+   "tz": "Europe/Brussels",
+   "classes": [
+    "OKJ",
+    "OK"
+   ],
+   "source": "https://www.championskarting.com/",
+   "file": null
+  },
+  {
+   "id": "2027-wsk-open-r3-viterbo",
+   "series": "wsk-open",
+   "name": "WSK Open Master Series",
+   "round": "Round 3",
+   "track": "Viterbo",
+   "start": "2027-06-03",
+   "end": "2027-06-06",
+   "tz": "Europe/Rome",
+   "classes": [
+    "OKNJ",
+    "MINI U10",
+    "MINI GR3"
+   ],
+   "source": "https://www.wskarting.it/",
+   "file": null,
+   "timing": {
+    "type": "apex",
+    "ws": "wss://live-data.apex-timing.com:7433/",
+    "page": "http://live.apex-timing.com/wsk/"
+   }
+  },
+  {
+   "id": "2027-fia-euro-r3-genk",
+   "series": "fia-euro",
+   "name": "FIA Karting European Championship",
+   "round": "Round 3",
+   "track": "Genk",
+   "start": "2027-06-10",
+   "end": "2027-06-13",
+   "tz": "Europe/Brussels",
+   "classes": [
+    "OKJ",
+    "OK"
+   ],
+   "source": "https://www.fiakarting.com/",
+   "file": null
+  },
+  {
+   "id": "2027-aci-r3-viterbo",
+   "series": "aci",
+   "name": "ACI Italian Championship",
+   "round": "Round 3",
+   "track": "Viterbo",
+   "start": "2027-06-17",
+   "end": "2027-06-20",
+   "tz": "Europe/Rome",
+   "classes": [
+    "OKNJ",
+    "MINI U10",
+    "MINI GR3"
+   ],
+   "source": "https://www.acisport.it/it/CIK",
+   "file": null
+  },
+  {
+   "id": "2027-fia-euro-r2-kz2-wackersdorf",
+   "series": "fia-euro",
+   "name": "FIA Karting European Championship",
+   "round": "Round 2 KZ2",
+   "track": "Wackersdorf",
+   "start": "2027-07-01",
+   "end": "2027-07-04",
+   "tz": "Europe/Berlin",
+   "classes": [
+    "KZ2"
+   ],
+   "source": "https://www.fiakarting.com/",
+   "file": null
+  },
+  {
+   "id": "2027-aci-r4-cremona",
+   "series": "aci",
+   "name": "ACI Italian Championship",
+   "round": "Round 4",
+   "track": "Cremona",
+   "start": "2027-07-15",
+   "end": "2027-07-18",
+   "tz": "Europe/Rome",
+   "classes": [
+    "OKNJ",
+    "MINI U10",
+    "MINI GR3"
+   ],
+   "source": "https://www.acisport.it/it/CIK",
+   "file": null
+  },
+  {
+   "id": "2027-cotf-r4-třinec",
+   "series": "cotf",
+   "name": "Champions of the Future Euro Series",
+   "round": "Round 4",
+   "track": "Třinec",
+   "start": "2027-07-21",
+   "end": "2027-07-24",
+   "tz": "Europe/Prague",
+   "classes": [
+    "OKJ",
+    "OK"
+   ],
+   "source": "https://www.championskarting.com/",
+   "file": null
+  },
+  {
+   "id": "2027-fia-euro-r4-třinec",
+   "series": "fia-euro",
+   "name": "FIA Karting European Championship",
+   "round": "Round 4",
+   "track": "Třinec",
+   "start": "2027-07-29",
+   "end": "2027-08-01",
+   "tz": "Europe/Prague",
+   "classes": [
+    "OKJ",
+    "OK"
+   ],
+   "source": "https://www.fiakarting.com/",
+   "file": null
+  },
+  {
+   "id": "2027-cotfa-r4-sarno",
+   "series": "cotfa",
+   "name": "Champions of the Future Academy",
+   "round": "Round 4",
+   "track": "Sarno",
+   "start": "2027-08-06",
+   "end": "2027-08-08",
+   "tz": "Europe/Rome",
+   "classes": [
+    "OKN",
+    "OKNJ",
+    "MINI 60"
+   ],
+   "source": "https://www.championskartingacademy.com/",
+   "file": null
+  },
+  {
+   "id": "2027-cotfa-sarno-sarno",
+   "series": "cotfa",
+   "name": "Champions of the Future Academy",
+   "round": "",
+   "track": "Sarno",
+   "start": "2027-08-19",
+   "end": "2027-08-21",
+   "tz": "Europe/Rome",
+   "classes": [
+    "OKN",
+    "OKNJ",
+    "MINI 60"
+   ],
+   "source": "https://www.championskartingacademy.com/",
+   "file": null
+  },
+  {
+   "id": "2027-fia-wc-ok-n-ok-nj-sarno",
+   "series": "fia-wc",
+   "name": "FIA Karting World Cup",
+   "round": "OK-N & OK-NJ",
+   "track": "Sarno",
+   "start": "2027-09-02",
+   "end": "2027-09-05",
+   "tz": "Europe/Rome",
+   "classes": [
+    "OKN",
+    "OKNJ"
+   ],
+   "source": "https://www.fiakarting.com/",
+   "file": null
+  },
+  {
+   "id": "2027-cotfa-r5-viterbo",
+   "series": "cotfa",
+   "name": "Champions of the Future Academy",
+   "round": "Round 5",
+   "track": "Viterbo",
+   "start": "2027-09-09",
+   "end": "2027-09-11",
+   "tz": "Europe/Rome",
+   "classes": [
+    "OKN",
+    "OKNJ",
+    "MINI 60"
+   ],
+   "source": "https://www.championskartingacademy.com/",
+   "file": null
+  },
+  {
+   "id": "2027-aci-r5-franciacorta",
+   "series": "aci",
+   "name": "ACI Italian Championship",
+   "round": "Round 5",
+   "track": "Franciacorta",
+   "start": "2027-09-16",
+   "end": "2027-09-19",
+   "tz": "Europe/Rome",
+   "classes": [
+    "OKNJ",
+    "MINI U10",
+    "MINI GR3"
+   ],
+   "source": "https://www.acisport.it/it/CIK",
+   "file": null
+  },
+  {
+   "id": "2027-wsk-super-kz2-ugento",
+   "series": "wsk-super",
+   "name": "WSK Super Cup",
+   "round": "KZ2",
+   "track": "Ugento",
+   "start": "2027-09-23",
+   "end": "2027-09-26",
+   "tz": "Europe/Rome",
+   "classes": [
+    "KZ2"
+   ],
+   "source": "https://www.wskarting.it/",
+   "file": null,
+   "timing": {
+    "type": "apex",
+    "ws": "wss://live-data.apex-timing.com:7433/",
+    "page": "http://live.apex-timing.com/wsk/"
+   }
+  },
+  {
+   "id": "2027-cotf-r5-tba",
+   "series": "cotf",
+   "name": "Champions of the Future Euro Series",
+   "round": "Round 5",
+   "track": "TBA",
+   "start": "2027-09-23",
+   "end": "2027-09-25",
+   "tz": "Europe/Rome",
+   "classes": [
+    "OKJ",
+    "OK"
+   ],
+   "source": "https://www.championskarting.com/",
+   "file": null,
+   "note": "Track to be announced"
+  },
+  {
+   "id": "2027-fia-world-kz2-ugento",
+   "series": "fia-world",
+   "name": "FIA Karting World Championship",
+   "round": "KZ2",
+   "track": "Ugento",
+   "start": "2027-09-30",
+   "end": "2027-10-03",
+   "tz": "Europe/Rome",
+   "classes": [
+    "KZ2"
+   ],
+   "source": "https://www.fiakarting.com/",
+   "file": null
+  },
+  {
+   "id": "2027-wsk-final-r1-viterbo",
+   "series": "wsk-final",
+   "name": "WSK Final Cup",
+   "round": "Round 1",
+   "track": "Viterbo",
+   "start": "2027-10-14",
+   "end": "2027-10-17",
+   "tz": "Europe/Rome",
+   "classes": [
+    "OKN",
+    "OKNJ",
+    "MINI U10",
+    "MINI GR3"
+   ],
+   "source": "https://www.wskarting.it/",
+   "file": null,
+   "timing": {
+    "type": "apex",
+    "ws": "wss://live-data.apex-timing.com:7433/",
+    "page": "http://live.apex-timing.com/wsk/"
+   }
+  },
+  {
+   "id": "2027-cotf-r6-tba",
+   "series": "cotf",
+   "name": "Champions of the Future Euro Series",
+   "round": "Round 6",
+   "track": "TBA",
+   "start": "2027-10-22",
+   "end": "2027-10-24",
+   "tz": "Europe/Rome",
+   "classes": [
+    "OKJ",
+    "OK"
+   ],
+   "source": "https://www.championskarting.com/",
+   "file": null,
+   "note": "Track to be announced"
+  },
+  {
+   "id": "2027-fia-world-ok-junior-bahrain",
+   "series": "fia-world",
+   "name": "FIA Karting World Championship",
+   "round": "OK & Junior",
+   "track": "Bahrain",
+   "start": "2027-11-04",
+   "end": "2027-11-07",
+   "tz": "Asia/Bahrain",
+   "classes": [
+    "OKJ",
+    "OK"
+   ],
+   "source": "https://www.fiakarting.com/",
+   "file": null
+  },
+  {
+   "id": "2027-trofeo-delle-industrie-lonato",
+   "series": "trofeo",
+   "name": "Trofeo delle Industrie",
+   "round": "",
+   "track": "Lonato",
+   "start": "2027-11-11",
+   "end": "2027-11-14",
+   "tz": "Europe/Rome",
+   "classes": [
+    "OKNJ",
+    "MINI U10",
+    "MINI GR3"
+   ],
+   "source": "",
+   "file": null
+  },
+  {
+   "id": "2027-cotf-r7-tba",
+   "series": "cotf",
+   "name": "Champions of the Future Euro Series",
+   "round": "Round 7",
+   "track": "TBA",
+   "start": "2027-11-18",
+   "end": "2027-11-20",
+   "tz": "Europe/Rome",
+   "classes": [
+    "OKJ",
+    "OK"
+   ],
+   "source": "https://www.championskarting.com/",
+   "file": null,
+   "note": "Track to be announced"
+  },
+  {
+   "id": "2027-wsk-final-r2-cremona",
+   "series": "wsk-final",
+   "name": "WSK Final Cup",
+   "round": "Round 2",
+   "track": "Cremona",
+   "start": "2027-11-25",
+   "end": "2027-11-28",
+   "tz": "Europe/Rome",
+   "classes": [
+    "OKN",
+    "OKNJ",
+    "MINI U10",
+    "MINI GR3"
+   ],
+   "source": "https://www.wskarting.it/",
+   "file": null,
+   "timing": {
+    "type": "apex",
+    "ws": "wss://live-data.apex-timing.com:7433/",
+    "page": "http://live.apex-timing.com/wsk/"
+   }
+  },
+  {
+   "id": "2027-wsk-final-r3-lonato",
+   "series": "wsk-final",
+   "name": "WSK Final Cup",
+   "round": "Round 3",
+   "track": "Lonato",
+   "start": "2027-12-02",
+   "end": "2027-12-05",
+   "tz": "Europe/Rome",
+   "classes": [
+    "OKN",
+    "OKNJ",
+    "MINI U10",
+    "MINI GR3"
+   ],
+   "source": "https://www.wskarting.it/",
+   "file": null,
+   "timing": {
+    "type": "apex",
+    "ws": "wss://live-data.apex-timing.com:7433/",
+    "page": "http://live.apex-timing.com/wsk/"
+   }
+  }
+ ]
+}

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script src="../assets/gate.js" data-home="../"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Invoice Details · KR Motorsport</title>
+<meta name="theme-color" content="#161617">
+<link rel="stylesheet" href="../assets/kr.css">
+<style>
+.card{max-width:640px;padding:6px 22px;margin-bottom:18px}
+.row{display:grid;grid-template-columns:110px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+.row:first-child{border-top:0}
+.row .k{font-weight:700;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
+.row .v{font-weight:700;font-size:18px;overflow-wrap:anywhere}
+.row .v a{text-decoration:none;border-bottom:1px solid var(--line)}
+.cp{font:700 12px Inter,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);background:transparent;border:1px solid var(--line);border-radius:2px;padding:8px 12px;min-height:36px;cursor:pointer}
+.cp:hover{color:var(--ink);border-color:var(--ink)}
+.cp.ok{color:#fff;background:var(--green);border-color:var(--green)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:50px}
+button.btn{cursor:pointer;font-family:inherit}
+@media(max-width:600px){.row{grid-template-columns:minmax(0,1fr) auto}.row .k{grid-column:1/-1;margin-bottom:-8px}}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap"><a class="back" href="../team/">← KR Motorsport</a></div></div>
+<main class="wrap">
+ <section class="hero"><p class="eyebrow">Billing</p><h1>Invoice Details</h1><p class="lead">Details to put on invoices made out to KR Motorsport.</p></section>
+ <div class="panel card" id="card">
+  <div class="row"><span class="k">Company</span><span class="v">KR Motorsport Srl</span><button class="cp" type="button">Copy</button></div>
+  <div class="row"><span class="k">Address</span><span class="v">Viale Montesi 5<br>35025 Cartura<br>Italy</span><button class="cp" type="button">Copy</button></div>
+  <div class="row"><span class="k">VAT</span><span class="v">IT05070530281</span><button class="cp" type="button">Copy</button></div>
+  <div class="row"><span class="k">SDI</span><span class="v">SUBM70N</span><button class="cp" type="button">Copy</button></div>
+  <div class="row"><span class="k">Email</span><span class="v"><a href="mailto:Office@kartrepublic.com">Office@kartrepublic.com</a></span><button class="cp" type="button">Copy</button></div>
+ </div>
+ <div class="acts"><button class="btn" type="button" id="all">Copy all details</button></div>
+</main>
+<footer><div class="wrap">KR MOTOR SPORT SRL · Viale Montesi 5, 35025 Cartura (PD), Italy</div></footer>
+<div class="krc" style="font-size:11px;line-height:1;color:#6b6e75;text-align:center;padding:0 16px 16px;margin-top:-6px">© <script>document.write(new Date().getFullYear())</script> KR Servizi</div>
+<script>
+const copy=async(text,btn,label)=>{let ok=false;
+ try{await navigator.clipboard.writeText(text);ok=true}catch(e){
+  try{const t=document.createElement('textarea');t.value=text;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();ok=document.execCommand('copy');t.remove()}catch(e2){}}
+ btn.textContent=ok?'Copied':'Select & copy';btn.classList.toggle('ok',ok);setTimeout(()=>{btn.textContent=label;btn.classList.remove('ok')},1800)};
+const val=row=>row.querySelector('.v').innerText.trim();
+document.querySelectorAll('.cp').forEach(b=>b.addEventListener('click',()=>copy(val(b.closest('.row')),b,'Copy')));
+document.getElementById('all').addEventListener('click',e=>{
+ const r=[...document.querySelectorAll('.row')].map(val);
+ copy(`${r[0]}\n${r[1]}\nVAT: ${r[2]}\nSDI: ${r[3]}\n${r[4]}`,e.currentTarget,'Copy all details')});
+</script>
+</body>
+</html>

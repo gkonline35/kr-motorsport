@@ -1,0 +1,309 @@
+{
+ "_note": "Tests from the team calendar \"2027 KR Global Motorsport Company - Full\". team = which Team menu they belong to. Hotel, rooming list and travel plan go in info/races.json under the test id.",
+ "tests": [
+  {
+   "name": "Test",
+   "track": "Sarno",
+   "start": "2027-01-12",
+   "end": "2027-01-13",
+   "classes": [
+    "OKN",
+    "OKNJ",
+    "MINI"
+   ],
+   "id": "2027-test-sarno-0112",
+   "team": "oknj"
+  },
+  {
+   "name": "WSK Collective Test",
+   "track": "Muro Leccese",
+   "start": "2027-01-15",
+   "end": "2027-01-17",
+   "classes": [
+    "OKN",
+    "OKNJ",
+    "MINI"
+   ],
+   "id": "2027-test-muro-leccese-0115",
+   "team": "oknj"
+  },
+  {
+   "name": "Test",
+   "track": "Valencia",
+   "start": "2027-01-22",
+   "end": "2027-01-24",
+   "classes": [
+    "OKJ",
+    "OK"
+   ],
+   "id": "2027-test-valencia-0122",
+   "team": "ok"
+  },
+  {
+   "name": "Test",
+   "track": "Campillos",
+   "start": "2027-01-26",
+   "end": "2027-01-28",
+   "classes": [
+    "OKJ",
+    "OK"
+   ],
+   "id": "2027-test-campillos-0126",
+   "team": "ok"
+  },
+  {
+   "name": "Test",
+   "track": "Viterbo",
+   "start": "2027-02-02",
+   "end": "2027-02-03",
+   "classes": [
+    "OKN",
+    "OKNJ",
+    "MINI"
+   ],
+   "id": "2027-test-viterbo-0202",
+   "team": "oknj"
+  },
+  {
+   "name": "Test",
+   "track": "Franciacorta",
+   "start": "2027-02-16",
+   "end": "2027-02-17",
+   "classes": [
+    "OKN",
+    "OKNJ",
+    "MINI"
+   ],
+   "id": "2027-test-franciacorta-0216",
+   "team": "oknj"
+  },
+  {
+   "name": "Test",
+   "track": "Zuera",
+   "start": "2027-02-17",
+   "end": "2027-02-19",
+   "classes": [
+    "OKJ",
+    "OK"
+   ],
+   "id": "2027-test-zuera-0217",
+   "team": "ok"
+  },
+  {
+   "name": "Test",
+   "track": "Lonato",
+   "start": "2027-03-02",
+   "end": "2027-03-03",
+   "classes": [
+    "OKN",
+    "OKNJ",
+    "MINI"
+   ],
+   "id": "2027-test-lonato-0302",
+   "team": "oknj"
+  },
+  {
+   "name": "Test",
+   "track": "Zuera",
+   "start": "2027-03-20",
+   "end": "2027-03-21",
+   "classes": [
+    "OKJ",
+    "OK"
+   ],
+   "id": "2027-test-zuera-0320",
+   "team": "ok"
+  },
+  {
+   "name": "Test",
+   "track": "La Conca",
+   "start": "2027-04-07",
+   "end": "2027-04-08",
+   "classes": [
+    "OKN",
+    "OKNJ",
+    "MINI"
+   ],
+   "id": "2027-test-la-conca-0407",
+   "team": "oknj"
+  },
+  {
+   "name": "Test",
+   "track": "Franciacorta",
+   "start": "2027-04-21",
+   "end": "2027-04-22",
+   "classes": [
+    "OKN",
+    "OKNJ",
+    "MINI"
+   ],
+   "id": "2027-test-franciacorta-0421",
+   "team": "oknj"
+  },
+  {
+   "name": "Test",
+   "track": "Silverstone",
+   "start": "2027-04-30",
+   "end": "2027-05-02",
+   "classes": [
+    "OKJ",
+    "OK"
+   ],
+   "id": "2027-test-silverstone-0430",
+   "team": "ok"
+  },
+  {
+   "name": "Test",
+   "track": "Triscina",
+   "start": "2027-05-15",
+   "end": "2027-05-16",
+   "classes": [
+    "OKN",
+    "OKNJ",
+    "MINI"
+   ],
+   "id": "2027-test-triscina-0515",
+   "team": "oknj"
+  },
+  {
+   "name": "Test",
+   "track": "Genk",
+   "start": "2027-05-28",
+   "end": "2027-05-30",
+   "classes": [
+    "OKJ",
+    "OK"
+   ],
+   "id": "2027-test-genk-0528",
+   "team": "ok"
+  },
+  {
+   "name": "Test",
+   "track": "Viterbo",
+   "start": "2027-06-12",
+   "end": "2027-06-13",
+   "classes": [
+    "OKN",
+    "OKNJ",
+    "MINI"
+   ],
+   "id": "2027-test-viterbo-0612",
+   "team": "oknj"
+  },
+  {
+   "name": "Test",
+   "track": "Třinec",
+   "start": "2027-06-23",
+   "end": "2027-06-25",
+   "classes": [
+    "OKJ",
+    "OK"
+   ],
+   "id": "2027-test-trinec-0623",
+   "team": "ok"
+  },
+  {
+   "name": "Test",
+   "track": "Cremona",
+   "start": "2027-07-10",
+   "end": "2027-07-11",
+   "classes": [
+    "OKN",
+    "OKNJ",
+    "MINI"
+   ],
+   "id": "2027-test-cremona-0710",
+   "team": "oknj"
+  },
+  {
+   "name": "Test",
+   "track": "Třinec",
+   "start": "2027-07-16",
+   "end": "2027-07-18",
+   "classes": [
+    "OKJ",
+    "OK"
+   ],
+   "id": "2027-test-trinec-0716",
+   "team": "ok"
+  },
+  {
+   "name": "Test",
+   "track": "Sarno",
+   "start": "2027-08-26",
+   "end": "2027-08-28",
+   "classes": [
+    "OKN",
+    "OKNJ",
+    "MINI"
+   ],
+   "id": "2027-test-sarno-0826",
+   "team": "oknj"
+  },
+  {
+   "name": "Test",
+   "track": "Franciacorta",
+   "start": "2027-09-07",
+   "end": "2027-09-08",
+   "classes": [
+    "OKN",
+    "OKNJ",
+    "MINI"
+   ],
+   "id": "2027-test-franciacorta-0907",
+   "team": "oknj"
+  },
+  {
+   "name": "Test",
+   "track": "Viterbo",
+   "start": "2027-10-07",
+   "end": "2027-10-08",
+   "classes": [
+    "OKN",
+    "OKNJ",
+    "MINI"
+   ],
+   "id": "2027-test-viterbo-1007",
+   "team": "oknj"
+  },
+  {
+   "name": "Test",
+   "track": "Lonato",
+   "start": "2027-11-10",
+   "end": "2027-11-10",
+   "classes": [
+    "OKN",
+    "OKNJ",
+    "MINI"
+   ],
+   "id": "2027-test-lonato-1110",
+   "team": "oknj"
+  },
+  {
+   "name": "Test",
+   "track": "Lonato",
+   "start": "2027-11-15",
+   "end": "2027-11-16",
+   "classes": [
+    "OKN",
+    "OKNJ",
+    "MINI"
+   ],
+   "id": "2027-test-lonato-1115",
+   "team": "oknj"
+  },
+  {
+   "name": "Test",
+   "track": "Cremona",
+   "start": "2027-11-18",
+   "end": "2027-11-19",
+   "classes": [
+    "OKN",
+    "OKNJ",
+    "MINI"
+   ],
+   "id": "2027-test-cremona-1118",
+   "team": "oknj"
+  }
+ ]
+}

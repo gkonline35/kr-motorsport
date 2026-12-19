@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script src="../assets/gate.js" data-home="../"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Race · KR Motorsport</title>
+<meta name="theme-color" content="#161617">
+<link rel="stylesheet" href="../assets/kr.css">
+<style>
+.hero{position:relative}
+.meta{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin-top:18px;color:var(--mute);font-size:17px}
+.meta b{color:var(--ink)}
+.status{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px 24px;align-items:center;padding:20px 22px;margin-bottom:28px;position:relative;overflow:hidden}
+.status::before{content:"";position:absolute;left:0;top:0;right:0;height:4px;background:var(--s,var(--kr-stripe))}
+.status .lbl{font-weight:700;font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--kr-orange)}
+.status .cd{font-weight:800;font-size:clamp(30px,5vw,52px);line-height:1;font-variant-numeric:tabular-nums;margin-top:6px}
+.status .cd small{font-size:.45em;color:var(--mute);margin:0 .1em}
+.status .acts{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+.grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:22px;margin-bottom:40px}
+.box{padding:18px 20px}
+.day{margin:0 0 16px}
+.day:last-child{margin-bottom:0}
+.day h3{margin:0 0 6px;font-weight:800;text-transform:uppercase;font-size:15px;letter-spacing:.02em}
+.ses{display:grid;grid-template-columns:54px auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:7px 0;border-top:1px solid var(--line);font-size:15px}
+.ses .t{font-weight:700;font-variant-numeric:tabular-nums}
+.ses .g{color:var(--mute);font-size:13.5px;text-align:right}
+.ses.adm{color:var(--mute)}
+.drv{display:flex;flex-direction:column;gap:6px}
+.drv div{display:flex;align-items:center;gap:10px;padding:7px 0;border-top:1px solid var(--line)}
+.drv b{font-variant-numeric:tabular-nums;min-width:40px;text-align:center;padding:2px 6px;border-radius:2px;color:#fff;background:var(--c)}
+.also a{display:block;padding:10px 0;border-top:1px solid var(--line);text-decoration:none}
+.also a:hover{color:#fff}
+.also small{display:block;color:var(--mute)}
+.side{display:flex;flex-direction:column;gap:22px}
+.gt{display:flex;flex-direction:column;font-size:14.5px}
+.gsec{margin-bottom:28px}
+.gh,.gr{display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));gap:8px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.gh{border-top:0;padding-top:0;font-weight:700;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.gd{display:flex;align-items:center;gap:8px;font-weight:700;min-width:0}
+.gd b{font-variant-numeric:tabular-nums;min-width:38px;text-align:center;padding:2px 5px;border-radius:2px;color:#fff;background:var(--c)}
+.gr i{color:var(--mute);font-style:normal}
+.gd strong{font-weight:800}
+@media(max-width:640px){.gh{display:none}.gr{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:4px}.gr .gd{grid-column:1/-1}.gr span[data-l]::before{content:attr(data-l);display:block;font-weight:700;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-bottom:28px}
+.trio section{display:flex;flex-direction:column;scroll-margin-top:16px}.trio .box{flex:1;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.trio p{margin:0}.trio .hn{font-weight:800;font-size:17px}.trio .mu,.trio .upd{color:var(--mute);font-size:14px}.trio .upd{margin-top:auto;padding-top:6px}
+.trio a:not(.btn){text-decoration:none;border-bottom:1px solid var(--line)}
+.btn.sm{min-height:38px;padding:0 14px;font-size:12px;margin-top:6px}
+@media(max-width:800px){.trio{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.status{grid-template-columns:1fr}.status .acts{justify-content:flex-start}}
+</style>
+<script src="../assets/kr.js"></script>
+</head>
+<body>
+<div class="top"><div class="wrap"><a class="back" id="back" href="../team/">← KR Motorsport</a></div></div>
+<main class="wrap" id="main"><p class="empty">Loading race…</p></main>
+<footer><div class="wrap">KR MOTOR SPORT SRL · Viale Montesi 5, 35025 Cartura (PD), Italy</div></footer>
+<div class="krc" style="font-size:11px;line-height:1;color:#6b6e75;text-align:center;padding:0 16px 16px;margin-top:-6px">© <script>document.write(new Date().getFullYear())</script> KR Servizi</div>
+<script>
+(async()=>{
+ const {TEAMS,COL,SER,esc,get,fmt,range,status,title,chips,tests}=KR;
+ const qs=new URLSearchParams(location.search),id=qs.get('id'),team=TEAMS[qs.get('team')]?qs.get('team'):null;
+ const only=team?TEAMS[team].classes:null;
+ if(team){const b=document.getElementById('back');b.href='../races/?team='+team;b.textContent='← '+TEAMS[team].name}
+ const M=document.getElementById('main');
+ let cal=[];try{cal=(await get('../','live/data/calendar.json')).events||[]}catch(e){}
+ const TS=await tests('../');
+ const c=cal.find(x=>x.id===id)||TS.find(x=>x.id===id);
+ if(!c){M.innerHTML='<p class="empty panel">Race not found.</p>';return}
+ document.title=title(c)+' · KR Motorsport';
+ let ev=null;if(c.file){try{ev=await get('../','live/data/'+c.file)}catch(e){}}
+ let info={};try{info=(await get('../','info/races.json'))[c.id]||{}}catch(e){}
+ const cls=c.test?(c.classes||[]):(c.classes||[]).filter(k=>!only||only.includes(k));
+ const st=status(c);
+ const also=cal.filter(x=>x.id!==c.id&&x.start<=c.end&&x.end>=c.start);
+ // timetable, our classes only
+ let tt='<p class="empty" style="padding:0">Not published yet. It appears here automatically as soon as the organiser publishes it.</p>';
+ if(ev&&ev.sessions&&ev.sessions.length){
+  const S=ev.sessions.filter(s=>[].concat(s.cls).some(k=>cls.includes(k)));
+  const by={};S.forEach(s=>(by[s.date]=by[s.date]||[]).push(s));
+  tt=Object.keys(by).sort().map(d=>`<div class="day"><h3>${fmt(d,{weekday:'long',day:'numeric',month:'long'})}</h3>${
+   by[d].sort((a,b)=>a.t<b.t?-1:1).map(s=>`<div class="ses${s.sec==='Admin'?' adm':''}"><span class="t">${s.t}</span><span class="chips">${chips([].concat(s.cls),cls)}</span><span>${esc(s.label)}</span><span class="g">${esc(s.extra==='race'?'':String(s.extra||'').replace(/^grid /,'grid '))}</span></div>`).join('')}</div>`).join('');
+ }
+ // our drivers
+ let dr='<p class="empty" style="padding:0">Appears here when the entry list is out.</p>';
+ if(ev&&ev.drivers){const L=cls.flatMap(k=>(ev.drivers[k]||[]).map(d=>[k,...d]));
+  if(L.length)dr='<div class="drv">'+L.map(([k,n,f,l])=>`<div><b style="--c:${COL[k]||'#6b6e75'}">${n}</b><span>${esc(f)} <strong>${esc(l)}</strong></span><span class="chips" style="margin-left:auto">${chips([k])}</span></div>`).join('')+'</div>'}
+ const none='<p class="empty" style="padding:0">Not published yet.</p>';
+ const fileLink=f=>f?`<a class="btn ghost sm" href="../info/${encodeURI(f.file)}" target="_blank" rel="noopener">Open ${f.file.toLowerCase().endsWith('.pdf')?'PDF':'file'} →</a>`:'';
+ const upd=x=>x&&x.updated?`<p class="upd">Updated ${fmt(x.updated,{day:'numeric',month:'short'})}</p>`:'';
+ const H=info.hotel,Rm=info.rooming,Tr=info.travel;
+ const hotel=H?`<p class="hn">${esc(H.name||'')}</p>${H.address?`<p>${esc(H.address)}</p>`:''}${H.phone?`<p><a href="tel:${esc(H.phone.replace(/\s/g,''))}">${esc(H.phone)}</a></p>`:''}${H.notes?`<p class="mu">${esc(H.notes)}</p>`:''}
+   ${H.map||H.address?`<a class="btn ghost sm" href="${esc(H.map||'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent((H.name||'')+' '+H.address))}" target="_blank" rel="noopener">Directions →</a>`:''}`:none;
+ const rooming=Rm&&(Rm.file||Rm.text)?`${Rm.text?`<p>${esc(Rm.text).replace(/\n/g,'<br>')}</p>`:''}${fileLink(Rm.file?Rm:null)}${upd(Rm)}`:none;
+ const travel=Tr&&(Tr.file||Tr.text)?`${Tr.text?`<p>${esc(Tr.text).replace(/\n/g,'<br>')}</p>`:''}${fileLink(Tr.file?Tr:null)}${upd(Tr)}`:none;
+ // groups: free practice (from the timetable), qualifying series and heat group, for each of our drivers
+ let grp='<p class="empty" style="padding:0">Appears here when the organiser publishes the groups.</p>';
+ if(ev&&ev.drivers){
+  const G=ev.groups||{},SE=G.series||{},HE=G.heats||{};
+  const fits=(g,n)=>{if(!g)return false;const m=String(g).match(/^(\d+)\s*[–-]\s*(\d+)$/);
+   return g==='All'||(m&&n>=+m[1]&&n<=+m[2])||(g==='Odd numbers'&&n%2===1)||(g==='Even numbers'&&n%2===0)};
+  const fpGroup=(k,n)=>{const S=(ev.sessions||[]).filter(x=>x.sec==='Free practice'&&[].concat(x.cls).includes(k));
+   const g=[...new Set(S.map(x=>x.extra))].find(g=>fits(g,n));return g?(g==='All'?'All together':g):'–'};
+  const L=cls.flatMap(k=>(ev.drivers[k]||[]).map(d=>[k,...d]));
+  const hasQ=L.some(([k,n])=>SE[k]&&SE[k][n]),hasH=L.some(([k,n])=>HE[k]&&HE[k][n]);
+  if(L.length)grp=`<div class="gt" role="table"><div class="gh" role="row"><span>Driver</span><span>Free practice</span><span>Qualifying</span><span>Heats</span></div>${
+   L.map(([k,n,f,l])=>{const q=SE[k]&&SE[k][n],h=HE[k]&&HE[k][n];
+    const S=(ev.sessions||[]).filter(x=>[].concat(x.cls).includes(k));
+    const qAll=S.some(x=>x.sec==='Qualifying')&&S.filter(x=>x.sec==='Qualifying').every(x=>x.extra==='All');
+    const hAll=S.some(x=>x.sec==='Heats')&&S.filter(x=>x.sec==='Heats').every(x=>/^Heat M\d$/.test(x.label));
+    const cell=(v,all,has)=>v?'Group '+v:all?'All together':has?'–':'<i>soon</i>';
+    return `<div class="gr" role="row"><span class="gd"><b style="--c:${COL[k]||'#6b6e75'}">${n}</b><span>${esc(f)} <strong>${esc(l)}</strong></span></span><span data-l="Free practice">${esc(fpGroup(k,n))}</span><span data-l="Qualifying">${cell(q,qAll,hasQ)}</span><span data-l="Heats">${cell(h,hAll,hasH)}</span></div>`}).join('')}</div>`;
+ }
+ const pad=n=>String(n).padStart(2,'0');
+ M.innerHTML=c.test?`<section class="hero"><p class="eyebrow">${esc(c.name==='Test'?'Testing':c.name)}</p><h1>${esc(c.track)}</h1>
+   <div class="meta"><span><b>${range(c.start,c.end)}</b></span><span class="chips">${chips(cls)}</span></div></section>
+  <section class="panel status" style="--s:#fdc619"><div><div class="lbl" id="sl"></div><div class="cd" id="cd"></div></div></section>
+  <div class="trio">
+   <section id="hotel"><h2 class="sec">Hotel</h2><div class="panel box">${hotel}</div></section>
+   <section id="rooming"><h2 class="sec">Rooming list</h2><div class="panel box">${rooming}</div></section>
+   <section id="travel"><h2 class="sec">Travel plan</h2><div class="panel box">${travel}</div></section>
+  </div>`:`<section class="hero"><p class="eyebrow">${esc(c.name)}</p><h1>${esc(c.round||c.name)}</h1>
+   <div class="meta"><span><b>${range(c.start,c.end)}</b></span><span>${esc(c.track)}</span><span class="chips">${chips(cls)}</span></div></section>
+  <section class="panel status" style="--s:${SER[c.series]||''}"><div><div class="lbl" id="sl"></div><div class="cd" id="cd"></div></div>
+   <div class="acts"><a class="btn" href="../live/?event=${encodeURIComponent(c.id)}">Open in KR Live →</a>${c.source?`<a class="btn ghost" href="${esc(c.source)}" target="_blank" rel="noopener">Organiser website</a>`:''}</div></section>
+  <div class="trio">
+   <section id="hotel"><h2 class="sec">Hotel</h2><div class="panel box">${hotel}</div></section>
+   <section id="rooming"><h2 class="sec">Rooming list</h2><div class="panel box">${rooming}</div></section>
+   <section id="travel"><h2 class="sec">Travel plan</h2><div class="panel box">${travel}</div></section>
+  </div>
+  <section id="groups" class="gsec"><h2 class="sec">Groups</h2><div class="panel box">${grp}</div></section>
+  <div class="grid">
+   <section><h2 class="sec">Timetable${ev&&ev.timetable?' · '+esc(ev.timetable):''}</h2><div class="panel box">${tt}</div></section>
+   <div class="side">
+    <section><h2 class="sec">Our drivers</h2><div class="panel box">${dr}</div></section>
+    ${also.length?`<section class="also"><h2 class="sec">Same weekend</h2><div class="panel box">${also.map(x=>`<a href="?id=${encodeURIComponent(x.id)}${team?'&team='+team:''}">${esc(title(x))}<small>${range(x.start,x.end)} · ${esc(x.track)}</small></a>`).join('')}</div></section>`:''}
+   </div>
+  </div>`;
+ const tick=()=>{const s0=status(c),sl=document.getElementById('sl'),cd=document.getElementById('cd');
+  if(s0==='done'){sl.textContent='Finished';cd.textContent=range(c.start,c.end);return}
+  if(s0==='now'){sl.textContent=c.test?'Testing now':'This weekend';cd.innerHTML='<span style="color:var(--green)">On now</span>';return}
+  let s=Math.max(0,Math.floor((Date.parse(c.start+'T08:00:00+01:00')-Date.now())/1000));const d=Math.floor(s/86400);s%=86400;
+  sl.textContent='Starts in';cd.innerHTML=`${d}<small>d</small> ${pad(Math.floor(s/3600))}<small>h</small> ${pad(Math.floor(s%3600/60))}<small>m</small>`};
+ tick();setInterval(tick,30000);
+ if(location.hash){const t=document.querySelector(location.hash);if(t)t.scrollIntoView()}
+})();
+</script>
+</body>
+</html>

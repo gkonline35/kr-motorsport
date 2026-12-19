@@ -1,0 +1,8 @@
+{
+ "_help": "Hotel, rooming list and travel plan per race, keyed by the race id from live/data/calendar.json. Files go in info/files/.",
+ "_example": {
+  "hotel": {"name": "Hotel name", "address": "Street, town, country", "phone": "+39 ...", "map": "https://maps.google.com/?q=...", "notes": "Check-in from 14:00"},
+  "rooming": {"file": "files/KR Rooming List - Hotel name.pdf", "updated": "2027-01-10"},
+  "travel": {"file": "files/2027-wsk-sms-r1 travel plan.pdf", "text": "Truck leaves Cartura Tue 19 Jan 06:00", "updated": "2027-01-10"}
+ }
+}

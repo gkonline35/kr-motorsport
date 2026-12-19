@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script src="../assets/gate.js" data-home="../"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Races · KR Motorsport</title>
+<meta name="theme-color" content="#161617">
+<link rel="stylesheet" href="../assets/kr.css">
+<style>
+.next{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 24px;align-items:center;padding:20px 22px;margin-bottom:30px;text-decoration:none;position:relative;overflow:hidden}
+.next::before{content:"";position:absolute;left:0;top:0;right:0;height:4px;background:var(--kr-stripe)}
+.next .lbl{font-weight:700;font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--kr-orange)}
+.next .t{font-weight:800;font-size:clamp(20px,2.4vw,28px);line-height:1.1;margin:6px 0 4px}
+.next .w{color:var(--mute)}
+.next .cd{font-weight:800;font-size:clamp(28px,4vw,44px);line-height:1;font-variant-numeric:tabular-nums;text-align:right}
+.next .cd small{font-size:.5em;color:var(--mute);margin:0 .1em}
+.next:hover{background:var(--raised)}
+.month{margin:0 0 26px}
+.month h2{margin:0 0 10px;font-weight:800;text-transform:uppercase;letter-spacing:-.01em;font-size:20px;display:flex;align-items:baseline;gap:10px}
+.month h2 span{font-weight:700;font-size:12.5px;letter-spacing:.18em;color:var(--mute)}
+.list{display:flex;flex-direction:column;gap:8px}
+.race{display:grid;grid-template-columns:92px minmax(0,1fr) auto;align-items:center;gap:6px 18px;padding:14px 18px 14px 0;text-decoration:none;
+ background:var(--panel);border:1px solid var(--line);border-left:5px solid var(--s,#6b6e75);border-radius:2px;transition:background .15s,border-color .15s}
+.race:hover{background:var(--raised);border-color:#3a3c42;border-left-color:var(--s)}
+.race .d{text-align:center;line-height:1.05}
+.race .d b{display:block;font-weight:800;font-size:22px;font-variant-numeric:tabular-nums}
+.race .d small{font-weight:700;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.race .n{font-weight:800;font-size:17px;line-height:1.2}
+.race .m{color:var(--mute);font-size:14.5px;margin-top:2px}
+.race .r{display:flex;align-items:center;gap:12px}
+.race .chips{justify-content:flex-end}
+.st{font-weight:700;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;padding:3px 8px;border-radius:2px;border:1px solid var(--line);color:var(--mute);white-space:nowrap}
+.st.now{color:#fff;background:var(--green);border-color:var(--green)}
+.st.nx{color:var(--ink);border-color:var(--ink)}
+.arrow{color:var(--mute);font-weight:700}
+.tb{display:inline-block;font-weight:800;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#161617;background:#fdc619;padding:2px 7px;border-radius:2px;margin-right:6px;vertical-align:2px}
+.race.t{background:#1f1e1a}
+.race.hl{background:var(--raised);border-color:var(--kr-orange);border-left-color:var(--s);box-shadow:inset 0 0 0 1px var(--kr-orange)}
+.filters{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 24px}
+.filters button{font:700 12.5px Inter,system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);background:transparent;border:1px solid var(--line);border-radius:2px;padding:8px 12px;cursor:pointer;min-height:38px}
+.filters button[aria-pressed="true"]{color:var(--ink);border-color:var(--ink)}
+@media(max-width:700px){.race{grid-template-columns:72px minmax(0,1fr);padding-right:14px}.race .r{grid-column:2;justify-content:flex-start}.race .chips{justify-content:flex-start}.arrow{display:none}
+ .next{grid-template-columns:1fr}.next .cd{text-align:left}}
+</style>
+<script src="../assets/kr.js"></script>
+</head>
+<body>
+<div class="top"><div class="wrap"><a class="back" href="../team/">← KR Motorsport</a></div></div>
+<main class="wrap">
+ <section class="hero"><p class="eyebrow">2027 races &amp; tests</p><h1 id="h">Races</h1><p class="lead" id="lead"></p></section>
+ <div id="next"></div>
+ <div class="filters" id="filters" role="group" aria-label="Show"></div>
+ <div id="list"><p class="empty">Loading races…</p></div>
+</main>
+<footer><div class="wrap">KR MOTOR SPORT SRL · Viale Montesi 5, 35025 Cartura (PD), Italy</div></footer>
+<div class="krc" style="font-size:11px;line-height:1;color:#6b6e75;text-align:center;padding:0 16px 16px;margin-top:-6px">© <script>document.write(new Date().getFullYear())</script> KR Servizi</div>
+<script>
+(async()=>{
+ const {TEAMS,SER,esc,get,today,fmt,range,status,title,chips,teamOf,tests,byDate}=KR;
+ const qs=new URLSearchParams(location.search),team=TEAMS[qs.get('team')]?qs.get('team'):'oknj',T=TEAMS[team];
+ document.getElementById('h').textContent=T.name;document.getElementById('lead').textContent=T.lead;document.title=T.name+' · KR Motorsport';
+ let cal=[];try{cal=(await get('../','live/data/calendar.json')).events||[]}catch(e){}
+ // finished races drop off the list
+ const T0=team==='academy'?[]:await tests('../');
+ const races=cal.concat(T0).filter(c=>c.start>='2027-01-01'&&teamOf(c,team)&&status(c)!=='done').sort(byDate);
+ const href=c=>`../race/?id=${encodeURIComponent(c.id)}&team=${team}`;
+ // next race box
+ const nx=races.find(c=>status(c)!=='done');
+ const pad=n=>String(n).padStart(2,'0');
+ const drawNext=()=>{if(!nx){document.getElementById('next').innerHTML='';return}
+  const st=status(nx);let cd='';
+  if(st==='next'){let s=Math.max(0,Math.floor((Date.parse(nx.start+'T08:00:00+01:00')-Date.now())/1000));const d=Math.floor(s/86400);s%=86400;
+   cd=`<div class="cd">${d}<small>d</small> ${pad(Math.floor(s/3600))}<small>h</small> ${pad(Math.floor(s%3600/60))}<small>m</small></div>`}
+  else cd='<div class="cd" style="color:var(--green)">On now</div>';
+  document.getElementById('next').innerHTML=`<a class="panel next" href="${href(nx)}"><div><div class="lbl">${st==='now'?(nx.test?'Testing now':'This weekend'):(nx.test?'Next test':'Next race')}</div>
+   <div class="t">${esc(title(nx))}</div><div class="w">${range(nx.start,nx.end)} · ${esc(nx.track)}</div></div>${cd}</a>`};
+ drawNext();setInterval(drawNext,30000);
+ // championship filter
+ const series=[...new Set(races.map(c=>c.series))];
+ const label=s=>s==='test'?'Tests':races.find(c=>c.series===s).name.replace(/^Champions of the Future/,'COTF').replace(/^Trofeo .*/,'Trofeo').replace(/ Championship$/,'').replace(/ Series$/,'');
+ const lbls={};series.forEach(s=>{const l=label(s);(lbls[l]=lbls[l]||[]).push(s)});
+ let sel=null;
+ const F=document.getElementById('filters');
+ F.innerHTML=`<button type="button" data-k="" aria-pressed="true">All (${races.length})</button>`+Object.keys(lbls).map(l=>`<button type="button" data-k="${esc(l)}" aria-pressed="false">${esc(l)}</button>`).join('');
+ F.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;sel=b.dataset.k||null;F.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
+ const draw=()=>{
+  const L=races.filter(c=>!sel||lbls[sel].includes(c.series));
+  if(!L.length){document.getElementById('list').innerHTML='<p class="empty panel">No races.</p>';return}
+  const by={};L.forEach(c=>{const m=c.start.slice(0,7);(by[m]=by[m]||[]).push(c)});
+  document.getElementById('list').innerHTML=Object.keys(by).map(m=>`<section class="month"><h2>${fmt(m+'-01',{month:'long'})}<span>${by[m].length} ${by[m].length>1?'events':'event'}</span></h2><div class="list">${
+   by[m].map(c=>{const st=status(c);return `<a class="race s-${st}${c.test?' t':''}${c===nx?' hl':''}" href="${href(c)}" style="--s:${SER[c.series]||'#6b6e75'}">
+    <div class="d"><b>${+c.start.slice(8)}${c.end!==c.start?'–'+ +c.end.slice(8):''}</b><small>${fmt(c.start,{month:'short'})}${c.start.slice(5,7)!==c.end.slice(5,7)?' / '+fmt(c.end,{month:'short'}):''}</small></div>
+    <div><div class="n">${c.test?'<span class="tb">Test</span>'+(c.name!=='Test'?esc(c.name):''):esc(title(c))}</div><div class="m">${esc(c.track)}</div></div>
+    <div class="r"><div class="chips">${c.test?chips(c.classes):chips(c.classes,T.classes)}</div>${st==='now'?'<span class="st now">On now</span>':c===nx?'<span class="st nx">Next</span>':st==='done'?'<span class="st">Done</span>':''}<span class="arrow">→</span></div></a>`}).join('')}</div></section>`).join('');
+ };draw();
+})();
+</script>
+</body>
+</html>

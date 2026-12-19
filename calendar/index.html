@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script src="../assets/gate.js" data-home="../"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2027 Race Calendar · KR Motorsport</title>
+<meta name="theme-color" content="#161617">
+<style>
+@font-face{font-family:Inter;font-weight:300;src:url(../fonts/inter-300.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Inter;font-weight:700;src:url(../fonts/inter-700.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Inter;font-weight:800;src:url(../fonts/inter-800.woff2) format("woff2");font-display:swap}
+:root{color-scheme:dark;--bg:#161617;--panel:#1d1e21;--ink:#f4f4f2;--mute:#8e9198;--line:#2c2e33;--kr-yellow:#fdc619;
+ --kr-stripe:linear-gradient(90deg,#b92630 0 33.4%,#f36527 0 66.7%,#59aee4 0)}
+*{box-sizing:border-box}
+html{background:var(--bg);scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font:400 16px/1.45 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;position:relative}
+body::before{content:"";position:absolute;top:0;left:0;width:26px;height:28px;background:var(--kr-stripe)}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--kr-yellow);outline-offset:3px}
+.wrap{width:100%;max-width:1400px;margin:0 auto;padding:0 24px}
+.top{padding:40px 0 18px;border-bottom:1px solid var(--line)}
+.back{font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;color:var(--mute)}
+.back:hover{color:var(--ink)}
+.head{display:flex;flex-wrap:wrap;align-items:flex-end;gap:16px 24px;padding-top:30px;padding-bottom:22px}
+h1{margin:0;font-weight:800;text-transform:uppercase;letter-spacing:-.025em;line-height:.95;font-size:clamp(34px,6vw,64px);position:relative;padding-bottom:18px}
+h1::after{content:"";position:absolute;left:0;bottom:0;width:80px;height:5px;background:var(--kr-stripe)}
+.btn{margin-left:auto;display:inline-flex;align-items:center;min-height:46px;padding:0 20px;background:var(--ink);color:#161617;text-decoration:none;
+ font-weight:700;font-size:13px;letter-spacing:.12em;text-transform:uppercase;border-radius:2px}
+.btn:hover{background:#fff}
+nav{position:sticky;top:0;z-index:2;background:rgba(22,22,23,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:6px;padding-top:10px;padding-bottom:10px;overflow-x:auto}
+nav a{flex:none;font-weight:700;font-size:13px;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;padding:9px 14px;border:1px solid var(--line);border-radius:2px;color:var(--mute)}
+nav a:hover,nav a.now{color:var(--ink);border-color:var(--ink)}
+.pages{display:flex;flex-direction:column;gap:22px;padding-top:22px;padding-bottom:50px}
+.pg{scroll-margin-top:70px}
+.pg a{display:block;border-radius:2px;overflow:hidden;border:1px solid var(--line)}
+.pg img{display:block;width:100%;height:auto;background:#f1f0ea}
+.hint{color:var(--mute);font-size:14px;margin:12px 0 0}
+footer{border-top:1px solid var(--line);padding:24px 0 32px;color:var(--mute);font-size:14px}
+@media(max-width:600px){.wrap{padding:0 14px}.btn{margin-left:0}}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap"><a class="back" href="../team/">← KR Motorsport</a></div></div>
+<main>
+ <div class="wrap head">
+  <div><h1>2027 Race Calendar</h1><p class="hint">Tap a page to open it full size.</p></div>
+  <a class="btn" href="2027-KR-Motorsport-Race-Calendar.pdf" download="2027 KR Global Motorsport Company - Race Calendar.pdf">Download PDF</a>
+ </div>
+ <nav aria-label="Calendar pages"><div class="wrap">
+  <a href="#jan-apr" data-m="1-4">January – April</a>
+  <a href="#may-aug" data-m="5-8">May – August</a>
+  <a href="#sep-dec" data-m="9-12">September – December</a>
+ </div></nav>
+ <div class="wrap pages">
+  <section class="pg" id="jan-apr"><a href="2027-calendar-1.webp" target="_blank" rel="noopener"><img src="2027-calendar-1.webp" width="4021" height="2842" alt="2027 race calendar, January to April"></a></section>
+  <section class="pg" id="may-aug"><a href="2027-calendar-2.webp" target="_blank" rel="noopener"><img src="2027-calendar-2.webp" width="4021" height="2842" alt="2027 race calendar, May to August" loading="lazy"></a></section>
+  <section class="pg" id="sep-dec"><a href="2027-calendar-3.webp" target="_blank" rel="noopener"><img src="2027-calendar-3.webp" width="4021" height="2842" alt="2027 race calendar, September to December" loading="lazy"></a></section>
+ </div>
+</main>
+<footer><div class="wrap">KR MOTOR SPORT SRL · Viale Montesi 5, 35025 Cartura (PD), Italy</div></footer>
+<div class="krc" style="font-size:11px;line-height:1;color:#6b6e75;text-align:center;padding:0 16px 16px;margin-top:-6px">© <script>document.write(new Date().getFullYear())</script> KR Servizi</div>
+<script>
+// highlight the four months we are in (2027 only)
+{const d=new Date(),m=d.getMonth()+1;if(d.getFullYear()===2027)document.querySelectorAll('nav a').forEach(a=>{const[x,y]=a.dataset.m.split('-').map(Number);if(m>=x&&m<=y)a.classList.add('now')})}
+</script>
+</body>
+</html>
