@@ -35,6 +35,11 @@
 .ses .g{color:var(--mute);font-size:13.5px;text-align:right}
 .ses.adm{color:var(--mute)}
 .drv{display:flex;flex-direction:column;gap:6px}
+.dcl+.dcl{margin-top:18px}
+.dch{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:4px}
+.dch .cnt{color:var(--mute);font-size:13px}
+.dch .btn{margin-left:auto}
+.acts.el{margin-top:16px}.acts.el:empty{display:none}
 .drv div{display:flex;align-items:center;gap:10px;padding:7px 0;border-top:1px solid var(--line)}
 .drv b{font-variant-numeric:tabular-nums;min-width:40px;text-align:center;padding:2px 6px;border-radius:2px;color:#fff;background:var(--c)}
 .also a{display:block;padding:10px 0;border-top:1px solid var(--line);text-decoration:none}
@@ -97,10 +102,26 @@
   tt=Object.keys(by).sort().map(d=>`<div class="day"><h3>${fmt(d,{weekday:'long',day:'numeric',month:'long'})}</h3>${
    by[d].sort((a,b)=>a.t<b.t?-1:1).map(s=>`<div class="ses${s.sec==='Admin'?' adm':''}"><span class="t">${s.t}</span><span class="chips">${chips([].concat(s.cls),cls)}</span><span>${esc(s.label)}</span><span class="g">${esc(s.extra==='race'?'':String(s.extra||'').replace(/^grid /,'grid '))}</span></div>`).join('')}</div>`).join('');
  }
- // our drivers
- let dr='<p class="empty" style="padding:0">Appears here when the entry list is out.</p>';
- if(ev&&ev.drivers){const L=cls.flatMap(k=>(ev.drivers[k]||[]).map(d=>[k,...d]));
-  if(L.length)dr='<div class="drv">'+L.map(([k,n,f,l])=>`<div><b style="--c:${COL[k]||'#6b6e75'}">${n}</b><span>${esc(f)} <strong>${esc(l)}</strong></span><span class="chips" style="margin-left:auto">${chips([k])}</span></div>`).join('')+'</div>'}
+ // live timing and results links (event file first, then the calendar)
+ const LT=(ev&&ev.liveTiming)||c.liveTiming||(ev&&ev.timing&&ev.timing.page)||(c.timing&&c.timing.page)||'';
+ const RS=(ev&&ev.results)||c.results||'';
+ // our drivers, by class, sorted by race number, with a link to the full entry list
+ const src=(ev&&ev.sources&&ev.sources.organiser)||c.source||'';
+ const EL=ev&&ev.entryList; // a link for all classes, or {"OKNJ": link, ...}
+ const elFor=k=>EL?(typeof EL==='string'?EL:(EL[k]||EL.all||'')):'';
+ const elBtn=(u,t)=>u?`<a class="btn ghost sm" href="${esc(u)}" target="_blank" rel="noopener">${t}</a>`:'';
+ let dr='';
+ const L=ev&&ev.drivers?cls.filter(k=>(ev.drivers[k]||[]).length):[];
+ if(L.length){
+  dr=L.map(k=>{const D=[...ev.drivers[k]].sort((a,b)=>(+a[0]||999)-(+b[0]||999));
+   const one=EL&&typeof EL!=='string'&&EL[k];
+   return `<div class="dcl"><div class="dch"><span class="chips">${chips([k])}</span><span class="cnt">${D.length} driver${D.length>1?'s':''}</span>${one?elBtn(EL[k],'Full entry list →'):''}</div>
+    <div class="drv">${D.map(([n,f,l])=>`<div><b style="--c:${COL[k]||'#6b6e75'}">${esc(String(n))}</b><span>${esc(f)} <strong>${esc(l)}</strong></span></div>`).join('')}</div></div>`}).join('');
+ }else dr='<p class="empty" style="padding:0">Appears here when the entry list is out.</p>';
+ // full entry list: one link for the event, or the organiser's site when the list is not linked yet
+ const allEL=EL&&(typeof EL==='string'?EL:EL.all);
+ const perClass=EL&&typeof EL!=='string'&&cls.some(k=>EL[k]);
+ dr+=`<div class="acts el">${allEL?elBtn(allEL,'Full entry list →'):perClass?'':elBtn(src,'Full entry list on the organiser site →')}</div>`;
  const none='<p class="empty" style="padding:0">Not published yet.</p>';
  const fileLink=f=>f?`<a class="btn ghost sm" href="../info/${encodeURI(f.file)}" target="_blank" rel="noopener">Open ${f.file.toLowerCase().endsWith('.pdf')?'PDF':'file'} →</a>`:'';
  const upd=x=>x&&x.updated?`<p class="upd">Updated ${fmt(x.updated,{day:'numeric',month:'short'})}</p>`:'';
@@ -147,7 +168,7 @@
   </div>`}`:`<section class="hero"><p class="eyebrow">${esc(c.name)}</p><h1>${esc(c.round||c.name)}</h1>
    <div class="meta"><span><b>${range(c.start,c.end)}</b></span><span>${esc(c.track)}</span><span class="chips">${chips(cls)}</span></div></section>
   <section class="panel status" style="--s:${SER[c.series]||''}"><div><div class="lbl" id="sl"></div><div class="cd" id="cd"></div></div>
-   <div class="acts">${DRV?'':`<a class="btn" href="../live/?event=${encodeURIComponent(c.id)}">Open in KR Live →</a>`}${c.source?`<a class="btn ghost" href="${esc(c.source)}" target="_blank" rel="noopener">Organiser website</a>`:''}</div></section>
+   <div class="acts">${DRV?'':`<a class="btn" href="../live/?event=${encodeURIComponent(c.id)}">Open in KR Live →</a>`}${LT?`<a class="btn ghost" href="${esc(LT)}" target="_blank" rel="noopener">Live timing ↗</a>`:''}${RS?`<a class="btn ghost" href="${esc(RS)}" target="_blank" rel="noopener">Results ↗</a>`:''}${c.source?`<a class="btn ghost" href="${esc(c.source)}" target="_blank" rel="noopener">Organiser website</a>`:''}</div></section>
   ${DRV?drvBox:`  <div class="trio">
    <section id="hotel"><h2 class="sec">Hotel</h2><div class="panel box">${hotel}</div></section>
    <section id="rooming"><h2 class="sec">Rooming list</h2><div class="panel box">${rooming}</div></section>
