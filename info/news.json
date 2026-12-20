@@ -3,6 +3,11 @@
  "news": [
   {
    "date": "2026-12-20",
+   "text": "Install KR Motorsport as an app on your phone",
+   "link": ""
+  },
+  {
+   "date": "2026-12-20",
    "text": "New driver form for parents in the Driver menu",
    "link": "newdriver/"
   },

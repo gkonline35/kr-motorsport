@@ -5,6 +5,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Driver · KR Motorsport</title>
 <meta name="theme-color" content="#161617">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" type="image/png" href="../icons/favicon-48.png">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="KR Motorsport">
+<script src="../assets/pwa.js" data-root="../" defer></script>
 <script src="../assets/kr.js"></script>
 <style>
 @font-face{font-family:Inter;font-weight:300;src:url(../fonts/inter-300.woff2) format("woff2");font-display:swap}
@@ -110,6 +118,13 @@ footer .r{margin-left:auto}
 @media(max-width:900px){.tile,.tile.w3{grid-column:span 3}
 @media(max-width:600px){.wrap{padding:0 16px}.menu{gap:10px}.tile,.tile.w3{grid-column:span 6;min-height:0}.hero{padding:40px 0 28px}footer .r{margin-left:0}}
 @media(prefers-reduced-motion:reduce){a.tile{transition:none}a.tile:hover{transform:none}}
+.inst{display:flex;gap:18px;align-items:flex-start;border:1px solid var(--line);background:var(--panel);padding:20px 22px;max-width:720px}
+.inst img{border-radius:14px;flex:none}
+.inst h2{margin:0 0 6px;font-weight:800;text-transform:uppercase;font-size:18px;letter-spacing:-.01em}
+.inst p{margin:0 0 12px;color:var(--mute);font-size:15px}
+.inst p b{color:var(--ink)}
+.inst .btn{cursor:pointer;font-family:inherit}
+#install[hidden],.inst [hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -156,6 +171,14 @@ footer .r{margin-left:auto}
    <div class="foot"><span class="go">Fill in the form →</span></div>
   </a>
  </nav>
+
+ <div id="install" hidden style="margin:28px 0 10px">
+  <div class="inst">
+   <img src="../icons/icon-192.png" alt="" width="64" height="64">
+   <div><h2>Install the KR Motorsport app</h2><p data-tip></p>
+   <button class="btn" type="button" data-install hidden>Install</button></div>
+  </div>
+ </div>
 </main>
 
 <footer><div class="wrap">
