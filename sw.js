@@ -1,7 +1,7 @@
 // KR Motorsport app: works offline with the last pages and data you opened.
 // Pages and data: always try the internet first (so timetables and groups are fresh), use the saved copy when offline.
 // Fonts, pictures and icons: use the saved copy, refresh it in the background.
-const CACHE='kr-v1';
+const CACHE='kr-v2';
 const CORE=['./','index.html','team/','driver/','races/','race/','calendar/','invoice/','lineup/','suit/','newdriver/',
  'assets/kr.css','assets/kr.js','assets/gate.js','assets/pwa.js','manifest.webmanifest',
  'img/logo-korus.png','img/logo-kr-global.png','icons/icon-192.png','info/news.json','info/tests.json','live/data/calendar.json'];
