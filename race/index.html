@@ -67,6 +67,27 @@
 .trio a:not(.btn){text-decoration:none;border-bottom:1px solid var(--line)}
 .btn.sm{min-height:38px;padding:0 14px;font-size:12px;margin-top:6px}
 @media(max-width:800px){.trio{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.status{grid-template-columns:1fr}.status .acts{justify-content:flex-start}}
+.tps{margin-top:22px;scroll-margin-top:16px}
+.tpt{margin:0 0 6px;font-size:15px;color:var(--mute)}.tpt b{color:var(--ink)}
+.tpl{margin:18px 0 10px;font-weight:800;text-transform:uppercase;font-size:15px;letter-spacing:.02em}
+.tpg{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.tpc{border:1px solid var(--line);border-top:4px solid var(--c);background:var(--bg);padding:12px 14px}
+.tph{display:flex;justify-content:space-between;gap:8px;align-items:baseline;flex-wrap:wrap}
+.tpk{font-weight:800;font-size:14px;text-transform:uppercase;letter-spacing:.04em}
+.tptm{font-weight:700;font-size:13.5px;color:var(--c);font-variant-numeric:tabular-nums}
+.tpr{margin:4px 0 0;color:var(--mute);font-size:13.5px}
+.tpc ul{list-style:none;margin:10px 0 0;padding:0}
+.tpc li{display:flex;flex-direction:column;padding:6px 0;border-top:1px solid var(--line)}
+.tpn{font-weight:700;font-size:14.5px}.tpn em{font-style:normal;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#161617;background:var(--c);padding:1px 6px;margin-left:6px;border-radius:2px}
+.tpd{color:var(--mute);font-size:13px}
+.tpno{margin:8px 0 0;font-size:13px;color:var(--mute)}
+.exm{color:var(--kr-orange)}
+.tvw{overflow-x:auto;margin:8px 0 12px}
+.tvt{width:100%;border-collapse:collapse;font-size:14px}
+.tvt th{text-align:left;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);padding:6px 10px 6px 0;border-bottom:1px solid var(--line)}
+.tvt td{padding:8px 10px 8px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.tvt td b{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--kr-blue)}
+.tvn{font-weight:700;white-space:nowrap}
 </style>
 <script src="../assets/kr.js"></script>
 </head>
@@ -91,6 +112,9 @@
  document.title=title(c)+' · KR Motorsport';
  let ev=null;if(c.file){try{ev=await get('../','live/data/'+c.file)}catch(e){}}
  let info={};if(!DRV){try{info=(await get('../','info/races.json'))[c.id]||{}}catch(e){}}
+ // travel sheet: link to this race's tab, and the copy of that tab (info/travel/<id>.json)
+ let TSH=null,TV=null;if(!DRV){try{const m=await get('../','info/travel-sheet.json');const t=m.events&&m.events[c.id];if(t)TSH={url:m.sheet+'#gid='+t.gid,tab:t.tab}}catch(e){}
+  try{TV=await get('../','info/travel/'+c.id+'.json')}catch(e){}}
  const cls=c.test?(c.classes||[]):(c.classes||[]).filter(k=>!only||only.includes(k));
  const st=status(c);
  const also=cal.filter(x=>x.id!==c.id&&x.start<=c.end&&x.end>=c.start);
@@ -129,7 +153,31 @@
  const hotel=H?`<p class="hn">${esc(H.name||'')}</p>${H.address?`<p>${esc(H.address)}</p>`:''}${H.phone?`<p><a href="tel:${esc(H.phone.replace(/\s/g,''))}">${esc(H.phone)}</a></p>`:''}${H.notes?`<p class="mu">${esc(H.notes)}</p>`:''}
    ${H.map||H.address?`<a class="btn ghost sm" href="${esc(H.map||'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent((H.name||'')+' '+H.address))}" target="_blank" rel="noopener">Directions →</a>`:''}`:none;
  const rooming=Rm&&(Rm.file||Rm.text)?`${Rm.text?`<p>${esc(Rm.text).replace(/\n/g,'<br>')}</p>`:''}${fileLink(Rm.file?Rm:null)}${upd(Rm)}`:none;
- const travel=Tr&&(Tr.file||Tr.text)?`${Tr.text?`<p>${esc(Tr.text).replace(/\n/g,'<br>')}</p>`:''}${fileLink(Tr.file?Tr:null)}${upd(Tr)}`:none;
+ // structured travel plan (made from the KR Travel Planner sheet): legs → cars / van / truck → people
+ const TP=Tr&&Tr.legs&&Tr.legs.length?Tr:null;
+ const tpCount=TP?(TP.total||new Set(TP.legs.flatMap(l=>l.groups.flatMap(g=>(g.people||[]).map(p=>[].concat(p)[0])))).size):0;
+ const tpCars=TP?TP.legs[0].groups.reduce((a,g)=>(a[g.kind]=(a[g.kind]||0)+1,a),{}):{};
+ const tpSum=TP?[`${tpCount} people`,tpCars.car?`${tpCars.car} rental car${tpCars.car>1?'s':''}`:'',tpCars.van?`${tpCars.van} team van${tpCars.van>1?'s':''}`:'',tpCars.truck?'truck':''].filter(Boolean).join(' · '):'';
+ const KIND={car:['Rental car','#59aee4'],van:['Team van','#f36527'],truck:['Truck','#b92630'],other:['Other','#8e9198']};
+ const tpFull=TP?`<section id="travelplan" class="tps"><h2 class="sec">Travel plan${TP.example?' · <span class="exm">Example</span>':''}</h2><div class="panel box">
+   <p class="tpt"><b>Total: ${tpCount} people</b>${tpSum.replace(/^\d+ people/,'')}</p>
+   ${TP.legs.map(l=>`<h3 class="tpl">${esc(l.title)}</h3><div class="tpg">${l.groups.map(g=>{const K=KIND[g.kind]||KIND.other;return `<div class="tpc" style="--c:${K[1]}">
+     <div class="tph"><span class="tpk">${esc(g.label||K[0])}</span>${g.time?`<span class="tptm">${esc(g.time)}</span>`:''}</div>
+     ${g.route?`<p class="tpr">${esc(g.route)}</p>`:''}
+     <ul>${(g.people||[]).map(p=>{const[n,d]=[].concat(p);return `<li><span class="tpn">${esc(n)}${g.driver===n?' <em>driver</em>':''}</span>${d?`<span class="tpd">${esc(d)}</span>`:''}</li>`}).join('')}</ul>
+     ${g.note?`<p class="tpno">${esc(g.note)}</p>`:''}</div>`}).join('')}</div>`).join('')}
+   ${TP.notes?`<p class="mu" style="margin-top:14px">${esc(TP.notes).replace(/\n/g,'<br>')}</p>`:''}${upd(TP)}</div></section>`:'';
+ const sheetBtn=TSH?`<a class="btn ghost sm" href="${esc(TSH.url)}" target="_blank" rel="noopener">Open travel sheet ↗</a>`:'';
+ const TR=TV&&TV.rows&&TV.rows.length?TV.rows:null;
+ const byCount=TR?Object.entries(TR.reduce((a,r)=>{const k=r.arrivalBy||'Not set';a[k]=(a[k]||0)+1;return a},{})).map(([k,n])=>`${n} ${k}`).join(' · '):'';
+ const tvSum=TR?`<p class="hn">${TR.length} people</p><p class="mu">${esc(byCount)}</p>`:'';
+ const tvFull=TR?`<section id="travellist" class="tps"><h2 class="sec">Who travels how${TV.example?' · <span class="exm">Example</span>':''}</h2><div class="panel box">
+   <p class="tpt"><b>Total: ${TR.length} people</b>${TSH?` · from the travel sheet`:''}</p>
+   <div class="tvw"><table class="tvt"><thead><tr><th>Name</th><th>Team</th><th>Arrival</th><th>Return</th></tr></thead><tbody>
+   ${TR.map(r=>`<tr><td class="tvn">${esc(r.name)}</td><td>${esc(r.team||'')}</td><td>${r.arrivalBy?`<b>${esc(r.arrivalBy)}</b> `:''}${esc(r.arrival||'')}</td><td>${r.returnBy?`<b>${esc(r.returnBy)}</b> `:''}${esc(r.ret||'')}</td></tr>`).join('')}
+   </tbody></table></div>${sheetBtn}${upd(TV)}</div></section>`:'';
+ const travel0=TP?`<p class="hn">${esc(tpSum)}</p><a class="btn ghost sm" href="#travelplan">See the full plan ↓</a>${upd(TP)}`:Tr&&(Tr.file||Tr.text)?`${Tr.text?`<p>${esc(Tr.text).replace(/\n/g,'<br>')}</p>`:''}${fileLink(Tr.file?Tr:null)}${upd(Tr)}`:none;
+ const travel=(TP||(Tr&&(Tr.file||Tr.text)))?travel0+(TR&&!TP?tvSum:'')+(TR?'<a class="btn ghost sm" href="#travellist">Who travels how ↓</a>':'')+sheetBtn:TR?tvSum+'<a class="btn ghost sm" href="#travellist">Who travels how ↓</a>'+sheetBtn:(sheetBtn?'<p class="mu">Not filled in yet.</p>'+sheetBtn:travel0);
  // groups: free practice (from the timetable), qualifying series and heat group, for each of our drivers
  let grp='<p class="empty" style="padding:0">Appears here when the organiser publishes the groups.</p>';
  if(ev&&ev.drivers){
@@ -165,7 +213,7 @@
    <section id="hotel"><h2 class="sec">Hotel</h2><div class="panel box">${hotel}</div></section>
    <section id="rooming"><h2 class="sec">Rooming list</h2><div class="panel box">${rooming}</div></section>
    <section id="travel"><h2 class="sec">Travel plan</h2><div class="panel box">${travel}</div></section>
-  </div>`}`:`<section class="hero"><p class="eyebrow">${esc(c.name)}</p><h1>${esc(c.round||c.name)}</h1>
+  </div>${tpFull}${tvFull}`}`:`<section class="hero"><p class="eyebrow">${esc(c.name)}</p><h1>${esc(c.round||c.name)}</h1>
    <div class="meta"><span><b>${range(c.start,c.end)}</b></span><span>${esc(c.track)}</span><span class="chips">${chips(cls)}</span></div></section>
   <section class="panel status" style="--s:${SER[c.series]||''}"><div><div class="lbl" id="sl"></div><div class="cd" id="cd"></div></div>
    <div class="acts">${DRV?'':`<a class="btn" href="../live/?event=${encodeURIComponent(c.id)}">Open in KR Live →</a>`}${LT?`<a class="btn ghost" href="${esc(LT)}" target="_blank" rel="noopener">Live timing ↗</a>`:''}${RS?`<a class="btn ghost" href="${esc(RS)}" target="_blank" rel="noopener">Results ↗</a>`:''}${c.source?`<a class="btn ghost" href="${esc(c.source)}" target="_blank" rel="noopener">Organiser website</a>`:''}</div></section>
@@ -173,7 +221,7 @@
    <section id="hotel"><h2 class="sec">Hotel</h2><div class="panel box">${hotel}</div></section>
    <section id="rooming"><h2 class="sec">Rooming list</h2><div class="panel box">${rooming}</div></section>
    <section id="travel"><h2 class="sec">Travel plan</h2><div class="panel box">${travel}</div></section>
-  </div>`}
+  </div>${tpFull}${tvFull}`}
   <section id="groups" class="gsec"><h2 class="sec">Groups</h2><div class="panel box">${grp}</div></section>
   <div class="grid">
    <section><h2 class="sec">Timetable${ev&&ev.timetable?' · '+esc(ev.timetable):''}</h2><div class="panel box">${tt}</div></section>

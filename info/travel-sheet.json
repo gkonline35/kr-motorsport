@@ -1,0 +1,282 @@
+{
+ "_help": "Travel sheet tab per race/test. info/travel/<id>.json holds a copy of that tab, made by the scheduled task.",
+ "sheet": "https://docs.google.com/spreadsheets/d/1898g2zO7u8WSM7COxs-3Rj7mQHGTrgDuy3ZLlZiebFs/edit",
+ "events": {
+  "2027-test-sarno-0112": {
+   "tab": "12 Jan Test Sarno",
+   "gid": 1706849078
+  },
+  "2027-cotfa-macau-coloane": {
+   "tab": "15 Jan Academy Macau",
+   "gid": 246354799
+  },
+  "2027-test-muro-leccese-0115": {
+   "tab": "15 Jan Test La Conca",
+   "gid": 1887290107
+  },
+  "2027-wsk-sms-r1-la-conca": {
+   "tab": "21 Jan WSK SM R1 La Conca",
+   "gid": 1138040689
+  },
+  "2027-test-valencia-0122": {
+   "tab": "22 Jan Test Valencia",
+   "gid": 305158818
+  },
+  "2027-test-campillos-0126": {
+   "tab": "26 Jan Test Campillos",
+   "gid": 151062470
+  },
+  "2027-wsk-sms-r2-sarno": {
+   "tab": "28 Jan WSK SM R2 Sarno",
+   "gid": 1628742497
+  },
+  "2027-test-viterbo-0202": {
+   "tab": "02 Feb Test Viterbo",
+   "gid": 295061104
+  },
+  "2027-cotf-winter-r1-campillos": {
+   "tab": "04 Feb COTF Winter R1 Campillos",
+   "gid": 372151500
+  },
+  "2027-wsk-sms-r3-viterbo": {
+   "tab": "11 Feb WSK SM R3 Viterbo",
+   "gid": 786115570
+  },
+  "2027-test-franciacorta-0216": {
+   "tab": "16 Feb Test Franciacorta",
+   "gid": 611004441
+  },
+  "2027-test-zuera-0217": {
+   "tab": "17 Feb Test Zuera",
+   "gid": 719721514
+  },
+  "2027-cotf-winter-r2-zuera": {
+   "tab": "25 Feb COTF Winter R2 Zuera",
+   "gid": 62418998
+  },
+  "2027-wsk-sms-r4-franciacorta": {
+   "tab": "25 Feb WSK SM R4 Franciacorta",
+   "gid": 110434673
+  },
+  "2027-test-lonato-0302": {
+   "tab": "02 Mar Test Lonato",
+   "gid": 6122186
+  },
+  "2027-cotf-winter-r3-valencia": {
+   "tab": "04 Mar COTF Winter R3 Valencia",
+   "gid": 1404407810
+  },
+  "2027-wsk-sms-r5-lonato": {
+   "tab": "11 Mar WSK SM R5 Lonato",
+   "gid": 868350414
+  },
+  "2027-trofeo-margutti-lonato": {
+   "tab": "18 Mar Trofeo Margutti Lonato",
+   "gid": 88814904
+  },
+  "2027-cotfa-r1-valencia": {
+   "tab": "19 Mar Academy R1 Valencia",
+   "gid": 691071111
+  },
+  "2027-test-zuera-0320": {
+   "tab": "20 Mar Test Zuera",
+   "gid": 1857788293
+  },
+  "2027-cotf-r1-zuera": {
+   "tab": "24 Mar COTF R1 Zuera",
+   "gid": 1687502667
+  },
+  "2027-fia-euro-r1-zuera": {
+   "tab": "01 Apr FIA Euro R1 Zuera",
+   "gid": 1579217677
+  },
+  "2027-wsk-open-r1-lonato": {
+   "tab": "01 Apr WSK Open R1 Lonato",
+   "gid": 308471258
+  },
+  "2027-test-la-conca-0407": {
+   "tab": "07 Apr Test La Conca",
+   "gid": 651173709
+  },
+  "2027-cotfa-r2-portimão": {
+   "tab": "09 Apr Academy R2 Portimão",
+   "gid": 2019850083
+  },
+  "2027-aci-r1-la-conca": {
+   "tab": "15 Apr ACI R1 La Conca",
+   "gid": 1506820191
+  },
+  "2027-test-franciacorta-0421": {
+   "tab": "21 Apr Test Franciacorta",
+   "gid": 715899818
+  },
+  "2027-fia-euro-r1-kz2-kristianstad": {
+   "tab": "22 Apr FIA KZ2 R1 Kristianstad",
+   "gid": 658439819
+  },
+  "2027-wsk-open-r2-franciacorta": {
+   "tab": "29 Apr WSK Open R2 Franciacorta",
+   "gid": 67113825
+  },
+  "2027-test-silverstone-0430": {
+   "tab": "30 Apr Test Silverstone",
+   "gid": 1946359866
+  },
+  "2027-cotf-r2-silverstone": {
+   "tab": "05 May COTF R2 Silverstone",
+   "gid": 494726678
+  },
+  "2027-fia-euro-r2-silverstone": {
+   "tab": "13 May FIA Euro R2 Silverstone",
+   "gid": 1532988042
+  },
+  "2027-test-triscina-0515": {
+   "tab": "15 May Test Triscina",
+   "gid": 122009757
+  },
+  "2027-aci-r2-triscina": {
+   "tab": "20 May ACI R2 Triscina",
+   "gid": 1318337946
+  },
+  "2027-cotfa-r3-třinec": {
+   "tab": "28 May Academy R3 Třinec",
+   "gid": 1474177015
+  },
+  "2027-test-genk-0528": {
+   "tab": "28 May Test Genk",
+   "gid": 173914961
+  },
+  "2027-cotf-r3-genk": {
+   "tab": "02 Jun COTF R3 Genk",
+   "gid": 1719476504
+  },
+  "2027-wsk-open-r3-viterbo": {
+   "tab": "03 Jun WSK Open R3 Viterbo",
+   "gid": 292822825
+  },
+  "2027-fia-euro-r3-genk": {
+   "tab": "10 Jun FIA Euro R3 Genk",
+   "gid": 103760141
+  },
+  "2027-test-viterbo-0612": {
+   "tab": "12 Jun Test Viterbo",
+   "gid": 1958872325
+  },
+  "2027-aci-r3-viterbo": {
+   "tab": "17 Jun ACI R3 Viterbo",
+   "gid": 225961403
+  },
+  "2027-test-trinec-0623": {
+   "tab": "23 Jun Test Třinec",
+   "gid": 143581939
+  },
+  "2027-fia-euro-r2-kz2-wackersdorf": {
+   "tab": "01 Jul FIA KZ2 R2 Wackersdorf",
+   "gid": 200487739
+  },
+  "2027-test-cremona-0710": {
+   "tab": "10 Jul Test Cremona",
+   "gid": 1575278583
+  },
+  "2027-aci-r4-cremona": {
+   "tab": "15 Jul ACI R4 Cremona",
+   "gid": 183053956
+  },
+  "2027-test-trinec-0716": {
+   "tab": "16 Jul Test Třinec",
+   "gid": 1068538063
+  },
+  "2027-cotf-r4-třinec": {
+   "tab": "21 Jul COTF R4 Třinec",
+   "gid": 376022935
+  },
+  "2027-fia-euro-r4-třinec": {
+   "tab": "29 Jul FIA Euro R4 Třinec",
+   "gid": 605734502
+  },
+  "2027-cotfa-r4-sarno": {
+   "tab": "06 Aug Academy R4 Sarno",
+   "gid": 1812614398
+  },
+  "2027-cotf-sarno-oknj": {
+   "tab": "19 Aug COTF OKN Sarno",
+   "gid": 2131006946
+  },
+  "2027-test-sarno-0826": {
+   "tab": "26 Aug Test Sarno",
+   "gid": 1583080346
+  },
+  "2027-fia-wc-ok-n-ok-nj-sarno": {
+   "tab": "02 Sep FIA WC OKN Sarno",
+   "gid": 923162015
+  },
+  "2027-test-franciacorta-0907": {
+   "tab": "07 Sep Test Franciacorta",
+   "gid": 776027108
+  },
+  "2027-cotfa-r5-viterbo": {
+   "tab": "09 Sep Academy R5 Viterbo",
+   "gid": 1634531430
+  },
+  "2027-aci-r5-franciacorta": {
+   "tab": "16 Sep ACI R5 Franciacorta",
+   "gid": 1965170289
+  },
+  "2027-cotf-r5-tba": {
+   "tab": "23 Sep COTF R5 TBA",
+   "gid": 1545368353
+  },
+  "2027-wsk-super-kz2-ugento": {
+   "tab": "23 Sep WSK Super Cup KZ2 Ugento",
+   "gid": 1042156045
+  },
+  "2027-fia-world-kz2-ugento": {
+   "tab": "30 Sep FIA World KZ2 Ugento",
+   "gid": 1217352278
+  },
+  "2027-test-viterbo-1007": {
+   "tab": "07 Oct Test Viterbo",
+   "gid": 344342086
+  },
+  "2027-wsk-final-r1-viterbo": {
+   "tab": "14 Oct WSK Final R1 Viterbo",
+   "gid": 1174967794
+  },
+  "2027-cotf-r6-tba": {
+   "tab": "22 Oct COTF R6 TBA",
+   "gid": 816065186
+  },
+  "2027-fia-world-ok-junior-bahrain": {
+   "tab": "04 Nov FIA World OK Bahrain",
+   "gid": 823360594
+  },
+  "2027-test-lonato-1110": {
+   "tab": "10 Nov Test Lonato",
+   "gid": 1489567144
+  },
+  "2027-trofeo-delle-industrie-lonato": {
+   "tab": "11 Nov Trofeo Industrie Lonato",
+   "gid": 205358112
+  },
+  "2027-test-lonato-1115": {
+   "tab": "15 Nov Test Lonato",
+   "gid": 762621582
+  },
+  "2027-cotf-r7-tba": {
+   "tab": "18 Nov COTF R7 TBA",
+   "gid": 1546752597
+  },
+  "2027-test-cremona-1118": {
+   "tab": "18 Nov Test Cremona",
+   "gid": 263092381
+  },
+  "2027-wsk-final-r2-cremona": {
+   "tab": "25 Nov WSK Final R2 Cremona",
+   "gid": 211796859
+  },
+  "2027-wsk-final-r3-lonato": {
+   "tab": "02 Dec WSK Final R3 Lonato",
+   "gid": 1578001902
+  }
+ }
+}

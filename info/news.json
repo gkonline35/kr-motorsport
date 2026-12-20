@@ -3,6 +3,11 @@
  "news": [
   {
    "date": "2026-12-20",
+   "text": "Travel plan on race pages: who travels how, with a link to the travel sheet",
+   "link": "team/"
+  },
+  {
+   "date": "2026-12-20",
    "text": "Install KR Motorsport as an app on your phone",
    "link": ""
   },
