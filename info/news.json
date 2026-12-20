@@ -3,6 +3,11 @@
  "news": [
   {
    "date": "2026-12-20",
+   "text": "New driver form for parents in the Driver menu",
+   "link": "newdriver/"
+  },
+  {
+   "date": "2026-12-20",
    "text": "Racing suit order in the Driver menu, invoice details by email",
    "link": "driver/"
   },
