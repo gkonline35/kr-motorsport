@@ -78,6 +78,7 @@ footer a:hover{color:var(--ink)}
 footer .r{margin-left:auto}
 
 .tile.w3{grid-column:span 3}
+.tile[hidden]{display:none!important}
 .tile.full,.tile.full.w3{grid-column:1/-1!important}
 .tile.lv::before{background:var(--kr-stripe)}
 .ne{font-size:14px;border-left:3px solid var(--kr-orange);padding-left:10px;display:flex;flex-direction:column;gap:2px}
@@ -142,6 +143,18 @@ footer .r{margin-left:auto}
    <p class="nxr" data-team="ok"></p>
    <div class="foot"><span class="chip" style="--c:var(--ok)">OK</span><span class="chip" style="--c:var(--okj)">OKJ</span><span class="go">All races →</span></div>
   </a>
+  <a class="tile full" href="../suit/" style="--c:var(--kr-blue)">
+   <span class="n">03</span>
+   <h2>Racing suit</h2>
+   <p>Order a new suit: measurement form and email request.</p>
+   <div class="foot"><span class="go">Order →</span></div>
+  </a>
+  <a class="tile full" id="ndTile" hidden href="../newdriver/" style="--c:var(--kr-orange)">
+   <span class="n">04</span>
+   <h2>New driver</h2>
+   <p>Parents: fill in the driver and contact details for the team.</p>
+   <div class="foot"><span class="go">Fill in the form →</span></div>
+  </a>
  </nav>
 </main>
 
@@ -193,6 +206,12 @@ document.querySelectorAll('a[aria-disabled="true"]').forEach(a=>a.addEventListen
  };
  draw();setInterval(draw,30000);
 })();
+</script>
+<script>
+// New driver menu appears only once the form is connected to the Google Sheet (info/form.json)
+(async()=>{try{const k='../info/form.json';const pre=window.KR_DATA&&window.KR_DATA[k];
+ const c=pre!=null?(typeof pre==='string'?JSON.parse(pre):pre):await (await fetch(k,{cache:'no-store'})).json();
+ if((c.newDriverUrl||'').trim())document.getElementById('ndTile').hidden=false}catch(e){}})();
 </script>
 </body>
 </html>

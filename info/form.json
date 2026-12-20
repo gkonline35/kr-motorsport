@@ -1,0 +1,4 @@
+{
+ "_help": "newDriverUrl = the Google Apps Script web app URL that adds each new-driver form to the Google Sheet. Empty = form not connected yet.",
+ "newDriverUrl": ""
+}

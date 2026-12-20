@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Racing suit · KR Motorsport</title>
+<meta name="theme-color" content="#161617">
+<link rel="stylesheet" href="../assets/kr.css">
+<style>
+.steps{max-width:720px;margin:0 0 50px;padding:0;list-style:none;counter-reset:s}
+.steps li{position:relative;border:1px solid var(--line);background:var(--panel);padding:22px 22px 22px 74px;margin-bottom:14px;counter-increment:s}
+.steps li::before{content:counter(s,decimal-leading-zero);position:absolute;left:22px;top:22px;font-weight:800;font-size:22px;color:var(--kr-orange)}
+.steps h2{margin:0 0 6px;font-weight:800;text-transform:uppercase;font-size:20px;letter-spacing:-.01em}
+.steps p{margin:0 0 14px;color:var(--mute);font-size:15px;max-width:52ch}
+.steps p:last-child{margin-bottom:0}
+.acts{display:flex;flex-wrap:wrap;gap:10px}
+.btn.off{opacity:.45;pointer-events:none}
+@media(max-width:600px){.steps li{padding:18px 16px 18px 58px}.steps li::before{left:16px;top:18px;font-size:19px}}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap"><a class="back" href="../driver/">← Driver</a></div></div>
+<main class="wrap">
+ <section class="hero"><p class="eyebrow">Order</p><h1>Racing suit</h1><p class="lead">Order a new KR Motorsport racing suit in three steps.</p></section>
+ <ol class="steps">
+  <li><h2>Download the measurement form</h2>
+   <p>Freem bespoke suit order form 2027. Download it and replace DRIVER_NAME in the file name with the driver's name.</p>
+   <div class="acts" id="dl">
+    <a class="btn" id="pdf" href="FREEM_Bespoke_suit_order_form_2027_DRIVER_NAME.pdf" download>PDF form</a>
+   </div></li>
+  <li><h2>Fill in the measures</h2>
+   <p>Have someone measure the driver, in underwear only, with a tape measure, as shown on the form. Fill in every box. Freem takes no responsibility for wrong measurements.</p>
+   <div class="acts"><a class="btn ghost" href="https://www.youtube.com/watch?v=VyTMLzYd2bw" target="_blank" rel="noopener">Video guide</a><a class="btn ghost" href="https://www.freemracing.it/download/" target="_blank" rel="noopener">Standard size guide</a></div></li>
+  <li><h2>Send the request</h2>
+   <p>This opens an email to KR Motorsport. Write the driver's name, attach the filled-in form and, if there are any, the personal sponsor logos to put on the suit.</p>
+   <div class="acts"><a class="btn" href="mailto:racing@kartrepublic.com?subject=New%20racing%20suit%20request%20-%20%5Bdriver%20name%5D&body=Hello%2C%0A%0AWe%20would%20like%20to%20order%20a%20new%20racing%20suit.%0A%0ADriver%20name%3A%20%0A%0AAttached%3A%0A-%20The%20measurement%20form%2C%20filled%20in%0A-%20Personal%20sponsor%20logos%20to%20put%20on%20the%20suit%2C%20if%20there%20are%20any%20%28vector%20files%20like%20AI%2C%20EPS%2C%20PDF%20or%20SVG%20are%20best%2C%20or%20a%20large%20PNG%29%0A%0AKind%20regards%2C%0A">Email the request</a></div>
+   <p style="margin-top:14px;font-size:13.5px">Or write to <a href="mailto:racing@kartrepublic.com">racing@kartrepublic.com</a></p></li>
+ </ol>
+</main>
+<footer><div class="wrap">KR MOTOR SPORT SRL · Viale Montesi 5, 35025 Cartura (PD), Italy</div></footer>
+<div class="krc" style="font-size:11px;line-height:1;color:#6b6e75;text-align:center;padding:0 16px 16px;margin-top:-6px">© <script>document.write(new Date().getFullYear())</script> KR Servizi</div>
+</body>
+</html>

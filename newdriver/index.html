@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>New driver · KR Motorsport</title>
+<meta name="theme-color" content="#161617">
+<link rel="stylesheet" href="../assets/kr.css">
+<style>
+form{max-width:720px;margin-bottom:50px}
+fieldset{border:1px solid var(--line);background:var(--panel);border-radius:2px;padding:20px 22px 22px;margin:0 0 18px;position:relative}
+fieldset::before{content:"";position:absolute;left:0;top:0;right:0;height:4px;background:var(--c,var(--kr-orange))}
+legend{float:left;width:100%;padding:6px 0 14px;font-weight:800;text-transform:uppercase;letter-spacing:-.01em;font-size:20px}
+.g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px;clear:both}
+.f{display:flex;flex-direction:column;gap:6px}
+.f.w{grid-column:1/-1}
+label{font-weight:700;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+label i{font-style:normal;color:var(--kr-orange)}
+input,select{font:500 16px Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:2px;padding:12px;min-height:46px;width:100%;box-sizing:border-box}
+input:focus,select:focus{outline:2px solid var(--kr-orange);outline-offset:0;border-color:transparent}
+input:user-invalid,select:user-invalid{border-color:#e03131}
+.ck{display:flex;gap:12px;align-items:flex-start;margin:4px 0 20px;color:var(--mute);font-size:14.5px;line-height:1.45;text-transform:none;letter-spacing:0;font-weight:500}
+.ck input{width:20px;height:20px;min-height:0;margin-top:2px;flex:none;accent-color:var(--kr-orange)}
+.ph{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:8px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+button.btn{cursor:pointer;font-family:inherit}
+button.btn[disabled]{opacity:.6;cursor:wait}
+.msg{margin:14px 0 0;font-size:15px}.msg.err{color:#ff6b6b}
+.done{max-width:720px;border:1px solid var(--green);background:var(--panel);padding:26px 22px;margin-bottom:50px}
+.done h2{margin:0 0 8px;font-weight:800;text-transform:uppercase}
+.done p{margin:0 0 18px;color:var(--mute)}
+.warn{max-width:720px;border-left:3px solid var(--kr-orange);padding:10px 14px;background:var(--panel);color:var(--mute);font-size:14px;margin:0 0 18px}
+@media(max-width:600px){.g{grid-template-columns:minmax(0,1fr)}fieldset{padding:18px 16px 18px}}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap"><a class="back" href="../driver/">← Driver</a></div></div>
+<main class="wrap">
+ <section class="hero"><p class="eyebrow">Parents</p><h1>New driver</h1><p class="lead">Fill in the driver and parent details. They go straight to the KR Motorsport team.</p></section>
+
+ <p class="warn" id="notReady" hidden>This form is not connected yet. Please try again later.</p>
+
+ <form id="f" novalidate>
+  <fieldset style="--c:var(--kr-orange)">
+   <legend>Driver</legend>
+   <div class="g">
+    <div class="f"><label for="first_name">First name <i>*</i></label><input id="first_name" name="first_name" autocomplete="off" required></div>
+    <div class="f"><label for="last_name">Last name <i>*</i></label><input id="last_name" name="last_name" autocomplete="off" required></div>
+    <div class="f"><label for="dob">Date of birth <i>*</i></label><input id="dob" name="dob" type="date" required></div>
+    <div class="f"><label for="nationality">Nationality <i>*</i></label><input id="nationality" name="nationality" required></div>
+    <div class="f w"><label for="address">Address <i>*</i></label><input id="address" name="address" autocomplete="street-address" required></div>
+    <div class="f"><label for="postcode">Postcode <i>*</i></label><input id="postcode" name="postcode" autocomplete="postal-code" required></div>
+    <div class="f"><label for="city">City <i>*</i></label><input id="city" name="city" autocomplete="address-level2" required></div>
+    <div class="f"><label for="country">Country <i>*</i></label><input id="country" name="country" autocomplete="country-name" required></div>
+    <div class="f"><label for="licence">Licence number</label><input id="licence" name="licence"></div>
+    <div class="f"><label for="class">Class <i>*</i></label>
+     <select id="class" name="class" required><option value="">Choose…</option><option>Mini U10</option><option>Mini GR3</option><option>OKN</option><option>OKNJ</option><option>OKJ</option><option>OK</option></select></div>
+   </div>
+  </fieldset>
+
+  <fieldset style="--c:var(--kr-blue)">
+   <legend>Parent / guardian</legend>
+   <div class="g">
+    <div class="f w"><label for="parent_name">Full name <i>*</i></label><input id="parent_name" name="parent_name" autocomplete="name" required></div>
+    <div class="f w"><label for="parent_phone">Phone <i>*</i></label><div class="ph"><select id="phone_cc" name="phone_cc" aria-label="Country code" required><option value="+39" selected>🇮🇹 +39 Italy</option><option value="+355">🇦🇱 +355 Albania</option><option value="+213">🇩🇿 +213 Algeria</option><option value="+376">🇦🇩 +376 Andorra</option><option value="+54">🇦🇷 +54 Argentina</option><option value="+374">🇦🇲 +374 Armenia</option><option value="+61">🇦🇺 +61 Australia</option><option value="+43">🇦🇹 +43 Austria</option><option value="+994">🇦🇿 +994 Azerbaijan</option><option value="+973">🇧🇭 +973 Bahrain</option><option value="+375">🇧🇾 +375 Belarus</option><option value="+32">🇧🇪 +32 Belgium</option><option value="+387">🇧🇦 +387 Bosnia and Herzegovina</option><option value="+55">🇧🇷 +55 Brazil</option><option value="+359">🇧🇬 +359 Bulgaria</option><option value="+1">🇨🇦 +1 Canada</option><option value="+56">🇨🇱 +56 Chile</option><option value="+86">🇨🇳 +86 China</option><option value="+57">🇨🇴 +57 Colombia</option><option value="+385">🇭🇷 +385 Croatia</option><option value="+357">🇨🇾 +357 Cyprus</option><option value="+420">🇨🇿 +420 Czech Republic</option><option value="+45">🇩🇰 +45 Denmark</option><option value="+20">🇪🇬 +20 Egypt</option><option value="+372">🇪🇪 +372 Estonia</option><option value="+358">🇫🇮 +358 Finland</option><option value="+33">🇫🇷 +33 France</option><option value="+995">🇬🇪 +995 Georgia</option><option value="+49">🇩🇪 +49 Germany</option><option value="+30">🇬🇷 +30 Greece</option><option value="+852">🇭🇰 +852 Hong Kong</option><option value="+36">🇭🇺 +36 Hungary</option><option value="+354">🇮🇸 +354 Iceland</option><option value="+91">🇮🇳 +91 India</option><option value="+62">🇮🇩 +62 Indonesia</option><option value="+353">🇮🇪 +353 Ireland</option><option value="+972">🇮🇱 +972 Israel</option><option value="+81">🇯🇵 +81 Japan</option><option value="+962">🇯🇴 +962 Jordan</option><option value="+7">🇰🇿 +7 Kazakhstan</option><option value="+965">🇰🇼 +965 Kuwait</option><option value="+371">🇱🇻 +371 Latvia</option><option value="+961">🇱🇧 +961 Lebanon</option><option value="+423">🇱🇮 +423 Liechtenstein</option><option value="+370">🇱🇹 +370 Lithuania</option><option value="+352">🇱🇺 +352 Luxembourg</option><option value="+853">🇲🇴 +853 Macau</option><option value="+60">🇲🇾 +60 Malaysia</option><option value="+356">🇲🇹 +356 Malta</option><option value="+52">🇲🇽 +52 Mexico</option><option value="+373">🇲🇩 +373 Moldova</option><option value="+377">🇲🇨 +377 Monaco</option><option value="+382">🇲🇪 +382 Montenegro</option><option value="+212">🇲🇦 +212 Morocco</option><option value="+31">🇳🇱 +31 Netherlands</option><option value="+64">🇳🇿 +64 New Zealand</option><option value="+389">🇲🇰 +389 North Macedonia</option><option value="+47">🇳🇴 +47 Norway</option><option value="+968">🇴🇲 +968 Oman</option><option value="+51">🇵🇪 +51 Peru</option><option value="+63">🇵🇭 +63 Philippines</option><option value="+48">🇵🇱 +48 Poland</option><option value="+351">🇵🇹 +351 Portugal</option><option value="+974">🇶🇦 +974 Qatar</option><option value="+40">🇷🇴 +40 Romania</option><option value="+7">🇷🇺 +7 Russia</option><option value="+378">🇸🇲 +378 San Marino</option><option value="+966">🇸🇦 +966 Saudi Arabia</option><option value="+381">🇷🇸 +381 Serbia</option><option value="+65">🇸🇬 +65 Singapore</option><option value="+421">🇸🇰 +421 Slovakia</option><option value="+386">🇸🇮 +386 Slovenia</option><option value="+27">🇿🇦 +27 South Africa</option><option value="+82">🇰🇷 +82 South Korea</option><option value="+34">🇪🇸 +34 Spain</option><option value="+46">🇸🇪 +46 Sweden</option><option value="+41">🇨🇭 +41 Switzerland</option><option value="+886">🇹🇼 +886 Taiwan</option><option value="+66">🇹🇭 +66 Thailand</option><option value="+216">🇹🇳 +216 Tunisia</option><option value="+90">🇹🇷 +90 Turkey</option><option value="+380">🇺🇦 +380 Ukraine</option><option value="+971">🇦🇪 +971 United Arab Emirates</option><option value="+44">🇬🇧 +44 United Kingdom</option><option value="+1">🇺🇸 +1 United States</option><option value="+598">🇺🇾 +598 Uruguay</option><option value="+58">🇻🇪 +58 Venezuela</option><option value="+84">🇻🇳 +84 Vietnam</option></select><input id="parent_phone" name="parent_phone" type="tel" autocomplete="tel-national" placeholder="333 123 4567" required></div></div>
+    <div class="f w"><label for="parent_email">Email <i>*</i></label><input id="parent_email" name="parent_email" type="email" autocomplete="email" required></div>
+   </div>
+  </fieldset>
+
+  <div class="hp" aria-hidden="true"><label for="website">Website</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
+
+  <label class="ck"><input type="checkbox" id="consent" name="consent" value="yes" required> I agree that KR Motorsport Srl keeps these details to organise the driver's racing with the team. <i style="color:var(--kr-orange)">*</i></label>
+
+  <button class="btn" type="submit" id="send">Send details</button>
+  <p class="msg" id="msg" role="alert"></p>
+ </form>
+
+ <div class="done" id="done" hidden>
+  <h2>Thank you</h2>
+  <p>The details have been sent to KR Motorsport.</p>
+  <a class="btn" href="../driver/">Back to Driver</a>
+ </div>
+</main>
+<footer><div class="wrap">KR MOTOR SPORT SRL · Viale Montesi 5, 35025 Cartura (PD), Italy</div></footer>
+<div class="krc" style="font-size:11px;line-height:1;color:#6b6e75;text-align:center;padding:0 16px 16px;margin-top:-6px">© <script>document.write(new Date().getFullYear())</script> KR Servizi</div>
+<script>
+(async()=>{
+ const f=document.getElementById('f'),btn=document.getElementById('send'),msg=document.getElementById('msg');
+ let url='';
+ try{
+  const pre=window.KR_DATA&&window.KR_DATA['../info/form.json'];
+  const cfg=pre!=null?(typeof pre==='string'?JSON.parse(pre):pre):await (await fetch('../info/form.json',{cache:'no-store'})).json();
+  url=(cfg.newDriverUrl||'').trim();
+ }catch(e){}
+ if(!url)document.getElementById('notReady').hidden=false;
+ f.addEventListener('submit',async e=>{
+  e.preventDefault();msg.textContent='';msg.className='msg';
+  if(!f.checkValidity()){const bad=f.querySelector(':invalid');bad.focus();msg.textContent=bad.id==='consent'?'Please tick the box to agree.':'Please fill in all fields marked *.';msg.classList.add('err');return}
+  if(f.website.value)return; // spam bot
+  if(!url){msg.textContent='This form is not connected yet. Please try again later.';msg.classList.add('err');return}
+  const data=new URLSearchParams(new FormData(f));data.delete('website');
+  data.set('parent_phone',data.get('phone_cc')+' '+data.get('parent_phone').trim());data.delete('phone_cc');
+  btn.disabled=true;btn.textContent='Sending…';
+  try{
+   await fetch(url,{method:'POST',mode:'no-cors',body:data});
+   f.hidden=true;document.getElementById('done').hidden=false;window.scrollTo({top:0,behavior:'smooth'});
+  }catch(err){
+   msg.textContent='Could not send. Check your internet connection and try again.';msg.classList.add('err');
+  }finally{btn.disabled=false;btn.textContent='Send details'}
+ });
+})();
+</script>
+</body>
+</html>

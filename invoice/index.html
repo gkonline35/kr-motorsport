@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="../assets/kr.css">
 <style>
 .card{max-width:640px;padding:6px 22px;margin-bottom:18px}
-.row{display:grid;grid-template-columns:110px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:110px minmax(0,1fr);gap:14px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
 .row:first-child{border-top:0}
 .row .k{font-weight:700;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
 .row .v{font-weight:700;font-size:18px;overflow-wrap:anywhere}
@@ -19,7 +19,7 @@
 .cp.ok{color:#fff;background:var(--green);border-color:var(--green)}
 .acts{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:50px}
 button.btn{cursor:pointer;font-family:inherit}
-@media(max-width:600px){.row{grid-template-columns:minmax(0,1fr) auto}.row .k{grid-column:1/-1;margin-bottom:-8px}}
+@media(max-width:600px){.row{grid-template-columns:minmax(0,1fr);gap:4px}}
 </style>
 </head>
 <body>
@@ -27,13 +27,13 @@ button.btn{cursor:pointer;font-family:inherit}
 <main class="wrap">
  <section class="hero"><p class="eyebrow">Billing</p><h1>Invoice Details</h1><p class="lead">Details to put on invoices made out to KR Motorsport.</p></section>
  <div class="panel card" id="card">
-  <div class="row"><span class="k">Company</span><span class="v">KR Motorsport Srl</span><button class="cp" type="button">Copy</button></div>
-  <div class="row"><span class="k">Address</span><span class="v">Viale Montesi 5<br>35025 Cartura<br>Italy</span><button class="cp" type="button">Copy</button></div>
-  <div class="row"><span class="k">VAT</span><span class="v">IT05070530281</span><button class="cp" type="button">Copy</button></div>
-  <div class="row"><span class="k">SDI</span><span class="v">SUBM70N</span><button class="cp" type="button">Copy</button></div>
-  <div class="row"><span class="k">Email</span><span class="v"><a href="mailto:Office@kartrepublic.com">Office@kartrepublic.com</a></span><button class="cp" type="button">Copy</button></div>
+  <div class="row"><span class="k">Company</span><span class="v">KR Motorsport Srl</span></div>
+  <div class="row"><span class="k">Address</span><span class="v">Viale Montesi 5<br>35025 Cartura<br>Italy</span></div>
+  <div class="row"><span class="k">VAT</span><span class="v">IT05070530281</span></div>
+  <div class="row"><span class="k">SDI</span><span class="v">SUBM70N</span></div>
+  <div class="row"><span class="k">Email</span><span class="v"><a href="mailto:office@kartrepublic.com">office@kartrepublic.com</a></span></div>
  </div>
- <div class="acts"><button class="btn" type="button" id="all">Copy all details</button></div>
+ <div class="acts"><button class="btn" type="button" id="all">Copy all details</button><a class="btn" id="mail" href="mailto:?subject=KR%20Motorsport%20Srl%20-%20Invoice%20details&body=Hello%2C%0A%0APlease%20find%20our%20invoice%20details%20below%3A%0A%0AKR%20Motorsport%20Srl%0AViale%20Montesi%205%0A35025%20Cartura%0AItaly%0AVAT%3A%20IT05070530281%0ASDI%3A%20SUBM70N%0Aoffice%40kartrepublic.com%0A%0AKind%20regards%2C%0AKR%20Motorsport%0A">Send by email</a></div>
 </main>
 <footer><div class="wrap">KR MOTOR SPORT SRL · Viale Montesi 5, 35025 Cartura (PD), Italy</div></footer>
 <div class="krc" style="font-size:11px;line-height:1;color:#6b6e75;text-align:center;padding:0 16px 16px;margin-top:-6px">© <script>document.write(new Date().getFullYear())</script> KR Servizi</div>
@@ -43,7 +43,6 @@ const copy=async(text,btn,label)=>{let ok=false;
   try{const t=document.createElement('textarea');t.value=text;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();ok=document.execCommand('copy');t.remove()}catch(e2){}}
  btn.textContent=ok?'Copied':'Select & copy';btn.classList.toggle('ok',ok);setTimeout(()=>{btn.textContent=label;btn.classList.remove('ok')},1800)};
 const val=row=>row.querySelector('.v').innerText.trim();
-document.querySelectorAll('.cp').forEach(b=>b.addEventListener('click',()=>copy(val(b.closest('.row')),b,'Copy')));
 document.getElementById('all').addEventListener('click',e=>{
  const r=[...document.querySelectorAll('.row')].map(val);
  copy(`${r[0]}\n${r[1]}\nVAT: ${r[2]}\nSDI: ${r[3]}\n${r[4]}`,e.currentTarget,'Copy all details')});
