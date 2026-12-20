@@ -7,6 +7,17 @@
 <meta name="description" content="KR Motorsport, the race team of Kart Republic.">
 <meta name="theme-color" content="#161617">
 <link rel="manifest" href="manifest.webmanifest">
+<script>
+// Installed app: someone who has unlocked the Team area on this phone opens straight into Team.
+// Only when the app is first opened (not when they tap "Home" inside the app).
+(function(){try{
+ var app=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+ if(!app||sessionStorage.getItem('kr-opened'))return;
+ sessionStorage.setItem('kr-opened','1');
+ var v=JSON.parse(localStorage.getItem('kr-team-pass')||'null');
+ if(v&&v.h==='fdc422fd'&&Date.now()<v.until)location.replace('team/');
+}catch(e){}})();
+</script>
 <link rel="icon" type="image/png" href="icons/favicon-48.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="mobile-web-app-capable" content="yes">

@@ -9,7 +9,9 @@
  const store=ds.session==='1'?sessionStorage:localStorage;
  const h=s=>{let x=0x811c9dc5;for(const c of String(s)){x^=c.charCodeAt(0);x=Math.imul(x,0x01000193)>>>0}return x.toString(16).padStart(8,'0')};
  if(new URLSearchParams(location.search).get('mode')==='driver'&&/\/(races|race)\//.test(location.pathname))return;
- let ok=false;try{const v=JSON.parse(store.getItem(KEY)||'null');ok=v&&v.h===HASH&&Date.now()<v.until}catch(e){}
+ let ok=false;try{const v=JSON.parse(store.getItem(KEY)||'null');ok=v&&v.h===HASH&&Date.now()<v.until;
+  // each visit keeps it unlocked for another DAYS days, so regular users never have to type it again
+  if(ok)store.setItem(KEY,JSON.stringify({h:HASH,until:Date.now()+DAYS*864e5}))}catch(e){}
  if(ok)return;
  const root=document.documentElement;root.classList.add('kr-locked');
  const st=document.createElement('style');
