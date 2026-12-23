@@ -56,8 +56,9 @@
  async function get0(root,params){
   const u=await url(root);if(!u)throw new Error('not connected');
   if(demo())return demo().get(Object.assign({pass:pass()},params));
-  const q=new URLSearchParams(Object.assign({pass:pass()},params));
-  const r=await fetch(u+'?'+q,{cache:'no-store'});return r.json();
+  // no fetch cache option here: on iPhone (Safari) it adds extra headers that Google's server refuses; a changing _ parameter avoids old copies instead
+  const q=new URLSearchParams(Object.assign({pass:pass()},params,{_:Date.now()}));
+  const r=await fetch(u+'?'+q);return r.json();
  }
  async function post(root,body){
   const u=await url(root);if(!u)throw new Error('not connected');
