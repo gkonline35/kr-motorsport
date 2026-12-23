@@ -118,6 +118,12 @@ footer .r{margin-left:auto}
 @media(max-width:900px){.tile,.tile.w3{grid-column:span 3}
 @media(max-width:600px){.wrap{padding:0 16px}.menu{gap:10px}.tile,.tile.w3{grid-column:span 6;min-height:0}.hero{padding:40px 0 28px}footer .r{margin-left:0}}
 @media(prefers-reduced-motion:reduce){a.tile{transition:none}a.tile:hover{transform:none}}
+.tile.full{grid-column:1/-1!important}
+.chtile{min-height:0!important}
+.tile[hidden]{display:none!important}
+.chnew{position:absolute;top:20px;right:20px;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;background:var(--kr-orange);color:#161617;padding:3px 8px}
+.chnew[hidden]{display:none}
+#chLast b,#anLast b{color:var(--ink)}
 </style>
 </head>
 <body>
@@ -137,6 +143,12 @@ footer .r{margin-left:auto}
  </section>
 
  <nav class="menu" aria-label="Main menu">
+  <a class="tile full chtile" id="chTile" hidden href="../channels/" style="--c:var(--kr-orange)">
+   <span class="n">00</span><span class="chnew" id="chNew" hidden>New</span>
+   <h2>Channels</h2>
+   <p id="chLast">Team chat and announcements.</p>
+   <div class="foot"><span class="go">Open →</span></div>
+  </a>
   <a class="tile" href="../report/" style="--c:var(--kr-orange)">
    <span class="n">01</span>
    <h2>Session Report</h2>
@@ -271,6 +283,15 @@ document.querySelectorAll('a[aria-disabled="true"]').forEach(a=>a.addEventListen
  const today=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Rome'}).format(Date.now());
  const fresh=d=>(Date.parse(today)-Date.parse(d))/864e5<=3;
  box.innerHTML=N.map(n=>`<li><time>${KR.fmt(n.date,{day:'numeric',month:'short'})}</time><span>${fresh(n.date)?'<span class="nw">New</span>':''}${n.link?`<a href="${'../'+KR.esc(n.link)}">${KR.esc(n.text)} →</a>`:KR.esc(n.text)}</span></li>`).join('')})();
+</script>
+<script src="../assets/channels.js"></script>
+<script>
+// latest message on the Channels / Announcements tile
+(async()=>{try{const K=window.KRCH;if(!(await K.url('../')))return;document.getElementById('chTile').hidden=false;const d=await K.get('../',{a:'summary'});if(!d.ok)return;
+ const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ let best=null,unread=false;for(const c of ['team','announce','oknj','ok']){const s=d.channels[c];if(!s||!s.last)continue;if(s.last.t>K.seen(c))unread=true;if(!best||s.last.t>best.t)best=Object.assign({c},s.last)}
+ if(best)document.getElementById('chLast').innerHTML='Latest: <b>'+esc((best.auto?'':best.n+' · ')+String(best.x).split('\n')[0])+'</b> · '+K.when(best.t);
+ document.getElementById('chNew').hidden=!unread;}catch(e){}})();
 </script>
 </body>
 </html>

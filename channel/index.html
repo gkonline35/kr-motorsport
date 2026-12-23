@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>
+// Team, OKNJ and OK channels are behind the Team passcode; Announcements are open to drivers and parents
+(function(){var c=(new URLSearchParams(location.search).get('c')||'').toLowerCase();
+ if(c!=='announce')document.write('<script src="../assets/gate.js" data-home="../"><\/script>');})();
+</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Channel · KR Motorsport</title>
+<meta name="theme-color" content="#161617">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" type="image/png" href="../icons/favicon-48.png">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="KR Motorsport">
+<script src="../assets/pwa.js" data-root="../" defer></script>
+<link rel="stylesheet" href="../assets/kr.css">
+<script src="../assets/channels.js"></script>
+<style>
+body{min-height:100vh;display:flex;flex-direction:column}
+.bar{position:sticky;top:0;z-index:5;background:#161617;border-top:4px solid var(--c,#f36527);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;gap:14px;padding-top:12px;padding-bottom:12px}
+.bar h1{margin:0;font-size:20px;font-weight:800;text-transform:uppercase;letter-spacing:-.01em;line-height:1.1}
+.bar p{margin:2px 0 0;font-size:12.5px;color:var(--mute)}
+.bk{flex:none;font-size:13px;font-weight:700;color:var(--ink);text-decoration:none;border:1px solid var(--line);padding:8px 11px}
+main.wrap{flex:1;padding-top:14px;padding-bottom:20px;max-width:760px}
+.day{text-align:center;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin:14px 0 8px}
+.bub{max-width:84%;background:var(--panel);border:1px solid var(--line);padding:10px 12px;margin:0 0 8px}
+.bub.me{margin-left:auto;background:#2a1d16;border-color:#5a3420}
+.bub .n{margin:0 0 3px;font-size:12.5px;font-weight:800}
+.bub .x{margin:0;font-size:15.5px;line-height:1.42;white-space:pre-wrap;overflow-wrap:anywhere}
+.bub .x b{font-weight:800}
+.bub .tm{margin:4px 0 0;font-size:11px;color:var(--mute);text-align:right}
+.go{display:inline-block;margin-top:6px;font-size:13.5px;font-weight:700;color:var(--kr-orange);text-decoration:none}
+.card{background:var(--panel);border:1px solid var(--line);padding:14px 16px;margin:0 0 12px}
+.card.pin{border-color:var(--kr-blue)}
+.card.auto{border-left:4px solid #9a9ca3;padding:12px 14px}
+.card .hd{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.card .tag{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.card .tag.p{color:var(--kr-blue)}
+.card h2{margin:6px 0 6px;font-size:18px;font-weight:800;line-height:1.25}
+.card.auto h2{font-size:16px}
+.card .x{margin:0;font-size:15px;line-height:1.45;color:#d4d5d9;white-space:pre-wrap;overflow-wrap:anywhere}
+.card .by{margin:10px 0 0;font-size:12.5px;color:var(--mute)}
+.empty{color:var(--mute);text-align:center;margin:40px 0}
+.cmp{position:sticky;bottom:0;background:#161617;border-top:1px solid var(--line);padding:10px 0 calc(12px + env(safe-area-inset-bottom))}
+.cmp form{display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap}
+.cmp textarea{flex:1;min-width:0;font:500 16px/1.4 Inter,system-ui,sans-serif;color:var(--ink);background:var(--panel);border:1px solid var(--line);padding:11px 12px;min-height:46px;max-height:160px;resize:none;box-sizing:border-box}
+.cmp select{flex-basis:100%;font:500 14px Inter,system-ui,sans-serif;color:var(--ink);background:var(--panel);border:1px solid var(--line);min-height:46px;padding:0 10px}
+.cmp button{width:50px;height:46px;background:var(--kr-orange);border:0;display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none}
+.cmp button[disabled]{opacity:.5;cursor:default}
+.cmp .ro{margin:0;text-align:center;color:var(--mute);font-size:13.5px}
+.cmp .ro a{color:var(--ink)}
+.cmp .er{flex-basis:100%;margin:0;color:#ff6b6b;font-size:13.5px}
+</style>
+</head>
+<body>
+<div class="bar"><div class="wrap"><a class="bk" id="bk" href="../channels/">←</a><div><h1 id="ttl">Channel</h1><p id="sub"></p></div></div></div>
+<main class="wrap" id="list"><p class="empty">Loading…</p></main>
+<div class="cmp"><div class="wrap" id="cmp"></div></div>
+<script>
+(async()=>{
+ const K=window.KRCH,qs=new URLSearchParams(location.search),c=(qs.get('c')||'').toLowerCase(),DRV=qs.get('mode')==='driver';
+ const C=K.CH[c];const list=document.getElementById('list'),cmp=document.getElementById('cmp');
+ const esc=s=>String(s??'').replace(/[&<>"]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
+ if(!C){list.innerHTML='<p class="empty">Unknown channel.</p>';return}
+ const ANN=c==='announce';
+ document.documentElement.style.setProperty('--c',C.color);
+ document.title=C.name+' · KR Motorsport';
+ document.getElementById('ttl').textContent=C.name;
+ document.getElementById('sub').textContent=ANN?'From KR Motorsport · drivers & parents':C.who;
+ document.getElementById('bk').href=DRV?'../driver/':'../channels/';
+ document.getElementById('bk').textContent=DRV?'← Driver':'←';
+ const NAMECOL=['#f36527','#59aee4','#e8b04a','#7fd1a3','#c59af0','#f08aa0'];
+ const nameCol=n=>{let h=0;for(const ch of String(n))h=(h*31+ch.charCodeAt(0))>>>0;return NAMECOL[h%NAMECOL.length]};
+ const link=l=>l?`<a class="go" href="${esc(l)}">${/\/race\//.test(l)?'Open race page':'Open'} →</a>`:'';
+ let msgs=[],since=0,me=K.writer();
+ function render(){
+  if(!msgs.length){list.innerHTML=`<p class="empty">${ANN?'No announcements yet.':'No messages yet. Say hello!'}</p>`;return}
+  const atBottom=window.innerHeight+window.scrollY>=document.body.scrollHeight-80;
+  if(ANN){
+   const s=[...msgs].sort((a,b)=>(b.pin-a.pin)||(b.t-a.t));
+   list.innerHTML=s.map(m=>{const[ti,...rest]=String(m.x).split('\n');const body=rest.join('\n').trim();
+    const tag=m.pin?'<span class="tag p">Pinned</span>':m.auto?`<span class="tag">Automatic update${m.team?' · '+esc(m.team):''}</span>`:`<span class="tag">${esc(m.team||'All drivers')}</span>`;
+    return `<article class="card${m.pin?' pin':''}${m.auto?' auto':''}"><div class="hd">${tag}<span class="tag" style="letter-spacing:0;text-transform:none;font-weight:500">${K.when(m.t)}</span></div>
+     <h2>${esc(ti)}</h2>${body?`<p class="x">${esc(body)}</p>`:''}${link(m.l)}${m.auto?'':`<p class="by">${esc(m.n)}</p>`}</article>`}).join('');
+  }else{
+   let last='';list.innerHTML=msgs.map(m=>{const d=K.day(m.t);const sep=d!==last?`<p class="day">${d}</p>`:'';last=d;
+    const mine=me&&m.n===me.name&&!m.auto;
+    return sep+`<div class="bub${mine?' me':''}">${mine?'':`<p class="n" style="color:${m.auto?'#b9bbc1':nameCol(m.n)}">${m.auto?'KR Motorsport · automatic':esc(m.n)}</p>`}
+     <p class="x">${esc(m.x)}</p>${link(m.l)}<p class="tm">${new Date(m.t).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})}${mine?' · You':''}</p></div>`}).join('');
+   if(atBottom||!render.done)window.scrollTo(0,document.body.scrollHeight);
+  }
+  render.done=true;
+  K.markSeen(c,msgs[msgs.length-1].t);
+ }
+ async function poll(){
+  try{const d=await K.get('../',{a:'list',c,since});
+   if(!d.ok){list.innerHTML=`<p class="empty">${d.error==='not allowed'?'You can\'t read this channel.':'Could not load messages.'}</p>`;return}
+   if(d.messages.length){const ids=new Set(msgs.map(m=>m.id));msgs=msgs.concat(d.messages.filter(m=>!ids.has(m.id))).sort((a,b)=>a.t-b.t);since=msgs.filter(m=>!m.news).reduce((a,m)=>Math.max(a,m.t),since)}
+   render();
+  }catch(e){if(!msgs.length)list.innerHTML=`<p class="empty">${e.message==='not connected'?'Channels are not connected yet.':'No connection. Trying again…'}</p>`}
+ }
+ function composer(){
+  me=K.writer();
+  if(!K.canWrite(c)){cmp.innerHTML=ANN?'<p class="ro">Only the team can post here</p>':`<p class="ro">Read only for you${DRV?'':' · <a href="../channels/#wr">I write messages</a>'}</p>`;return}
+  cmp.innerHTML=`<form id="sf">${ANN?`<select id="tm" aria-label="For which drivers"><option value="">All drivers</option><option>OKNJ &amp; Mini</option><option>OK &amp; OKJ</option></select>`:''}
+   <label for="tx" style="position:absolute;left:-9999px">Message</label>
+   <textarea id="tx" rows="1" placeholder="${ANN?'Title on the first line, then the text…':'Write to '+esc(C.name)+'…'}"></textarea>
+   <button type="submit" id="sb" aria-label="Send"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#161617" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></svg></button><p class="er" id="er" role="status"></p></form>`;
+  const tx=document.getElementById('tx'),sb=document.getElementById('sb'),er=document.getElementById('er');
+  tx.addEventListener('input',()=>{tx.style.height='auto';tx.style.height=Math.min(tx.scrollHeight,160)+'px'});
+  document.getElementById('sf').onsubmit=async e=>{e.preventDefault();const text=tx.value.trim();if(!text)return;
+   sb.disabled=true;er.textContent='';
+   try{const r=await K.post('../',{a:'send',code:me.code,c,text,team:ANN?document.getElementById('tm').value:''});
+    if(r.ok){tx.value='';tx.style.height='auto';msgs.push(r.message);since=Math.max(since,r.message.t);render.done=false;render()}
+    else er.textContent=r.error==='wrong code'?'Your writer code is no longer valid. Unlock writing again in Channels.':r.error==='not allowed'?'You can\'t write in this channel.':'Not sent. Try again.';}
+   catch(x){er.textContent='Not sent: no connection. Try again.'}
+   finally{sb.disabled=false;tx.focus()}};
+ }
+ composer();await poll();
+ setInterval(()=>{if(document.visibilityState==='visible')poll()},ANN?60000:10000);
+ document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')poll()});
+})();
+</script>
+</body>
+</html>

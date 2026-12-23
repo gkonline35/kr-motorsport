@@ -125,6 +125,10 @@ footer .r{margin-left:auto}
 .inst p b{color:var(--ink)}
 .inst .btn{cursor:pointer;font-family:inherit}
 #install[hidden],.inst [hidden]{display:none!important}
+.chtile{min-height:0!important}
+.chnew{position:absolute;top:20px;right:20px;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;background:var(--kr-orange);color:#161617;padding:3px 8px}
+.chnew[hidden]{display:none}
+#chLast b,#anLast b{color:var(--ink)}
 </style>
 </head>
 <body>
@@ -144,6 +148,12 @@ footer .r{margin-left:auto}
  </section>
 
  <nav class="menu" aria-label="Driver menu">
+  <a class="tile full chtile" id="anTile" hidden href="../channel/?c=announce&mode=driver" style="--c:var(--kr-orange)">
+   <span class="n">00</span><span class="chnew" id="anNew" hidden>New</span>
+   <h2>Announcements</h2>
+   <p id="anLast">News from KR Motorsport for drivers and parents.</p>
+   <div class="foot"><span class="go">Open →</span></div>
+  </a>
   <a class="tile full" href="../races/?team=oknj&mode=driver" style="--c:var(--oknj)">
    <span class="n">01</span>
    <h2>OKNJ &amp; Mini</h2>
@@ -235,6 +245,15 @@ document.querySelectorAll('a[aria-disabled="true"]').forEach(a=>a.addEventListen
 (async()=>{try{const k='../info/form.json';const pre=window.KR_DATA&&window.KR_DATA[k];
  const c=pre!=null?(typeof pre==='string'?JSON.parse(pre):pre):await (await fetch(k,{cache:'no-store'})).json();
  if((c.newDriverUrl||'').trim())document.getElementById('ndTile').hidden=false}catch(e){}})();
+</script>
+<script src="../assets/channels.js"></script>
+<script>
+// latest message on the Channels / Announcements tile
+(async()=>{try{const K=window.KRCH;if(!(await K.url('../')))return;document.getElementById('anTile').hidden=false;const d=await K.get('../',{a:'summary'});if(!d.ok)return;
+ const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ let best=null,unread=false;for(const c of ['announce']){const s=d.channels[c];if(!s||!s.last)continue;if(s.last.t>K.seen(c))unread=true;if(!best||s.last.t>best.t)best=Object.assign({c},s.last)}
+ if(best)document.getElementById('anLast').innerHTML='Latest: <b>'+esc((best.auto?'':best.n+' · ')+String(best.x).split('\n')[0])+'</b> · '+K.when(best.t);
+ document.getElementById('anNew').hidden=!unread;}catch(e){}})();
 </script>
 </body>
 </html>
