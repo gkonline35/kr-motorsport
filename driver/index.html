@@ -99,7 +99,7 @@ footer .r{margin-left:auto}
 .ne.big{padding:2px 0 2px 16px;border-left-width:4px;min-width:0}
 .ne .tm{font-weight:800;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);margin-bottom:4px}
 .ne.big[data-team=oknj]{border-left-color:var(--oknj)}.ne.big[data-team=ok]{border-left-color:var(--ok)}
-@media(max-width:700px){.nes{grid-template-columns:1fr}}
+@media(max-width:700px){.nes{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 14px;margin-top:22px}.ne.big{padding-left:10px;border-left-width:3px}.ne .tm{font-size:10.5px;letter-spacing:.1em}.ne.big b{font-size:10.5px;letter-spacing:.12em}.ne.big .ev{font-size:17px;overflow-wrap:anywhere}.ne.big .wh{font-size:12.5px}.ne.big .cd{font-size:14px}.ne .tb{font-size:9px;padding:2px 5px;margin-right:5px}.nes .qb{gap:6px;margin-top:8px}.nes .qb a{font-size:10px;letter-spacing:.06em;padding:5px 8px;min-height:30px;white-space:nowrap}}
 .ne.big b{font-size:12.5px;letter-spacing:.22em}
 .ne.big .ev{font-weight:800;font-size:clamp(20px,2.6vw,28px);line-height:1.15;margin-top:4px}
 .ne.big .wh{font-size:15px}
@@ -116,7 +116,7 @@ footer .r{margin-left:auto}
 @keyframes pl{0%,100%{box-shadow:0 0 0 0 rgba(18,184,134,.6)}50%{box-shadow:0 0 0 6px rgba(18,184,134,0)}}
 @media(prefers-reduced-motion:reduce){.pulse{animation:none}}
 @media(max-width:900px){.tile,.tile.w3{grid-column:span 3}
-@media(max-width:600px){.wrap{padding:0 16px}.menu{gap:10px}.tile,.tile.w3{grid-column:span 6;min-height:0}.hero{padding:40px 0 28px}footer .r{margin-left:0}}
+@media(max-width:600px){.wrap{padding:0 16px}.menu{gap:10px}.tile,.tile.w3,.tile.full{grid-column:span 3!important;min-height:0;padding:16px 14px 14px;gap:8px}.tile h2{font-size:18px;letter-spacing:-.01em;overflow-wrap:anywhere}.tile p{font-size:13px}.tile.chtile{grid-column:1/-1!important}.hero{padding:40px 0 28px}footer .r{margin-left:0}}
 @media(prefers-reduced-motion:reduce){a.tile{transition:none}a.tile:hover{transform:none}}
 .inst{display:flex;gap:18px;align-items:flex-start;border:1px solid var(--line);background:var(--panel);padding:20px 22px;max-width:720px}
 .inst img{border-radius:14px;flex:none}
