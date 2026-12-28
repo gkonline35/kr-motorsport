@@ -281,7 +281,7 @@ document.querySelectorAll('a[aria-disabled="true"]').forEach(a=>a.addEventListen
  const fresh=d=>(Date.parse(today)-Date.parse(d))/864e5<=3;
  box.innerHTML=N.map(n=>`<li><time>${KR.fmt(n.date,{day:'numeric',month:'short'})}</time><span>${fresh(n.date)?'<span class="nw">New</span>':''}${n.link?`<a href="${'../'+KR.esc(n.link)}">${KR.esc(n.text)} →</a>`:KR.esc(n.text)}</span></li>`).join('')})();
 </script>
-<script src="../assets/channels.js"></script>
+<script src="../assets/channels.js?v=3"></script>
 <script>
 // latest message on the Channels / Announcements tile
 (async()=>{try{const K=window.KRCH;if(!(await K.url('../')))return;document.getElementById('chTile').hidden=false;const d=await K.get('../',{a:'summary'});if(!d.ok)return;
