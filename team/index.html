@@ -245,6 +245,11 @@ document.querySelectorAll('a[aria-disabled="true"]').forEach(a=>a.addEventListen
   all=(JSON.parse(t).events||[]).sort((a,b)=>a.start<b.start?-1:a.start>b.start?1:0);
  }catch(e){}
  const TST=window.KR?await KR.tests('../'):[];
+ let RINFO={};try{RINFO=await KR.get('../','info/races.json')||{}}catch(e){}
+ // hotel button: opens the hotel in Google Maps (address and directions)
+ const hotelBtn=ev=>{const H=(RINFO[ev.id]||{}).hotel;if(!H||!(H.name||H.address))return '';
+  const u=H.map||'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent([H.name,H.address].filter(Boolean).join(', '));
+  return `<a href="${esc(u)}" target="_blank" rel="noopener" title="${esc([H.name,H.address].filter(Boolean).join(' · '))}">Hotel</a>`};
  // every 30 s: the event on now shows as live; once it is over the next one takes its place
  const TNAME={oknj:'OKNJ & Mini',ok:'OK & OKJ'};
  const draw=()=>{
@@ -260,7 +265,7 @@ document.querySelectorAll('a[aria-disabled="true"]').forEach(a=>a.addEventListen
    box.innerHTML=`<span class="tm">${acad?'Academy · OKN & OKNJ':TNAME[t]}</span><b>${live?'<span class="pulse"></span>'+(ev.test?'Testing now':'Live now'):(ev.test?'Next test':'Next race')}</b>
     <span class="ev">${ev.test?'<span class="tb">Test</span>'+esc(ev.name==='Test'?ev.track:ev.name+' · '+ev.track):(acad?'COTFA':esc(ev.name))+(ev.round?' · '+esc(ev.round):'')}</span>
     <span class="wh">${dm(ev.start)}–${dm(ev.end)}${ev.test&&ev.name==='Test'?'':' · '+esc(ev.track)}</span>${cd}
-    <span class="qb"><a href="../race/?id=${encodeURIComponent(ev.id)}#rooming">Rooming list</a><a href="../race/?id=${encodeURIComponent(ev.id)}#travel">Travel plan</a></span>`;
+    <span class="qb"><a href="../race/?id=${encodeURIComponent(ev.id)}#rooming">Rooming list</a><a href="../race/?id=${encodeURIComponent(ev.id)}#travel">Travel plan</a>${hotelBtn(ev)}</span>`;
    box.classList.toggle('on',live)});
   // next race on each team tile, shown as live while it is on
   document.querySelectorAll('.nxr').forEach(el=>{const t=el.dataset.team;
