@@ -98,7 +98,7 @@ footer .r{margin-left:auto}
 .nes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 28px;margin-top:30px}
 .ne.big{padding:2px 0 2px 16px;border-left-width:4px;min-width:0}
 .ne .tm{font-weight:800;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);margin-bottom:4px}
-.ne.big[data-team=oknj]{border-left-color:var(--oknj)}.ne.big[data-team=ok]{border-left-color:var(--ok)}
+.ne.big[data-team=oknj]{border-left-color:var(--oknj)}.ne.big[data-team=ok]{border-left-color:var(--ok)}.ne.big.acad{border-left-color:#2846e0!important}
 @media(max-width:700px){.nes{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 14px;margin-top:22px}.ne.big{padding-left:10px;border-left-width:3px}.ne .tm{font-size:10.5px;letter-spacing:.1em}.ne.big b{font-size:10.5px;letter-spacing:.12em}.ne.big .ev{font-size:17px;overflow-wrap:anywhere}.ne.big .wh{font-size:12.5px}.ne.big .cd{font-size:14px}.ne .tb{font-size:9px;padding:2px 5px;margin-right:5px}.nes .qb{gap:6px;margin-top:8px}.nes .qb a{font-size:10px;letter-spacing:.06em;padding:5px 8px;min-height:30px;white-space:nowrap}}
 .ne.big b{font-size:12.5px;letter-spacing:.22em}
 .ne.big .ev{font-weight:800;font-size:clamp(20px,2.6vw,28px);line-height:1.15;margin-top:4px}
@@ -251,14 +251,14 @@ document.querySelectorAll('a[aria-disabled="true"]').forEach(a=>a.addEventListen
   const today=dayNow(),cal=all.filter(c=>c.end>=today),cal2=cal.concat(TST.filter(t=>t.end>=today)).sort(KR.byDate);
   // one box per team: its next race or test (or the one on now)
   document.querySelectorAll('.nes .ne').forEach(box=>{const t=box.dataset.team;
-   const L=cal2.filter(c=>KR.teamOf(c,t));
+   // the OK & OKJ staff also run the Academy (COTFA) races, so those count as their next event too
+   const L=cal2.filter(c=>KR.teamOf(c,t)||(t==='ok'&&!c.test&&KR.teamOf(c,'academy')));
    if(!L.length){box.innerHTML=`<span class="tm">${TNAME[t]}</span><b>Next event</b><span class="wh">Nothing planned</span>`;box.classList.remove('on');return}
    const now=L.filter(c=>c.start<=today),ev=now[0]||L[0],live=!!now.length;
-   let cd='';
-   if(!live){let s=Math.max(0,Math.floor((Date.parse(ev.start+'T08:00:00+01:00')-Date.now())/1000));
-    const d=Math.floor(s/86400);s%=86400;cd=`<span class="cd">${d}<small>d</small> ${pad(Math.floor(s/3600))}<small>h</small> ${pad(Math.floor(s%3600/60))}<small>m</small></span>`}
-   box.innerHTML=`<span class="tm">${TNAME[t]}</span><b>${live?'<span class="pulse"></span>'+(ev.test?'Testing now':'Live now'):(ev.test?'Next test':'Next race')}</b>
-    <span class="ev">${ev.test?'<span class="tb">Test</span>'+esc(ev.name==='Test'?ev.track:ev.name+' · '+ev.track):esc(ev.name)+(ev.round?' · '+esc(ev.round):'')}</span>
+   const cd='';
+   const acad=!ev.test&&KR.teamOf(ev,'academy');box.classList.toggle('acad',acad);
+   box.innerHTML=`<span class="tm">${acad?'Academy · OKN & OKNJ':TNAME[t]}</span><b>${live?'<span class="pulse"></span>'+(ev.test?'Testing now':'Live now'):(ev.test?'Next test':'Next race')}</b>
+    <span class="ev">${ev.test?'<span class="tb">Test</span>'+esc(ev.name==='Test'?ev.track:ev.name+' · '+ev.track):(acad?'COTFA':esc(ev.name))+(ev.round?' · '+esc(ev.round):'')}</span>
     <span class="wh">${dm(ev.start)}–${dm(ev.end)}${ev.test&&ev.name==='Test'?'':' · '+esc(ev.track)}</span>${cd}
     <span class="qb"><a href="../race/?id=${encodeURIComponent(ev.id)}#rooming">Rooming list</a><a href="../race/?id=${encodeURIComponent(ev.id)}#travel">Travel plan</a></span>`;
    box.classList.toggle('on',live)});
