@@ -57,7 +57,9 @@
   const u=await url(root);if(!u)throw new Error('not connected');
   if(demo())return demo().get(Object.assign({pass:pass()},params));
   // no fetch cache option here: on iPhone (Safari) it adds extra headers that Google's server refuses; a changing _ parameter avoids old copies instead
-  const q=new URLSearchParams(Object.assign({pass:pass()},params,{_:Date.now()}));
+  // Google reserves the URL parameter name "c" on its script web apps, so the channel goes as "ch"
+  const p2=Object.assign({},params);if(p2.c!=null){p2.ch=p2.c;delete p2.c}
+  const q=new URLSearchParams(Object.assign({pass:pass()},p2,{_:Date.now()}));
   const r=await fetch(u+'?'+q);return r.json();
  }
  async function post(root,body){
