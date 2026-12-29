@@ -23,6 +23,11 @@
    "name": "Marina Phantom Apartment Hotel",
    "address": "Taipa Lotus Beach Road, Taipa, Macau",
    "notes": "Check-in from 15:00, check-out by 12:00"
+  },
+  "rooming": {
+   "file": "files/KR Rooming List - Marina Phantom.pdf",
+   "updated": "2026-12-29",
+   "text": "2 twin rooms · 4 people · check-in 12 Jan, check-out 17 Jan\nTwin 1: Flavio Andreatta & Pablo Duarte\nTwin 2: Matteo Altoè & Maksym Nazaruk"
   }
  }
 }
