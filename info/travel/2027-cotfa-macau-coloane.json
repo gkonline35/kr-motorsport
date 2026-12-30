@@ -1,0 +1,29 @@
+{
+ "updated": "2026-12-30",
+ "rows": [
+  {
+   "name": "Matteo Altoè",
+   "team": "",
+   "arrivalBy": "Flight",
+   "arrival": "12/01 HKG 06:30 · CX234 from MXP",
+   "returnBy": "Flight",
+   "ret": "18/01 HKG 01:00 · CX233 to MXP"
+  },
+  {
+   "name": "Flavio Andreatta",
+   "team": "",
+   "arrivalBy": "Flight",
+   "arrival": "12/01 HKG 06:30 · CX234 from MXP",
+   "returnBy": "Flight",
+   "ret": "18/01 HKG 01:00 · CX233 to MXP"
+  },
+  {
+   "name": "Massimo Nazaruk",
+   "team": "",
+   "arrivalBy": "Flight",
+   "arrival": "12/01 HKG 06:30 · CX234 from MXP",
+   "returnBy": "Flight",
+   "ret": "18/01 HKG 01:00 · CX233 to MXP"
+  }
+ ]
+}
