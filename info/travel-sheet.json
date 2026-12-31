@@ -1,6 +1,6 @@
 {
  "_help": "Travel sheet tab per race/test. info/travel/<id>.json holds a copy of that tab, made by the scheduled task.",
- "sheet": "https://docs.google.com/spreadsheets/d/1898g2zO7u8WSM7COxs-3Rj7mQHGTrgDuy3ZLlZiebFs/edit",
+ "sheet": "https://docs.google.com/spreadsheets/d/1m5MDt_uyW3_3-_6TXdaHQchID3MWyih_csS5rL7N9rA/edit",
  "events": {
   "2027-test-sarno-0112": {
    "tab": "12 Jan Test Sarno",
