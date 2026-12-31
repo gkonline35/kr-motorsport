@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30",
+ "updated": "2026-12-31",
  "rows": [
   {
    "name": "Matteo Altoè",
@@ -24,6 +24,14 @@
    "arrival": "12/01 HKG 06:30 · CX234 from MXP",
    "returnBy": "Flight",
    "ret": "18/01 HKG 01:00 · CX233 to MXP"
+  },
+  {
+   "name": "Pablo Duarte",
+   "team": "",
+   "arrivalBy": "Flight",
+   "arrival": "12/01 HKG 17:05 · TK70 from IST",
+   "returnBy": "Flight",
+   "ret": "17/01 HKG 23:15 · TK71 to IST"
   }
  ]
 }
