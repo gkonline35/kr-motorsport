@@ -119,7 +119,7 @@ footer .r{margin-left:auto}
 @media(max-width:600px){.wrap{padding:0 16px}.menu{gap:10px}.tile,.tile.w3{grid-column:span 3;min-height:0;padding:16px 14px 14px;gap:8px}.tile h2{font-size:18px;letter-spacing:-.01em;overflow-wrap:anywhere}.tile p{font-size:13px}.tile.full{grid-column:1/-1}.hero{padding:40px 0 28px}footer .r{margin-left:0}}
 @media(prefers-reduced-motion:reduce){a.tile{transition:none}a.tile:hover{transform:none}}
 .tile.full{grid-column:1/-1!important}
-.chtile{min-height:0!important}
+.chtile{min-height:0!important}.chtile .nw{color:var(--kr-orange);font-weight:700}
 .tile[hidden]{display:none!important}
 .chnew{position:absolute;top:20px;right:20px;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;background:var(--kr-orange);color:#161617;padding:3px 8px}
 .chnew[hidden]{display:none}
@@ -292,7 +292,8 @@ document.querySelectorAll('a[aria-disabled="true"]').forEach(a=>a.addEventListen
  const fresh=d=>(Date.parse(today)-Date.parse(d))/864e5<=3;
  box.innerHTML=N.map(n=>`<li><time>${KR.fmt(n.date,{day:'numeric',month:'short'})}</time><span>${fresh(n.date)?'<span class="nw">New</span>':''}${n.link?`<a href="${'../'+KR.esc(n.link)}">${KR.esc(n.text)} →</a>`:KR.esc(n.text)}</span></li>`).join('')})();
 </script>
-<script src="../assets/channels.js?v=9"></script>
+<script src="../assets/channels.js?v=10"></script>
+<script src="../assets/push.js?v=1" defer></script>
 <script>
 // Phones tile: only for admin phones, with the number of phones waiting
 (()=>{const show=async()=>{const me=window.KR_ME;if(!me||!me.admin)return;const t=document.getElementById('phTile');if(!t||!t.hidden)return;t.hidden=false;
@@ -301,9 +302,9 @@ document.querySelectorAll('a[aria-disabled="true"]').forEach(a=>a.addEventListen
 // latest message on the Channels / Announcements tile
 (async()=>{try{const K=window.KRCH;if(!(await K.url('../')))return;document.getElementById('chTile').hidden=false;await K.summary('../',d=>{if(!d.ok)return;
  const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
- let best=null,unread=false;for(const c of ['team','announce','oknj','ok']){const s=d.channels[c];if(!s||!s.last)continue;if(s.last.t>K.seen(c))unread=true;if(!best||s.last.t>best.t)best=Object.assign({c},s.last)}
- if(best)document.getElementById('chLast').innerHTML='Latest: <b>'+esc((best.auto?'':best.n+' · ')+K.preview(best))+'</b> · '+K.when(best.t);
- document.getElementById('chNew').hidden=!unread;})}catch(e){}})();
+ let best=null,unread=false,tot=0;const where=[];for(const c of ['team','announce','oknj','ok']){const s=d.channels[c];if(!s||!s.last)continue;if(s.last.t>K.seen(c)){unread=true;const n=Math.max(1,s.unread||0);tot+=n;where.push(esc(K.CH[c].name)+(n>1?' ('+n+')':''))}if(!best||s.last.t>best.t)best=Object.assign({c},s.last)}
+ if(best)document.getElementById('chLast').innerHTML=(where.length?'<span class="nw">New in '+where.join(' · ')+'</span><br>':'')+'Latest: <b>'+esc((best.auto?'':best.n+' · ')+K.preview(best))+'</b> · '+K.when(best.t);
+ const cn=document.getElementById('chNew');cn.hidden=!unread;cn.textContent=tot>1?tot+' new':'New';})}catch(e){}})();
 </script>
 </body>
 </html>

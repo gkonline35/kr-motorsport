@@ -93,9 +93,9 @@
 .tvt td{padding:8px 10px 8px 0;border-bottom:1px solid var(--line);vertical-align:top}
 .tvt td b{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--kr-blue)}
 .tvn{font-weight:700;white-space:nowrap}
-</style>
+.tsb[hidden]{display:none!important}</style>
 <script src="../assets/kr.js"></script>
-<script src="../assets/channels.js?v=9"></script>
+<script src="../assets/channels.js?v=10"></script>
 </head>
 <body>
 <div class="top"><div class="wrap"><a class="back" id="back" href="../team/">← KR Motorsport</a></div></div>
@@ -173,7 +173,7 @@
      <ul>${(g.people||[]).map(p=>{const[n,d]=[].concat(p);return `<li><span class="tpn">${esc(n)}${g.driver===n?' <em>driver</em>':''}</span>${d?`<span class="tpd">${esc(d)}</span>`:''}</li>`}).join('')}</ul>
      ${g.note?`<p class="tpno">${esc(g.note)}</p>`:''}</div>`}).join('')}</div>`).join('')}
    ${TP.notes?`<p class="mu" style="margin-top:14px">${esc(TP.notes).replace(/\n/g,'<br>')}</p>`:''}${upd(TP)}</div></section>`:'';
- const sheetBtn=TSH?`<a class="btn ghost sm" href="${esc(TSH.url)}" target="_blank" rel="noopener">Open travel sheet ↗</a>`:'';
+ const sheetBtn=TSH?`<a class="btn ghost sm tsb" hidden href="${esc(TSH.url)}" target="_blank" rel="noopener">Open travel sheet ↗</a>`:'';
  // one line per person: name · where they arrive · day and time (sorted by arrival, so pick-ups read top to bottom)
  const arr=r=>{const a=String(r.arrival||''),m=a.match(/^(\d{1,2})\/(\d{1,2})\s*([A-Z]{3}\b)?\s*(\d{1,2}[:.]\d{2})?/);
   const by=r.arrivalBy||'',car=by&&!/^(Flight|Train)$/i.test(by);
@@ -263,17 +263,19 @@
     +(busy?`<p class="mu">${esc(busy)}</p>`:'')
     +(w?`<label class="btn ghost sm" style="cursor:pointer">${m?'Replace timetable':'Upload timetable'} (PDF or photo)<input type="file" id="ttIn" accept="application/pdf,image/*" hidden></label>
       <p class="mu" style="font-size:13px">Also posted in Announcements${tag?' for '+esc(tag):''}, so drivers and parents are notified.</p>`
-     :(DRV?'':`<p class="mu" style="font-size:13px">To upload one, unlock writing in Channels first.</p>`));
+     :(DRV?'':`<p class="mu" style="font-size:13px">To upload one, an admin must tick Writer for this phone on the Phones page.</p>`));
    const inp=document.getElementById('ttIn');if(inp)inp.onchange=async()=>{const f=inp.files&&inp.files[0];if(!f)return;
     busy='Uploading…';draw(m);
     try{const me=K.writer();const r=await K.upload('../',{code:me.code,c:'announce',text:line+'\nTimetable for the test is online.',team:tag,file:f});
-     busy=r.ok?'':r.error==='too big'?'This file is too big (max 10 MB).':r.error==='file type'?'Use a PDF or a photo.':r.error==='wrong code'?'Your writer code is no longer valid. Unlock writing again in Channels.':'Upload failed. Try again.';
+     busy=r.ok?'':r.error==='too big'?'This file is too big (max 10 MB).':r.error==='file type'?'Use a PDF or a photo.':r.error==='wrong code'||r.error==='not a writer'?'This phone can no longer write. Ask an admin to tick Writer for it on the Phones page.':'Upload failed. Try again.';
      if(r.ok){m=r.message;try{const k='list-announce',L=K.cache.get(k)||[];L.push(r.message);K.cache.set(k,L.slice(-150))}catch(e){}}
     }catch(e){busy=e.message==='too big'?'This file is too big (max 10 MB).':e.message==='file type'?'Use a PDF or a photo.':'Upload failed. Check your connection and try again.'}
     draw(m)}};
   draw(pick(K.cache.get('list-announce')));
   K.get('../',{a:'list',c:'announce'}).then(d=>{if(!busy)draw(d&&d.ok?pick(d.messages):pick(K.cache.get('list-announce')),!(d&&d.ok)&&!pick(K.cache.get('list-announce')))}).catch(()=>{if(!busy)draw(pick(K.cache.get('list-announce')),!pick(K.cache.get('list-announce')))});
  }
+ // the travel sheet button only on admin phones (the sheet itself is only open to the owner's accounts)
+ {const sh=()=>{const a=!!(window.KR_ME&&window.KR_ME.admin);document.querySelectorAll('.tsb').forEach(b=>b.hidden=!a)};sh();window.addEventListener('kr-me',sh)}
  if(location.hash){const t=document.querySelector(location.hash);if(t)t.scrollIntoView()}
 })();
 </script>

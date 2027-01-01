@@ -15,7 +15,7 @@
 <meta name="apple-mobile-web-app-title" content="KR Motorsport">
 <script src="../assets/pwa.js" data-root="../" defer></script>
 <link rel="stylesheet" href="../assets/kr.css">
-<script src="../assets/channels.js?v=9"></script>
+<script src="../assets/channels.js?v=10"></script>
 <style>
 .top .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .me{font-size:13px;color:var(--mute)}.me b{color:var(--ink)}
@@ -62,18 +62,13 @@
    const unread=m&&m.t>K.seen(c);
    return `<a class="ch" style="--c:${C.color}" href="../channel/?c=${c}"><div class="b"><div class="h"><h2>${esc(C.name)}</h2>${m?`<span class="t">${K.when(m.t)}</span>`:''}</div>
     <p class="l">${m?esc((m.auto?'':m.n+': ')+(first(m.x)||(m.f?'📎 '+m.f.name:''))):'No messages yet'}</p>
-    <p class="w">${esc(C.who)} · ${K.canWrite(c)?'you can write':'read only for you'}</p></div>${unread?'<span class="n">New</span>':''}</a>`}).join('');
+    <p class="w">${esc(C.who)} · ${K.canWrite(c)?'you can write':'read only for you'}</p></div>${unread?`<span class="n">${s.unread>1?s.unread+' new':'New'}</span>`:''}</a>`}).join('');
  }
  function writerBox(){
   const w=K.writer();
   me.innerHTML=w?`Writing as <b>${esc(w.name)}</b>`:'';
-  wr.innerHTML=w?`<h3>You can write</h3><p>As <b style="color:var(--ink)">${esc(w.name)}</b> in: ${w.channels.map(c=>esc(K.CH[c]?K.CH[c].name:c)).join(', ')||'no channels'}.</p><button class="btn ghost" type="button" id="out">Stop writing on this phone</button>`
-   :`<h3>Do you write messages?</h3><p>Enter your personal writer code once. Everyone else can read.</p>
-    <form id="lf"><label for="code" class="sr" style="position:absolute;left:-9999px">Writer code</label><input id="code" inputmode="numeric" autocomplete="off" placeholder="Code"><button class="btn" type="submit">Unlock writing</button></form><p class="msg" id="lm" role="status"></p>`;
-  const out=document.getElementById('out');if(out)out.onclick=()=>{K.logout();writerBox();load()};
-  const lf=document.getElementById('lf');if(lf)lf.onsubmit=async e=>{e.preventDefault();const m=document.getElementById('lm');m.className='msg';m.textContent='Checking…';
-   try{const r=await K.login('../',document.getElementById('code').value.trim());if(r.ok){writerBox();load()}else{m.className='msg err';m.textContent='This code is not on the writers list.'}}
-   catch(x){m.className='msg err';m.textContent='Could not check the code. Try again.'}};
+  wr.innerHTML=w?`<h3>You can write</h3><p>This phone writes as <b style="color:var(--ink)">${esc(w.name)}</b> in: ${w.channels.map(c=>esc(K.CH[c]?K.CH[c].name:c)).join(', ')||'no channels'}.</p>`
+   :`<h3>Do you write messages?</h3><p>Writing is switched on per phone: ask an admin to tick <b style="color:var(--ink)">Writer</b> for your phone on the Phones page. Then close and reopen the app.</p>`;
  }
  writerBox();await load();
  setInterval(()=>{if(document.visibilityState==='visible')load()},30000);

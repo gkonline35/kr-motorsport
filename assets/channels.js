@@ -24,14 +24,14 @@
   const DV=[{ref:2,name:'Glenn',phone:'iPhone · app',requested:now-5*864e5,status:'Approved',admin:true,writer:true,seen:now-60e3,me:true},{ref:3,name:'Dino Chiesa',phone:'iPhone · app',requested:now-4*864e5,status:'Approved',admin:true,seen:now-3*H},{ref:4,name:'Marco Rossi',phone:'Android · Chrome',requested:now-2*H,status:'Pending',admin:false,seen:0},{ref:5,name:'Old tablet',phone:'iPad · Safari',requested:now-40*864e5,status:'Blocked',admin:false,seen:0}];
   const DF={};const save=()=>{try{sessionStorage.setItem('kr-ch-demo',JSON.stringify(M.filter(x=>!x.f)))}catch(e){}};
   const read=c=>CH[c]&&(!CH[c].staff||!!window.KR_ME);
-  return{get(p){if(p.a==='summary'){const o={};for(const c of ORDER){if(!read(c))continue;const m=M.filter(x=>x.c===c);o[c]={name:CH[c].name,last:m[m.length-1]||null,count:m.length}}return{ok:true,channels:o}}
+  return{get(p){if(p.a==='summary'){const o={};for(const c of ORDER){if(!read(c))continue;const m=M.filter(x=>x.c===c);o[c]={name:CH[c].name,last:m[m.length-1]||null,count:m.length,unread:m.filter(x=>x.t>seen(c)).length}}return{ok:true,channels:o}}
     if(p.a==='file')return this.file(p.id);
     if(!read(p.c))return{ok:false,error:'not allowed'};return{ok:true,channel:p.c,messages:M.filter(x=>x.c===p.c&&x.t>(+p.since||0))}},
    post(b){
     if(b.a==='devices')return{ok:true,devices:DV};
     if(b.a==='setdev'){const x=DV.find(d=>d.ref===b.target);if(x){if(b.writer!=null)x.writer=!!b.writer;else x.status=b.status}return{ok:true}}
     if(b.a==='request')return{ok:true,status:'pending'};
-    const w=W[String(b.code||'').trim()];if(!w)return{ok:false,error:'wrong code'};if(b.a==='login')return{ok:true,name:w[0],channels:w[1]};
+    const w=W['0000'];if(b.a==='login')return{ok:true,name:w[0],channels:w[1]};
     if(!w[1].includes(b.c))return{ok:false,error:'not allowed'};
     let f=null;if(b.a==='upload'){const id='demo'+Date.now();DF[id]={name:b.name,type:b.type,data:b.data};f={id,name:b.name,type:b.type,size:Math.round(String(b.data).length*3/4)}}
     else if(!String(b.text||'').trim())return{ok:false,error:'empty'};
@@ -63,7 +63,7 @@
  async function get(root,params){
   const d=await get0(root,params);
   if(d&&d.ok){const nw=await news(root);
-   if(params.a==='summary'&&d.channels&&d.channels.announce){const a=d.channels.announce;for(const m of nw){if(!a.last||m.t>a.last.t)a.last=m}a.count=(a.count||0)+nw.length}
+   if(params.a==='summary'&&d.channels&&d.channels.announce){const a=d.channels.announce;for(const m of nw){if(!a.last||m.t>a.last.t)a.last=m}a.count=(a.count||0)+nw.length;a.unread=(a.unread||0)+nw.filter(m=>m.t>seen('announce')).length}
    if(params.a==='list'&&params.c==='announce')d.messages=(d.messages||[]).concat(nw).sort((x,y)=>x.t-y.t)}
   return d;
  }
@@ -124,12 +124,13 @@
   clear(){try{Object.keys(localStorage).filter(k=>k.indexOf(CK)===0).forEach(k=>localStorage.removeItem(k))}catch(e){}}};
  async function summary(root,cb){
   const old=cache.get('summary');if(old&&old.ok){try{cb(old,true)}catch(e){}}
-  const d=await get(root,{a:'summary'});if(d&&d.ok)cache.set('summary',d);cb(d,false);
+  const d=await get(root,{a:'summary',s:JSON.stringify(Object.fromEntries(ORDER.map(c=>[c,seen(c)])))});if(d&&d.ok)cache.set('summary',d);cb(d,false);
  }
  const fileCached=id=>FC.has(id)?FC.get(id).url:null;
  const preview=m=>m?(String(m.x||'').split('\n')[0]||(m.f?'📎 '+m.f.name:'')):'';
  const size=n=>n>=1048576?(n/1048576).toFixed(1).replace('.0','')+' MB':Math.max(1,Math.round(n/1024))+' KB';
- const writer=()=>LS.get('kr-writer');
+ // writing is per phone: an admin ticks Writer on the Phones page; old writer codes no longer count
+ const writer=()=>{if(window.KR_CH_DEMO)return{code:'',dev:true,name:'Glenn',channels:['team','announce','oknj','ok']};const w=LS.get('kr-writer');if(w&&!w.dev){LS.del('kr-writer');return null}return w};
  async function login(root,code){const r=await post(root,{a:'login',code});if(r.ok)LS.set('kr-writer',{code,name:r.name,channels:r.channels});return r}
  function logout(){LS.del('kr-writer')}
  const canWrite=c=>{const w=writer();return !!(w&&w.channels&&w.channels.includes(c))};

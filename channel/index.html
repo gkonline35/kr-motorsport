@@ -19,7 +19,7 @@
 <meta name="apple-mobile-web-app-title" content="KR Motorsport">
 <script src="../assets/pwa.js" data-root="../" defer></script>
 <link rel="stylesheet" href="../assets/kr.css">
-<script src="../assets/channels.js?v=9"></script>
+<script src="../assets/channels.js?v=10"></script>
 <style>
 body{min-height:100vh;display:flex;flex-direction:column}
 .bar{position:sticky;top:0;z-index:5;background:#161617;border-top:4px solid var(--c,#f36527);border-bottom:1px solid var(--line)}
@@ -204,7 +204,7 @@ main.wrap{flex:1;padding-top:14px;padding-bottom:20px;max-width:760px}
    try{const r=file?await K.upload('../',{code:me.code,c,text,team,file}):await K.post('../',{a:'send',code:me.code,c,text,team});
     if(r.ok){msgs=msgs.filter(m=>m!==tmp&&m.id!==r.message.id);msgs.push(r.message);msgs.sort((a,b)=>a.t-b.t);since=Math.max(since,r.message.t);render();keep()}
     else{drop();if(!tx.value)tx.value=text;if(file)setPick(file);
-    er.textContent=r.error==='wrong code'?'Your writer code is no longer valid. Unlock writing again in Channels.':r.error==='not allowed'?'You can\'t write in this channel.':r.error==='too big'?'This file is too big (max 10 MB).':r.error==='file type'?'This kind of file can\'t be sent. Use PDF, photos, Excel or Word.':'Not sent. Try again.';}}
+    er.textContent=r.error==='wrong code'||r.error==='not a writer'?'This phone can no longer write. Ask an admin to tick Writer for it on the Phones page.':r.error==='not allowed'?'You can\'t write in this channel.':r.error==='too big'?'This file is too big (max 10 MB).':r.error==='file type'?'This kind of file can\'t be sent. Use PDF, photos, Excel or Word.':'Not sent. Try again.';}}
    catch(x){drop();if(!tx.value)tx.value=text;if(file)setPick(file);er.textContent=x.message==='too big'?'This file is too big (max 10 MB).':x.message==='file type'?'This kind of file can\'t be sent. Use PDF, photos, Excel or Word.':'Not sent: no connection. Try again.'}
    finally{tx.focus()}};
  }

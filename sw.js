@@ -2,7 +2,7 @@
 // Pages, styles and scripts open at once from the saved copy; the newest version is fetched in the background (seen on the next open).
 // Data (timetables, groups, travel, news): internet first, the saved copy if the internet is slow or gone.
 // Fonts, pictures and icons: saved copy, refreshed in the background.
-const CACHE='kr-v5';
+const CACHE='kr-v6';
 const CORE=['./','index.html','team/','driver/','races/','race/','calendar/','invoice/','lineup/','suit/','newdriver/',
  'assets/kr.css','assets/kr.js','assets/gate.js','assets/pwa.js','manifest.webmanifest',
  'img/logo-korus.png','img/logo-kr-global.png','icons/icon-192.png','info/news.json','info/tests.json','live/data/calendar.json'];
@@ -27,4 +27,17 @@ self.addEventListener('fetch',e=>{
  }
  // fonts, pictures, icons: saved copy, refreshed in the background
  e.respondWith(caches.match(r).then(m=>{const net=fetch(r).then(save).catch(()=>m);return m||net}));
+});
+
+// ---- notifications (Firebase Cloud Messaging, data messages sent by the KR Channels script)
+self.addEventListener('push',e=>{
+ let d={};try{const j=e.data?e.data.json():{};d=j.data||j.notification||j}catch(x){try{d={body:e.data.text()}}catch(y){}}
+ const title=d.title||'KR Motorsport',link=d.link||'./';
+ e.waitUntil(self.registration.showNotification(title,{body:d.body||'',icon:'icons/icon-192.png',badge:'icons/icon-192.png',tag:d.tag||'kr',renotify:true,data:{link}}));
+});
+self.addEventListener('notificationclick',e=>{
+ e.notification.close();const link=(e.notification.data&&e.notification.data.link)||'./';
+ e.waitUntil(clients.matchAll({type:'window',includeUncontrolled:true}).then(ws=>{
+  for(const w of ws){if('navigate' in w&&'focus' in w)return w.focus().then(()=>w.navigate(link)).catch(()=>clients.openWindow(link))}
+  return clients.openWindow(link)}));
 });
