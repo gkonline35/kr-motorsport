@@ -15,7 +15,7 @@
 <meta name="apple-mobile-web-app-title" content="KR Motorsport">
 <script src="../assets/pwa.js" data-root="../" defer></script>
 <link rel="stylesheet" href="../assets/kr.css">
-<script src="../assets/channels.js?v=8"></script>
+<script src="../assets/channels.js?v=9"></script>
 <style>
 .list{display:flex;flex-direction:column;gap:10px;max-width:720px;margin-bottom:26px}
 .sec2{margin:22px 0 10px;font-size:13px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
@@ -38,7 +38,7 @@
  <section class="hero"><p class="eyebrow">Team</p><h1>Phones</h1></section>
  <p class="msg" id="msg" role="status"></p>
  <div id="out"><p class="empty">Loading…</p></div>
- <p class="note">Every phone that opens the team area asks for access once. Approve the ones you know; block a phone to lock it out at once (for example when someone leaves the team or loses a phone). You can also do this in the KR Channels sheet, tab Devices, where you can make a phone an admin too.</p>
+ <p class="note">Every phone that opens the team area asks for access once. Approve the ones you know; tick Writer for the phones that may write in Channels (no code needed); block a phone to lock it out at once (for example when someone leaves the team or loses a phone). You can also do this in the KR Channels sheet, tab Devices, where you can make a phone an admin too.</p>
 </main>
 <footer><div class="wrap">KR MOTOR SPORT SRL · Viale Montesi 5, 35025 Cartura (PD), Italy</div></footer>
 <script>
@@ -54,12 +54,18 @@
   g.Pending.sort((a,b)=>b.requested-a.requested);g.Approved.sort((a,b)=>a.name.localeCompare(b.name));
   const card=x=>{const cls=x.status==='Approved'?'a':x.status==='Blocked'?'b':'p';
    const btn=(st,label,ghost)=>`<button class="btn${ghost?' ghost':''}" type="button" data-r="${x.ref}" data-s="${st}" aria-label="${label} ${esc(x.name)}">${label}</button>`;
-   const acts=x.me?'<p>This phone</p>':cls==='p'?btn('Approved','Approve')+btn('Blocked','Block',1):cls==='a'?btn('Blocked','Block',1):btn('Approved','Approve',1);
-   return `<div class="dv ${cls}"><div class="b"><h2>${esc(x.name)}${x.admin?'<small>Admin</small>':''}</h2><p>${esc(x.phone)} · ${cls==='p'?'asked '+when(x.requested):x.seen?'last opened '+when(x.seen):'asked '+when(x.requested)}</p></div><div class="ac">${acts}</div></div>`};
+   const wr=cls==='a'?`<button class="btn ghost" type="button" data-w="${x.ref}" data-v="${x.writer?0:1}" aria-pressed="${x.writer?'true':'false'}" aria-label="${x.writer?'Stop writing for':'Let write'} ${esc(x.name)}">${x.writer?'✓ Writer':'Writer'}</button>`:'';
+   const acts=(x.me?'<p>This phone</p>':cls==='p'?btn('Approved','Approve')+btn('Blocked','Block',1):cls==='a'?btn('Blocked','Block',1):btn('Approved','Approve',1))+wr;
+   return `<div class="dv ${cls}"><div class="b"><h2>${esc(x.name)}${x.admin?'<small>Admin</small>':''}${x.writer?'<small>Writer</small>':''}</h2><p>${esc(x.phone)} · ${cls==='p'?'asked '+when(x.requested):x.seen?'last opened '+when(x.seen):'asked '+when(x.requested)}</p></div><div class="ac">${acts}</div></div>`};
   const sec=(t,a,e)=>`<h2 class="sec2">${t} (${a.length})</h2><div class="list">${a.length?a.map(card).join(''):`<p class="empty">${e}</p>`}</div>`;
   out.innerHTML=sec('Waiting for approval',g.Pending,'No phones waiting.')+sec('Approved',g.Approved,'None yet.')+(g.Blocked.length?sec('Blocked',g.Blocked,''):'');
  }
- out.addEventListener('click',async e=>{const b=e.target.closest('button[data-r]');if(!b)return;b.disabled=true;msg.className='msg';msg.textContent='Saving…';
+ out.addEventListener('click',async e=>{const w=e.target.closest('button[data-w]');if(w){w.disabled=true;msg.className='msg';msg.textContent='Saving…';
+   try{const on=w.dataset.v==='1';const r=await K.post('../',Object.assign({a:'setdev',target:+w.dataset.w,writer:on},dev()));
+    if(r.ok){msg.textContent=on?'Can write now (from the next app open).':'Can no longer write.';await load()}else{msg.className='msg err';msg.textContent='Not saved. Try again.';w.disabled=false}}
+   catch(x){msg.className='msg err';msg.textContent='No connection. Try again.';w.disabled=false}
+   return}
+  const b=e.target.closest('button[data-r]');if(!b)return;b.disabled=true;msg.className='msg';msg.textContent='Saving…';
   try{const r=await K.post('../',Object.assign({a:'setdev',target:+b.dataset.r,status:b.dataset.s},dev()));
    if(r.ok){msg.textContent=b.dataset.s==='Approved'?'Approved.':'Blocked.';await load()}else{msg.className='msg err';msg.textContent=r.error==='not yourself'?'You can\'t block this phone.':'Not saved. Try again.';b.disabled=false}}
   catch(x){msg.className='msg err';msg.textContent='No connection. Try again.';b.disabled=false}});

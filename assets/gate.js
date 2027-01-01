@@ -29,9 +29,11 @@
   const d=/iPad/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1)?'iPad':/iPhone/.test(ua)?'iPhone':/Android/.test(ua)?'Android':/Macintosh/.test(ua)?'Mac':/Windows/.test(ua)?'Windows PC':/CrOS/.test(ua)?'Chromebook':/Linux/.test(ua)?'Linux':'Device';
   const b=/EdgA?\//.test(ua)?'Edge':/CriOS|Chrome\//.test(ua)?'Chrome':/FxiOS|Firefox\//.test(ua)?'Firefox':/Safari\//.test(ua)?'Safari':'';
   const app=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone?'app':b;return d+(app?' · '+app:'')}
- const approve=r=>{LS.set('kr-dev-ok',{until:Date.now()+GRACE,name:r.name||'',admin:!!r.admin});window.KR_ME={name:r.name||'',admin:!!r.admin};window.dispatchEvent(new Event('kr-me'))};
+ const approve=r=>{LS.set('kr-dev-ok',{until:Date.now()+GRACE,name:r.name||'',admin:!!r.admin});
+  // writing: phones ticked "Writer" in the phone list can write in every channel, no code needed
+  {const w=LS.get('kr-writer');if(r.writer)LS.set('kr-writer',{code:'',dev:true,name:r.name||'',channels:['team','announce','oknj','ok']});else if(w&&w.dev)LS.del('kr-writer')}window.KR_ME={name:r.name||'',admin:!!r.admin};window.dispatchEvent(new Event('kr-me'))};
  if(okNow){   // let them in straight away; check again in the background
-  me().then(r=>{if(!r||!r.ok&&r.status!=='notready')return;if(r.status==='approved')approve(r);else if(r.status!=='notready'){LS.del('kr-dev-ok');try{Object.keys(localStorage).filter(k=>k.indexOf('kr-ch-cache-')===0).forEach(k=>localStorage.removeItem(k))}catch(e){}location.reload()}}).catch(()=>{});
+  me().then(r=>{if(!r||!r.ok&&r.status!=='notready')return;if(r.status==='approved')approve(r);else if(r.status!=='notready'){LS.del('kr-dev-ok');{const w=LS.get('kr-writer');if(w&&w.dev)LS.del('kr-writer')}try{Object.keys(localStorage).filter(k=>k.indexOf('kr-ch-cache-')===0).forEach(k=>localStorage.removeItem(k))}catch(e){}location.reload()}}).catch(()=>{});
   return}
  // ---- locked: show the access screen
  const root=document.documentElement;root.classList.add('kr-locked');

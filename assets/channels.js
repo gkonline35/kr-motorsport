@@ -21,7 +21,7 @@
    {id:3,t:now-2*H,c:'team',n:'Marco',x:"I'll bring the spare chassis in the Ducato.",l:'',team:'',auto:false,pin:false},
    {id:4,t:now-5*H,c:'oknj',n:'Dino Chiesa',x:'Mini engines go back to IAME on Monday.',l:'',team:'',auto:false,pin:false},
    {id:5,t:now-H,c:'announce',n:'KR Motorsport',x:'WSK Super Master Rd1 · La Conca\nTimetable, entry list and qualifying groups are online.',l:'../race/?id=2027-wsk-sms-r1-la-conca',team:'OKNJ & Mini',auto:true,pin:false}];
-  const DV=[{ref:2,name:'Glenn',phone:'iPhone · app',requested:now-5*864e5,status:'Approved',admin:true,seen:now-60e3,me:true},{ref:3,name:'Dino Chiesa',phone:'iPhone · app',requested:now-4*864e5,status:'Approved',admin:true,seen:now-3*H},{ref:4,name:'Marco Rossi',phone:'Android · Chrome',requested:now-2*H,status:'Pending',admin:false,seen:0},{ref:5,name:'Old tablet',phone:'iPad · Safari',requested:now-40*864e5,status:'Blocked',admin:false,seen:0}];
+  const DV=[{ref:2,name:'Glenn',phone:'iPhone · app',requested:now-5*864e5,status:'Approved',admin:true,writer:true,seen:now-60e3,me:true},{ref:3,name:'Dino Chiesa',phone:'iPhone · app',requested:now-4*864e5,status:'Approved',admin:true,seen:now-3*H},{ref:4,name:'Marco Rossi',phone:'Android · Chrome',requested:now-2*H,status:'Pending',admin:false,seen:0},{ref:5,name:'Old tablet',phone:'iPad · Safari',requested:now-40*864e5,status:'Blocked',admin:false,seen:0}];
   const DF={};const save=()=>{try{sessionStorage.setItem('kr-ch-demo',JSON.stringify(M.filter(x=>!x.f)))}catch(e){}};
   const read=c=>CH[c]&&(!CH[c].staff||!!window.KR_ME);
   return{get(p){if(p.a==='summary'){const o={};for(const c of ORDER){if(!read(c))continue;const m=M.filter(x=>x.c===c);o[c]={name:CH[c].name,last:m[m.length-1]||null,count:m.length}}return{ok:true,channels:o}}
@@ -29,7 +29,7 @@
     if(!read(p.c))return{ok:false,error:'not allowed'};return{ok:true,channel:p.c,messages:M.filter(x=>x.c===p.c&&x.t>(+p.since||0))}},
    post(b){
     if(b.a==='devices')return{ok:true,devices:DV};
-    if(b.a==='setdev'){const x=DV.find(d=>d.ref===b.target);if(x)x.status=b.status;return{ok:true}}
+    if(b.a==='setdev'){const x=DV.find(d=>d.ref===b.target);if(x){if(b.writer!=null)x.writer=!!b.writer;else x.status=b.status}return{ok:true}}
     if(b.a==='request')return{ok:true,status:'pending'};
     const w=W[String(b.code||'').trim()];if(!w)return{ok:false,error:'wrong code'};if(b.a==='login')return{ok:true,name:w[0],channels:w[1]};
     if(!w[1].includes(b.c))return{ok:false,error:'not allowed'};
@@ -79,7 +79,7 @@
  async function post(root,body){
   const u=await url(root);if(!u)throw new Error('not connected');
   if(demo())return demo().post(body);
-  const r=await fetch(u,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)});return r.json();
+  const r=await fetch(u,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({},devParams(),body))});return r.json();
  }
 
  // Files: a writer picks a PDF / photo / Excel / Word file; photos are made smaller first (max 2000 px, JPEG)
