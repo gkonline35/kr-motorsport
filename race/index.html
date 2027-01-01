@@ -95,6 +95,7 @@
 .tvn{font-weight:700;white-space:nowrap}
 </style>
 <script src="../assets/kr.js"></script>
+<script src="../assets/channels.js?v=8"></script>
 </head>
 <body>
 <div class="top"><div class="wrap"><a class="back" id="back" href="../team/">← KR Motorsport</a></div></div>
@@ -220,6 +221,7 @@
  M.innerHTML=c.test?`<section class="hero"><p class="eyebrow">${esc(c.name==='Test'?'Testing':c.name)}</p><h1>${esc(c.track)}</h1>
    <div class="meta"><span><b>${range(c.start,c.end)}</b></span><span class="chips">${chips(cls)}</span></div></section>
   <section class="panel status" style="--s:#fdc619"><div><div class="lbl" id="sl"></div><div class="cd" id="cd"></div></div></section>
+  <section id="ttest"><h2 class="sec">Timetable</h2><div class="panel box" id="ttBox"><p class="mu">Loading…</p></div></section>
   ${DRV?drvBox:`<div class="trio">
    <section id="hotel"><h2 class="sec">Hotel</h2><div class="panel box">${hotel}</div></section>
    <section id="rooming"><h2 class="sec">Rooming list</h2><div class="panel box">${rooming}</div></section>
@@ -247,6 +249,31 @@
   let s=Math.max(0,Math.floor((Date.parse(c.start+'T08:00:00+01:00')-Date.now())/1000));const d=Math.floor(s/86400);s%=86400;
   sl.textContent='Starts in';cd.innerHTML=`${d}<small>d</small> ${pad(Math.floor(s/3600))}<small>h</small> ${pad(Math.floor(s%3600/60))}<small>m</small>`};
  tick();setInterval(tick,30000);
+
+ // ---- test timetable: uploaded from this page (writers), saved as a file in Announcements, shown here for team and drivers
+ if(c.test&&window.KRCH){const K=window.KRCH,box=document.getElementById('ttBox');
+  const line=`${c.name==='Test'?'Test':c.name} timetable · ${c.track} · ${range(c.start,c.end)}`;
+  const tag={oknj:'OKNJ & Mini',ok:'OK & OKJ'}[c.team]||'';
+  const pick=ms=>(ms||[]).filter(m=>m.f&&String(m.x||'').split('\n')[0]===line).sort((a,b)=>b.t-a.t)[0]||null;
+  let busy='';
+  const draw=(m,err)=>{const w=K.canWrite('announce');
+   box.innerHTML=(m?`<p class="hn">📄 ${esc(m.f.name)}</p><p class="mu">Uploaded ${esc(K.when(m.t))} by ${esc(m.n)}</p>
+     <a class="btn sm" style="margin:0 8px 8px 0" href="../channel/?c=announce&f=${encodeURIComponent(m.f.id)}${DRV?'&mode=driver':''}">Open timetable</a>`
+     :`<p class="mu">${err?'Could not load the timetable. Check your connection.':'No timetable yet.'}</p>`)
+    +(busy?`<p class="mu">${esc(busy)}</p>`:'')
+    +(w?`<label class="btn ghost sm" style="cursor:pointer">${m?'Replace timetable':'Upload timetable'} (PDF or photo)<input type="file" id="ttIn" accept="application/pdf,image/*" hidden></label>
+      <p class="mu" style="font-size:13px">Also posted in Announcements${tag?' for '+esc(tag):''}, so drivers and parents are notified.</p>`
+     :(DRV?'':`<p class="mu" style="font-size:13px">To upload one, unlock writing in Channels first.</p>`));
+   const inp=document.getElementById('ttIn');if(inp)inp.onchange=async()=>{const f=inp.files&&inp.files[0];if(!f)return;
+    busy='Uploading…';draw(m);
+    try{const me=K.writer();const r=await K.upload('../',{code:me.code,c:'announce',text:line+'\nTimetable for the test is online.',team:tag,file:f});
+     busy=r.ok?'':r.error==='too big'?'This file is too big (max 10 MB).':r.error==='file type'?'Use a PDF or a photo.':r.error==='wrong code'?'Your writer code is no longer valid. Unlock writing again in Channels.':'Upload failed. Try again.';
+     if(r.ok){m=r.message;try{const k='list-announce',L=K.cache.get(k)||[];L.push(r.message);K.cache.set(k,L.slice(-150))}catch(e){}}
+    }catch(e){busy=e.message==='too big'?'This file is too big (max 10 MB).':e.message==='file type'?'Use a PDF or a photo.':'Upload failed. Check your connection and try again.'}
+    draw(m)}};
+  draw(pick(K.cache.get('list-announce')));
+  K.get('../',{a:'list',c:'announce'}).then(d=>{if(!busy)draw(d&&d.ok?pick(d.messages):pick(K.cache.get('list-announce')),!(d&&d.ok)&&!pick(K.cache.get('list-announce')))}).catch(()=>{if(!busy)draw(pick(K.cache.get('list-announce')),!pick(K.cache.get('list-announce')))});
+ }
  if(location.hash){const t=document.querySelector(location.hash);if(t)t.scrollIntoView()}
 })();
 </script>
