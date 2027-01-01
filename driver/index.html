@@ -246,13 +246,13 @@ document.querySelectorAll('a[aria-disabled="true"]').forEach(a=>a.addEventListen
  const c=pre!=null?(typeof pre==='string'?JSON.parse(pre):pre):await (await fetch(k,{cache:'no-store'})).json();
  if((c.newDriverUrl||'').trim())document.getElementById('ndTile').hidden=false}catch(e){}})();
 </script>
-<script src="../assets/channels.js?v=3"></script>
+<script src="../assets/channels.js?v=5"></script>
 <script>
 // latest message on the Channels / Announcements tile
 (async()=>{try{const K=window.KRCH;if(!(await K.url('../')))return;document.getElementById('anTile').hidden=false;const d=await K.get('../',{a:'summary'});if(!d.ok)return;
  const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
  let best=null,unread=false;for(const c of ['announce']){const s=d.channels[c];if(!s||!s.last)continue;if(s.last.t>K.seen(c))unread=true;if(!best||s.last.t>best.t)best=Object.assign({c},s.last)}
- if(best)document.getElementById('anLast').innerHTML='Latest: <b>'+esc((best.auto?'':best.n+' · ')+String(best.x).split('\n')[0])+'</b> · '+K.when(best.t);
+ if(best)document.getElementById('anLast').innerHTML='Latest: <b>'+esc((best.auto?'':best.n+' · ')+K.preview(best))+'</b> · '+K.when(best.t);
  document.getElementById('anNew').hidden=!unread;}catch(e){}})();
 </script>
 </body>

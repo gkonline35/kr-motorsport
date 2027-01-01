@@ -218,6 +218,13 @@ footer .r{margin-left:auto}
    <p>KR Motorsport Srl · VAT IT05070530281 · SDI SUBM70N</p>
    <div class="foot"><span class="go">Open →</span></div>
   </a>
+
+  <a class="tile full" href="../phones/" id="phTile" hidden style="--c:#3ec46d">
+   <span class="n">11</span><span class="chnew" id="phNew" hidden></span>
+   <h2>Phones</h2>
+   <p>Approve or block the phones that can open the team area. Only you see this (admin).</p>
+   <div class="foot"><span class="go">Open →</span></div>
+  </a>
  </nav>
  <section class="news" style="padding:0 0 50px"><h2 style="margin:0 0 12px;font-weight:700;font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--mute)">What's new</h2><div class="panel" style="padding:6px 20px;background:var(--panel);border:1px solid var(--line);border-radius:2px"><ul id="news"></ul></div></section>
 </main>
@@ -286,13 +293,17 @@ document.querySelectorAll('a[aria-disabled="true"]').forEach(a=>a.addEventListen
  const fresh=d=>(Date.parse(today)-Date.parse(d))/864e5<=3;
  box.innerHTML=N.map(n=>`<li><time>${KR.fmt(n.date,{day:'numeric',month:'short'})}</time><span>${fresh(n.date)?'<span class="nw">New</span>':''}${n.link?`<a href="${'../'+KR.esc(n.link)}">${KR.esc(n.text)} →</a>`:KR.esc(n.text)}</span></li>`).join('')})();
 </script>
-<script src="../assets/channels.js?v=3"></script>
+<script src="../assets/channels.js?v=5"></script>
 <script>
+// Phones tile: only for admin phones, with the number of phones waiting
+(()=>{const show=async()=>{const me=window.KR_ME;if(!me||!me.admin)return;const t=document.getElementById('phTile');if(!t||!t.hidden)return;t.hidden=false;
+ try{const d=window.KR_DEV||{};const r=await window.KRCH.post('../',{a:'devices',dev:d.id,key:d.key});if(r.ok){const n=r.devices.filter(x=>x.status==='Pending').length;const b=document.getElementById('phNew');if(n){b.textContent=n+' waiting';b.hidden=false}}}catch(e){}};
+ show();window.addEventListener('kr-me',show)})();
 // latest message on the Channels / Announcements tile
 (async()=>{try{const K=window.KRCH;if(!(await K.url('../')))return;document.getElementById('chTile').hidden=false;const d=await K.get('../',{a:'summary'});if(!d.ok)return;
  const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
  let best=null,unread=false;for(const c of ['team','announce','oknj','ok']){const s=d.channels[c];if(!s||!s.last)continue;if(s.last.t>K.seen(c))unread=true;if(!best||s.last.t>best.t)best=Object.assign({c},s.last)}
- if(best)document.getElementById('chLast').innerHTML='Latest: <b>'+esc((best.auto?'':best.n+' · ')+String(best.x).split('\n')[0])+'</b> · '+K.when(best.t);
+ if(best)document.getElementById('chLast').innerHTML='Latest: <b>'+esc((best.auto?'':best.n+' · ')+K.preview(best))+'</b> · '+K.when(best.t);
  document.getElementById('chNew').hidden=!unread;}catch(e){}})();
 </script>
 </body>

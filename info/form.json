@@ -2,5 +2,5 @@
  "_help": "newDriverUrl = Google Apps Script web app for the New driver form. testUploadUrl = Apps Script web app that saves test timetables (PDF/photo) to the Drive folder 'KR Test Timetables'. Empty = not connected yet. channelsUrl = Apps Script web app of the 'KR Channels' sheet (team chat + announcements).",
  "newDriverUrl": "https://script.google.com/macros/s/AKfycbxW7dqG8Ov8kTVHP6TTv4gxU0OrUkywNFI0b0XFk41pYJ9om3C9pllXdooHw-WO0l5uQg/exec",
  "testUploadUrl": "",
- "channelsUrl": "https://script.google.com/macros/s/AKfycbzAqCwOgZwLG9oKMjsngJszh_TsjrJqtBjujnhas3d7NF9rXFxC8tvAHp3gFU3Jfi9M/exec"
+ "channelsUrl": "https://script.google.com/macros/s/AKfycbzrYVkS0UmI20TdznhTLN7nZbQhqcrRig5qlG06Z-1AOYP100pMb4KEr4L9tntiwbD18Q/exec"
 }

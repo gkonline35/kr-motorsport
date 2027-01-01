@@ -19,7 +19,7 @@
 <meta name="apple-mobile-web-app-title" content="KR Motorsport">
 <script src="../assets/pwa.js" data-root="../" defer></script>
 <link rel="stylesheet" href="../assets/kr.css">
-<script src="../assets/channels.js?v=3"></script>
+<script src="../assets/channels.js?v=5"></script>
 <style>
 body{min-height:100vh;display:flex;flex-direction:column}
 .bar{position:sticky;top:0;z-index:5;background:#161617;border-top:4px solid var(--c,#f36527);border-bottom:1px solid var(--line)}
@@ -56,12 +56,38 @@ main.wrap{flex:1;padding-top:14px;padding-bottom:20px;max-width:760px}
 .cmp .ro{margin:0;text-align:center;color:var(--mute);font-size:13.5px}
 .cmp .ro a{color:var(--ink)}
 .cmp .er{flex-basis:100%;margin:0;color:#ff6b6b;font-size:13.5px}
+
+/* files */
+.att{width:46px;height:46px;flex:none;display:flex;align-items:center;justify-content:center;border:1px solid var(--line);background:var(--panel);cursor:pointer;color:var(--ink)}
+.att input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.att:focus-within{outline:2px solid var(--c)}
+.pick{flex-basis:100%;display:flex;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--line);padding:8px 10px;font-size:13.5px;min-width:0}
+.pick[hidden]{display:none}
+.pick span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pick button{width:auto;height:auto;background:none;border:0;color:var(--mute);font-size:18px;padding:0 4px;cursor:pointer}
+.fcard{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:#1e2025;border:1px solid var(--line);color:var(--ink);padding:10px 12px;margin:6px 0 2px;cursor:pointer;font:inherit}
+.fcard .ic{flex:none;width:34px;height:40px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:10px;letter-spacing:.04em;color:#161617;background:var(--c)}
+.fcard .fn{flex:1;min-width:0}.fcard .fn b{display:block;font-weight:600;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fcard .fn small{color:var(--mute);font-size:12px}
+.fcard .op{flex:none;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--c)}
+.fimg{display:block;width:100%;padding:0;margin:6px 0 2px;border:1px solid var(--line);background:#1e2025;cursor:zoom-in;min-height:120px;position:relative}
+.fimg img{display:block;width:100%;max-height:340px;object-fit:cover}
+.fimg em{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--mute);font-style:normal;font-size:13px}
+.vw{position:fixed;inset:0;z-index:50;background:#0d0d0e;display:flex;flex-direction:column}
+.vw[hidden]{display:none}
+.vw .vt{display:flex;align-items:center;gap:8px;padding:calc(10px + env(safe-area-inset-top)) 12px 10px;border-bottom:1px solid var(--line);background:#161617}
+.vw .vt b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px}
+.vw .vt button,.vw .vt a{flex:none;background:var(--panel);border:1px solid var(--line);color:var(--ink);font:700 12px Inter,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:9px 12px;cursor:pointer;text-decoration:none}
+.vw .vb{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;padding:12px 0 calc(16px + env(safe-area-inset-bottom));text-align:center}
+.vw .vb canvas,.vw .vb img{display:block;margin:0 auto 12px;max-width:100%;height:auto;background:#fff}
+.vw .vb p{color:var(--mute);padding:30px 20px}
 </style>
 </head>
 <body>
 <div class="bar"><div class="wrap"><a class="bk" id="bk" href="../channels/">←</a><div><h1 id="ttl">Channel</h1><p id="sub"></p></div></div></div>
 <main class="wrap" id="list"><p class="empty">Loading…</p></main>
 <div class="cmp"><div class="wrap" id="cmp"></div></div>
+<div class="vw" id="vw" hidden role="dialog" aria-modal="true" aria-labelledby="vwt"><div class="vt"><button type="button" id="vwx">✕ Close</button><b id="vwt"></b><button type="button" id="vws">Share / Save</button></div><div class="vb" id="vwb"></div></div>
 <script>
 (async()=>{
  const K=window.KRCH,qs=new URLSearchParams(location.search),c=(qs.get('c')||'').toLowerCase(),DRV=qs.get('mode')==='driver';
@@ -78,25 +104,36 @@ main.wrap{flex:1;padding-top:14px;padding-bottom:20px;max-width:760px}
  const NAMECOL=['#f36527','#59aee4','#e8b04a','#7fd1a3','#c59af0','#f08aa0'];
  const nameCol=n=>{let h=0;for(const ch of String(n))h=(h*31+ch.charCodeAt(0))>>>0;return NAMECOL[h%NAMECOL.length]};
  const link=l=>l?`<a class="go" href="${esc(l)}">${/\/race\//.test(l)?'Open race page':'Open'} →</a>`:'';
+ // files: photos show inline, everything else as a card; both open in the viewer (only for people who may read this channel)
+ const KIND={'application/pdf':'PDF','image/jpeg':'JPG','image/png':'PNG','image/webp':'IMG','image/heic':'IMG','image/gif':'GIF','application/vnd.ms-excel':'XLS','application/vnd.openxmlformats-officedocument.spreadsheetml.sheet':'XLSX','application/msword':'DOC','application/vnd.openxmlformats-officedocument.wordprocessingml.document':'DOCX'};
+ const isImg=f=>/^image\/(jpeg|png|webp|gif)$/.test(f.type||'');
+ const fileBlock=f=>{if(!f)return '';
+  if(isImg(f)){const done=K.fileCached&&K.fileCached(f.id);return `<button type="button" class="fimg" data-f="${esc(f.id)}" aria-label="Open photo ${esc(f.name)}">${done?`<img src="${done}" alt="">`:`<img data-fid="${esc(f.id)}" alt=""><em>Loading photo…</em>`}</button>`}
+  return `<button type="button" class="fcard" data-f="${esc(f.id)}"><span class="ic">${KIND[f.type]||'FILE'}</span><span class="fn"><b>${esc(f.name)}</b><small>${f.size?K.size(f.size):''}</small></span><span class="op">Open</span></button>`};
+ async function loadThumbs(){
+  for(const im of list.querySelectorAll('img[data-fid]')){const id=im.dataset.fid;im.removeAttribute('data-fid');
+   try{const r=await K.file('../',id);im.src=r.url;const em=im.nextElementSibling;if(em)em.remove()}catch(e){const em=im.nextElementSibling;if(em)em.textContent='Photo not available'}}
+ }
  let msgs=[],since=0,me=K.writer();
  function render(){
   if(!msgs.length){list.innerHTML=`<p class="empty">${ANN?'No announcements yet.':'No messages yet. Say hello!'}</p>`;return}
   const atBottom=window.innerHeight+window.scrollY>=document.body.scrollHeight-80;
   if(ANN){
    const s=[...msgs].sort((a,b)=>(b.pin-a.pin)||(b.t-a.t));
-   list.innerHTML=s.map(m=>{const[ti,...rest]=String(m.x).split('\n');const body=rest.join('\n').trim();
+   list.innerHTML=s.map(m=>{const[ti0,...rest]=String(m.x).split('\n');const ti=ti0||(m.f?m.f.name:'');const body=rest.join('\n').trim();
     const tag=m.pin?'<span class="tag p">Pinned</span>':m.auto?`<span class="tag">Automatic update${m.team?' · '+esc(m.team):''}</span>`:`<span class="tag">${esc(m.team||'All drivers')}</span>`;
     return `<article class="card${m.pin?' pin':''}${m.auto?' auto':''}"><div class="hd">${tag}<span class="tag" style="letter-spacing:0;text-transform:none;font-weight:500">${K.when(m.t)}</span></div>
-     <h2>${esc(ti)}</h2>${body?`<p class="x">${esc(body)}</p>`:''}${link(m.l)}${m.auto?'':`<p class="by">${esc(m.n)}</p>`}</article>`}).join('');
+     <h2>${esc(ti)}</h2>${body?`<p class="x">${esc(body)}</p>`:''}${fileBlock(m.f)}${link(m.l)}${m.auto?'':`<p class="by">${esc(m.n)}</p>`}</article>`}).join('');
   }else{
    let last='';list.innerHTML=msgs.map(m=>{const d=K.day(m.t);const sep=d!==last?`<p class="day">${d}</p>`:'';last=d;
     const mine=me&&m.n===me.name&&!m.auto;
     return sep+`<div class="bub${mine?' me':''}">${mine?'':`<p class="n" style="color:${m.auto?'#b9bbc1':nameCol(m.n)}">${m.auto?'KR Motorsport · automatic':esc(m.n)}</p>`}
-     <p class="x">${esc(m.x)}</p>${link(m.l)}<p class="tm">${new Date(m.t).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})}${mine?' · You':''}</p></div>`}).join('');
+     ${m.x?`<p class="x">${esc(m.x)}</p>`:''}${fileBlock(m.f)}${link(m.l)}<p class="tm">${new Date(m.t).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})}${mine?' · You':''}</p></div>`}).join('');
    if(atBottom||!render.done)window.scrollTo(0,document.body.scrollHeight);
   }
   render.done=true;
   K.markSeen(c,msgs[msgs.length-1].t);
+  loadThumbs();
  }
  async function poll(){
   try{const d=await K.get('../',{a:'list',c,since});
@@ -105,21 +142,60 @@ main.wrap{flex:1;padding-top:14px;padding-bottom:20px;max-width:760px}
    render();
   }catch(e){if(!msgs.length)list.innerHTML=`<p class="empty">${e.message==='not connected'?'Channels are not connected yet.':'No connection. Trying again…'}</p>`}
  }
+
+ // ---- viewer: PDF pages (drawn with PDF.js), photos full size, other files: share / save
+ const vw=document.getElementById('vw'),vwb=document.getElementById('vwb'),vwt=document.getElementById('vwt'),vws=document.getElementById('vws');
+ let cur=null,lastFocus=null;
+ const closeV=()=>{vw.hidden=true;vwb.innerHTML='';cur=null;document.body.style.overflow='';if(lastFocus)lastFocus.focus()};
+ document.getElementById('vwx').onclick=closeV;
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!vw.hidden)closeV()});
+ vws.onclick=async()=>{if(!cur)return;const f=new File([cur.blob],cur.name,{type:cur.type});
+  try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:cur.name});return}}catch(e){if(e&&e.name==='AbortError')return}
+  const a=document.createElement('a');a.href=cur.url;a.download=cur.name;document.body.appendChild(a);a.click();a.remove()};
+ let pdfjs=null;
+ const loadPdfJs=()=>pdfjs||(pdfjs=new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
+  sc.onload=()=>{const L=window.pdfjsLib;L.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';ok(L)};sc.onerror=()=>{pdfjs=null;no(new Error('pdf'))};document.head.appendChild(sc)}));
+ async function openFile(id,name){
+  lastFocus=document.activeElement;vw.hidden=false;document.body.style.overflow='hidden';vwt.textContent=name||'File';vws.disabled=true;vwb.innerHTML='<p>Opening…</p>';
+  document.getElementById('vwx').focus();
+  try{const r=await K.file('../',id);if(vw.hidden)return;cur=r;vwt.textContent=r.name;vws.disabled=false;
+   if(/^image\//.test(r.type)){vwb.innerHTML=`<img src="${r.url}" alt="${esc(r.name)}">`;return}
+   if(r.type==='application/pdf'){
+    vwb.innerHTML='<p>Opening PDF…</p>';
+    try{const L=await loadPdfJs();const doc=await L.getDocument({data:new Uint8Array(await r.blob.arrayBuffer())}).promise;if(cur!==r)return;vwb.innerHTML='';
+     const W=Math.min(vwb.clientWidth||window.innerWidth,1100),dpr=Math.min(window.devicePixelRatio||1,2.5);
+     for(let n=1;n<=doc.numPages;n++){if(cur!==r)return;const pg=await doc.getPage(n);const v1=pg.getViewport({scale:1});const v=pg.getViewport({scale:W/v1.width*dpr});
+      const cv=document.createElement('canvas');cv.width=v.width;cv.height=v.height;cv.style.width=(v.width/dpr)+'px';cv.setAttribute('aria-label','Page '+n+' of '+doc.numPages);vwb.appendChild(cv);
+      await pg.render({canvasContext:cv.getContext('2d'),viewport:v}).promise}
+    }catch(e){vwb.innerHTML='<p>This PDF can\'t be shown here. Use Share / Save to open it in another app.</p>'}
+    return}
+   vwb.innerHTML=`<p>${esc(r.name)}<br><br>This file opens in another app (Excel, Word, Files…). Tap Share / Save.</p>`;
+  }catch(e){vwb.innerHTML=`<p>${e.message==='not allowed'?'You can\'t open this file.':'Could not open the file. Check your connection and try again.'}</p>`}
+ }
+ list.addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;const f=(msgs.find(m=>m.f&&m.f.id===b.dataset.f)||{}).f;openFile(b.dataset.f,f&&f.name)});
  function composer(){
   me=K.writer();
   if(!K.canWrite(c)){cmp.innerHTML=ANN?'<p class="ro">Only the team can post here</p>':`<p class="ro">Read only for you${DRV?'':' · <a href="../channels/#wr">I write messages</a>'}</p>`;return}
   cmp.innerHTML=`<form id="sf">${ANN?`<select id="tm" aria-label="For which drivers"><option value="">All drivers</option><option>OKNJ &amp; Mini</option><option>OK &amp; OKJ</option></select>`:''}
    <label for="tx" style="position:absolute;left:-9999px">Message</label>
+   <div class="pick" id="pk" hidden><span id="pkn"></span><button type="button" id="pkx" aria-label="Remove file">✕</button></div>
+   <label class="att" title="Add a PDF, photo or file"><input type="file" id="fi" accept="application/pdf,image/*,.pdf,.xls,.xlsx,.doc,.docx" aria-label="Add a PDF, photo or file"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.4 11.1-9.2 9.2a6 6 0 0 1-8.5-8.5l9.2-9.2a4 4 0 0 1 5.7 5.7l-9.2 9.2a2 2 0 0 1-2.8-2.8l8.5-8.5"/></svg></label>
    <textarea id="tx" rows="1" placeholder="${ANN?'Title on the first line, then the text…':'Write to '+esc(C.name)+'…'}"></textarea>
    <button type="submit" id="sb" aria-label="Send"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#161617" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></svg></button><p class="er" id="er" role="status"></p></form>`;
   const tx=document.getElementById('tx'),sb=document.getElementById('sb'),er=document.getElementById('er');
+  const fi=document.getElementById('fi'),pk=document.getElementById('pk'),pkn=document.getElementById('pkn');let picked=null;
+  const setPick=f=>{picked=f||null;pk.hidden=!picked;pkn.textContent=picked?`📎 ${picked.name||'Photo'}${picked.size?' · '+K.size(picked.size):''}`:'';if(!picked)fi.value='';
+   tx.placeholder=picked?'Add a message (optional)…':(ANN?'Title on the first line, then the text…':'Write to '+C.name+'…')};
+  fi.onchange=()=>{er.textContent='';setPick(fi.files&&fi.files[0])};
+  document.getElementById('pkx').onclick=()=>setPick(null);
   tx.addEventListener('input',()=>{tx.style.height='auto';tx.style.height=Math.min(tx.scrollHeight,160)+'px'});
-  document.getElementById('sf').onsubmit=async e=>{e.preventDefault();const text=tx.value.trim();if(!text)return;
-   sb.disabled=true;er.textContent='';
-   try{const r=await K.post('../',{a:'send',code:me.code,c,text,team:ANN?document.getElementById('tm').value:''});
+  document.getElementById('sf').onsubmit=async e=>{e.preventDefault();const text=tx.value.trim();if(!text&&!picked)return;
+   sb.disabled=true;er.textContent=picked?'Sending file…':'';const team=ANN?document.getElementById('tm').value:'';
+   try{const r=picked?await K.upload('../',{code:me.code,c,text,team,file:picked}):await K.post('../',{a:'send',code:me.code,c,text,team});
+    if(r.ok&&picked){er.textContent='';setPick(null)}
     if(r.ok){tx.value='';tx.style.height='auto';msgs.push(r.message);since=Math.max(since,r.message.t);render.done=false;render()}
-    else er.textContent=r.error==='wrong code'?'Your writer code is no longer valid. Unlock writing again in Channels.':r.error==='not allowed'?'You can\'t write in this channel.':'Not sent. Try again.';}
-   catch(x){er.textContent='Not sent: no connection. Try again.'}
+    else er.textContent=r.error==='wrong code'?'Your writer code is no longer valid. Unlock writing again in Channels.':r.error==='not allowed'?'You can\'t write in this channel.':r.error==='too big'?'This file is too big (max 10 MB).':r.error==='file type'?'This kind of file can\'t be sent. Use PDF, photos, Excel or Word.':'Not sent. Try again.';}
+   catch(x){er.textContent=x.message==='too big'?'This file is too big (max 10 MB).':x.message==='file type'?'This kind of file can\'t be sent. Use PDF, photos, Excel or Word.':'Not sent: no connection. Try again.'}
    finally{sb.disabled=false;tx.focus()}};
  }
  composer();await poll();

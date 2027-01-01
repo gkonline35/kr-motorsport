@@ -14,8 +14,8 @@
  var app=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
  if(!app||sessionStorage.getItem('kr-opened'))return;
  sessionStorage.setItem('kr-opened','1');
- var v=JSON.parse(localStorage.getItem('kr-team-pass')||'null');
- if(v&&v.h==='fdc422fd'&&Date.now()<v.until)location.replace('team/');
+ var v=JSON.parse(localStorage.getItem('kr-dev-ok')||'null');
+ if(v&&Date.now()<v.until)location.replace('team/');
 }catch(e){}})();
 </script>
 <link rel="icon" type="image/png" href="icons/favicon-48.png">
