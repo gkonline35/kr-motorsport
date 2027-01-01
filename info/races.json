@@ -1,5 +1,5 @@
 {
- "_help": "Hotel, rooming list and travel plan per race, keyed by the race id from live/data/calendar.json. Files go in info/files/.",
+ "_help": "Hotel, rooming list and travel plan per race, keyed by the race id from live/data/calendar.json. Files go in info/files/. Extra files under a rooming list: \"files\": [{\"file\": \"files/…pdf\", \"label\": \"Booking confirmation\"}].",
  "_example": {
   "hotel": {
    "name": "Hotel name",
@@ -26,8 +26,14 @@
   },
   "rooming": {
    "file": "files/KR Rooming List - Marina Phantom.pdf",
-   "updated": "2026-12-29",
-   "text": "2 twin rooms · 4 people · check-in 12 Jan, check-out 17 Jan\nTwin 1: Flavio Andreatta & Pablo Duarte\nTwin 2: Matteo Altoè & Massimo Nazaruk"
+   "updated": "2027-01-01",
+   "text": "2 twin rooms · 4 people · check-in 12 Jan, check-out 17 Jan\nTwin 1: Flavio Andreatta & Pablo Duarte\nTwin 2: Matteo Altoè & Massimo Nazaruk",
+   "files": [
+    {
+     "file": "files/KR Booking Confirmation - Marina Phantom.pdf",
+     "label": "Booking confirmation"
+    }
+   ]
   }
  }
 }

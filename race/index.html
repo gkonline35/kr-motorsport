@@ -158,7 +158,7 @@
  const H=info.hotel,Rm=info.rooming,Tr=info.travel;
  const hotel=H?`<p class="hn">${esc(H.name||'')}</p>${H.address?`<p>${esc(H.address)}</p>`:''}${H.phone?`<p><a href="tel:${esc(H.phone.replace(/\s/g,''))}">${esc(H.phone)}</a></p>`:''}${H.notes?`<p class="mu">${esc(H.notes)}</p>`:''}
    ${H.map||H.address?`<a class="btn ghost sm" href="${esc(H.map||'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent((H.name||'')+' '+H.address))}" target="_blank" rel="noopener">Directions →</a>`:''}`:none;
- const rooming=Rm&&(Rm.file||Rm.text)?`${Rm.text?`<p>${esc(Rm.text).replace(/\n/g,'<br>')}</p>`:''}${fileLink(Rm.file?Rm:null)}${upd(Rm)}`:none;
+ const rooming=Rm&&(Rm.file||Rm.text)?`${Rm.text?`<p>${esc(Rm.text).replace(/\n/g,'<br>')}</p>`:''}${fileLink(Rm.file?Rm:null)}${(Rm.files||[]).map(x=>`<a class="btn ghost sm" href="../info/${encodeURI(x.file)}" target="_blank" rel="noopener">${esc(x.label||'Open file')} →</a>`).join(' ')}${upd(Rm)}`:none;
  // structured travel plan (made from the KR Travel Planner sheet): legs → cars / van / truck → people
  const TP=Tr&&Tr.legs&&Tr.legs.length?Tr:null;
  const tpCount=TP?(TP.total||new Set(TP.legs.flatMap(l=>l.groups.flatMap(g=>(g.people||[]).map(p=>[].concat(p)[0])))).size):0;
