@@ -106,7 +106,7 @@ footer .r{margin-left:auto}
 .ne.big .cd{font-size:17px;font-weight:700;color:var(--ink);margin-top:6px}
 .ne.big.on{border-left-color:var(--green)}
 .ne .tb{display:inline-block;font-weight:800;font-size:.55em;letter-spacing:.14em;text-transform:uppercase;color:#161617;background:#fdc619;padding:3px 7px;border-radius:2px;margin-right:8px;vertical-align:.3em}
-.qb{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.qb a{font-weight:700;font-size:12px;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;padding:8px 12px;min-height:36px;display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:2px;color:var(--ink)}.qb a:hover{border-color:var(--ink)}.ne.big.on b{color:var(--green)}
+.evl{display:block;color:inherit;text-decoration:none}.evl .ev,.evl .wh{display:block}.evl .ev::after{content:"\00a0›";color:var(--kr-orange)}.evl:hover .ev{text-decoration:underline}.qb{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.qb a{font-weight:700;font-size:12px;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;padding:8px 12px;min-height:36px;display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:2px;color:var(--ink)}.qb a:hover{border-color:var(--ink)}.ne.big.on b{color:var(--green)}
 /* live: the event is on now */
 .tile.on{border-color:var(--green);box-shadow:0 0 0 1px var(--green),0 0 28px rgba(18,184,134,.18)}
 .tile.on::before{background:var(--green)}
@@ -227,9 +227,8 @@ document.querySelectorAll('a[aria-disabled="true"]').forEach(a=>a.addEventListen
    if(!live){let s=Math.max(0,Math.floor((Date.parse(ev.start+'T08:00:00+01:00')-Date.now())/1000));
     const d=Math.floor(s/86400);s%=86400;cd=`<span class="cd">${d}<small>d</small> ${pad(Math.floor(s/3600))}<small>h</small> ${pad(Math.floor(s%3600/60))}<small>m</small></span>`}
    box.innerHTML=`<span class="tm">${TNAME[t]}</span><b>${live?'<span class="pulse"></span>'+(ev.test?'Testing now':'Live now'):(ev.test?'Next test':'Next race')}</b>
-    <span class="ev">${ev.test?'<span class="tb">Test</span>'+esc(ev.name==='Test'?ev.track:ev.name+' · '+ev.track):esc(ev.name)+(ev.round?' · '+esc(ev.round):'')}</span>
-    <span class="wh">${dm(ev.start)}–${dm(ev.end)}${ev.test&&ev.name==='Test'?'':' · '+esc(ev.track)}</span>${cd}
-    <span class="qb"><a href="../race/?id=${encodeURIComponent(ev.id)}&mode=driver">${ev.test?'Test page':'Race page'}</a>${KR.hotelsNear(ev)?`<a href="${KR.hotelsNear(ev)}" target="_blank" rel="noopener">Hotels nearby ↗</a>`:''}</span>`;
+    <a class="evl" href="../race/?id=${encodeURIComponent(ev.id)}&mode=driver"><span class="ev">${ev.test?'<span class="tb">Test</span>'+esc(ev.name==='Test'?ev.track:ev.name+' · '+ev.track):esc(ev.name)+(ev.round?' · '+esc(ev.round):'')}</span>    <span class="wh">${dm(ev.start)}–${dm(ev.end)}${ev.test&&ev.name==='Test'?'':' · '+esc(ev.track)}</span></a>${cd}
+    <span class="qb">${KR.hotelsNear(ev)?`<a href="${KR.hotelsNear(ev)}" target="_blank" rel="noopener">Hotels nearby ↗</a>`:''}</span>`;
    box.classList.toggle('on',live)});
   // next race on each team tile, shown as live while it is on
   document.querySelectorAll('.nxr').forEach(el=>{const t=el.dataset.team;
