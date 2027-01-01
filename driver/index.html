@@ -246,7 +246,7 @@ document.querySelectorAll('a[aria-disabled="true"]').forEach(a=>a.addEventListen
  const c=pre!=null?(typeof pre==='string'?JSON.parse(pre):pre):await (await fetch(k,{cache:'no-store'})).json();
  if((c.newDriverUrl||'').trim())document.getElementById('ndTile').hidden=false}catch(e){}})();
 </script>
-<script src="../assets/channels.js?v=6"></script>
+<script src="../assets/channels.js?v=7"></script>
 <script>
 // latest message on the Channels / Announcements tile
 (async()=>{try{const K=window.KRCH;if(!(await K.url('../')))return;document.getElementById('anTile').hidden=false;await K.summary('../',d=>{if(!d.ok)return;

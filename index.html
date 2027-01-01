@@ -218,7 +218,7 @@ footer .r{margin-left:auto}
 <script>
 // What's new: the newest 5 updates from info/news.json
 (async()=>{const box=document.getElementById('news');if(!box)return;let N=[];
- try{N=((await KR.get('','info/news.json')).news||[]).map((n,i)=>Object.assign({i},n)).sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:a.i-b.i).slice(0,5)}catch(e){}
+ try{N=((await KR.get('','info/news.json')).news||[]).filter(n=>n.team!==true&&!/\b(hotel|rooming|travel|flight|booking)\b/i.test(String(n.text||''))).map((n,i)=>Object.assign({i},n)).sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:a.i-b.i).slice(0,5)}catch(e){}
  if(!N.length){box.closest('section').hidden=true;return}
  const today=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Rome'}).format(Date.now());
  const fresh=d=>(Date.parse(today)-Date.parse(d))/864e5<=3;

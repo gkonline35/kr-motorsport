@@ -51,10 +51,12 @@
 
  // Automatic updates: the organiser-updates task already writes info/news.json; race news from the Channels launch on shows in Announcements
  const NEWS_FROM='2026-12-23';
+ // team-only news (hotel, rooming list, travel): never in Announcements or on the start screen
+ const teamOnly=n=>n.team===true||/\b(hotel|rooming|travel|flight|booking)\b/i.test(String(n.text||''));
  async function news(root){
   try{const k=(root||'../')+'info/news.json';const pre=window.KR_DATA&&window.KR_DATA[k];
    const j=pre!=null?(typeof pre==='string'?JSON.parse(pre):pre):await (await fetch(k+'?v='+Date.now(),{cache:'no-store'})).json();
-   return (j.news||[]).filter(n=>n&&n.date>=NEWS_FROM&&/race\/\?id=/.test(n.link||'')).map(n=>{
+   return (j.news||[]).filter(n=>n&&!teamOnly(n)&&n.date>=NEWS_FROM&&/race\/\?id=/.test(n.link||'')).map(n=>{
     const parts=String(n.text||'').split(' · ');const t=new Date(n.date+'T12:00:00').getTime();
     return{id:'news-'+n.date+'-'+n.text,t,c:'announce',n:'KR Motorsport',x:parts[0]+(parts.length>1?'\n'+parts.slice(1).join(' · '):''),l:(root||'../')+n.link,team:'',auto:true,pin:false,news:true}})}catch(e){return[]}
  }

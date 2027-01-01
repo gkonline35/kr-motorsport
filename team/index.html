@@ -293,7 +293,7 @@ document.querySelectorAll('a[aria-disabled="true"]').forEach(a=>a.addEventListen
  const fresh=d=>(Date.parse(today)-Date.parse(d))/864e5<=3;
  box.innerHTML=N.map(n=>`<li><time>${KR.fmt(n.date,{day:'numeric',month:'short'})}</time><span>${fresh(n.date)?'<span class="nw">New</span>':''}${n.link?`<a href="${'../'+KR.esc(n.link)}">${KR.esc(n.text)} →</a>`:KR.esc(n.text)}</span></li>`).join('')})();
 </script>
-<script src="../assets/channels.js?v=6"></script>
+<script src="../assets/channels.js?v=7"></script>
 <script>
 // Phones tile: only for admin phones, with the number of phones waiting
 (()=>{const show=async()=>{const me=window.KR_ME;if(!me||!me.admin)return;const t=document.getElementById('phTile');if(!t||!t.hidden)return;t.hidden=false;
