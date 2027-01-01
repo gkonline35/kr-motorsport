@@ -81,6 +81,7 @@ main.wrap{flex:1;padding-top:14px;padding-bottom:20px;max-width:760px}
 .vw .vb{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;padding:12px 0 calc(16px + env(safe-area-inset-bottom));text-align:center}
 .vw .vb canvas,.vw .vb img{display:block;margin:0 auto 12px;max-width:100%;height:auto;background:#fff}
 .vw .vb p{color:var(--mute);padding:30px 20px}
+.bub.snd{opacity:.65}
 </style>
 </head>
 <body>
@@ -114,7 +115,10 @@ main.wrap{flex:1;padding-top:14px;padding-bottom:20px;max-width:760px}
   for(const im of list.querySelectorAll('img[data-fid]')){const id=im.dataset.fid;im.removeAttribute('data-fid');
    try{const r=await K.file('../',id);im.src=r.url;const em=im.nextElementSibling;if(em)em.remove()}catch(e){const em=im.nextElementSibling;if(em)em.textContent='Photo not available'}}
  }
- let msgs=[],since=0,me=K.writer();
+ const CKEY='list-'+c;
+ // show the phone's last copy at once; the first answer from Google replaces it (so removed messages disappear too)
+ let msgs=(K.cache.get(CKEY)||[]).filter(m=>m&&!m.pending),since=0,full=false,me=K.writer();
+ const keep=()=>K.cache.set(CKEY,msgs.filter(m=>!m.pending&&!m.news).slice(-150));
  function render(){
   if(!msgs.length){list.innerHTML=`<p class="empty">${ANN?'No announcements yet.':'No messages yet. Say hello!'}</p>`;return}
   const atBottom=window.innerHeight+window.scrollY>=document.body.scrollHeight-80;
@@ -126,20 +130,22 @@ main.wrap{flex:1;padding-top:14px;padding-bottom:20px;max-width:760px}
      <h2>${esc(ti)}</h2>${body?`<p class="x">${esc(body)}</p>`:''}${fileBlock(m.f)}${link(m.l)}${m.auto?'':`<p class="by">${esc(m.n)}</p>`}</article>`}).join('');
   }else{
    let last='';list.innerHTML=msgs.map(m=>{const d=K.day(m.t);const sep=d!==last?`<p class="day">${d}</p>`:'';last=d;
-    const mine=me&&m.n===me.name&&!m.auto;
-    return sep+`<div class="bub${mine?' me':''}">${mine?'':`<p class="n" style="color:${m.auto?'#b9bbc1':nameCol(m.n)}">${m.auto?'KR Motorsport · automatic':esc(m.n)}</p>`}
-     ${m.x?`<p class="x">${esc(m.x)}</p>`:''}${fileBlock(m.f)}${link(m.l)}<p class="tm">${new Date(m.t).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})}${mine?' · You':''}</p></div>`}).join('');
+    const mine=(me&&m.n===me.name&&!m.auto)||m.pending;
+    return sep+`<div class="bub${mine?' me':''}${m.pending?' snd':''}">${mine?'':`<p class="n" style="color:${m.auto?'#b9bbc1':nameCol(m.n)}">${m.auto?'KR Motorsport · automatic':esc(m.n)}</p>`}
+     ${m.x?`<p class="x">${esc(m.x)}</p>`:''}${m.pf?`<p class="x">📎 ${esc(m.pf)}</p>`:''}${fileBlock(m.f)}${link(m.l)}<p class="tm">${m.pending?'Sending…':new Date(m.t).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})+(mine?' · You':'')}</p></div>`}).join('');
    if(atBottom||!render.done)window.scrollTo(0,document.body.scrollHeight);
   }
   render.done=true;
-  K.markSeen(c,msgs[msgs.length-1].t);
+  const lastReal=msgs.filter(m=>!m.pending).pop();if(lastReal)K.markSeen(c,lastReal.t);
   loadThumbs();
  }
  async function poll(){
   try{const d=await K.get('../',{a:'list',c,since});
    if(!d.ok){list.innerHTML=`<p class="empty">${d.error==='not allowed'?'You can\'t read this channel.':'Could not load messages.'}</p>`;return}
-   if(d.messages.length){const ids=new Set(msgs.map(m=>m.id));msgs=msgs.concat(d.messages.filter(m=>!ids.has(m.id))).sort((a,b)=>a.t-b.t);since=msgs.filter(m=>!m.news).reduce((a,m)=>Math.max(a,m.t),since)}
-   render();
+   if(!full){full=true;msgs=d.messages.concat(msgs.filter(m=>m.pending)).sort((a,b)=>a.t-b.t)}
+   else if(d.messages.length){const ids=new Set(msgs.map(m=>m.id));msgs=msgs.concat(d.messages.filter(m=>!ids.has(m.id))).sort((a,b)=>a.t-b.t)}
+   since=msgs.filter(m=>!m.news&&!m.pending).reduce((a,m)=>Math.max(a,m.t),since);
+   render();keep();
   }catch(e){if(!msgs.length)list.innerHTML=`<p class="empty">${e.message==='not connected'?'Channels are not connected yet.':'No connection. Trying again…'}</p>`}
  }
 
@@ -190,14 +196,19 @@ main.wrap{flex:1;padding-top:14px;padding-bottom:20px;max-width:760px}
   document.getElementById('pkx').onclick=()=>setPick(null);
   tx.addEventListener('input',()=>{tx.style.height='auto';tx.style.height=Math.min(tx.scrollHeight,160)+'px'});
   document.getElementById('sf').onsubmit=async e=>{e.preventDefault();const text=tx.value.trim();if(!text&&!picked)return;
-   sb.disabled=true;er.textContent=picked?'Sending file…':'';const team=ANN?document.getElementById('tm').value:'';
-   try{const r=picked?await K.upload('../',{code:me.code,c,text,team,file:picked}):await K.post('../',{a:'send',code:me.code,c,text,team});
-    if(r.ok&&picked){er.textContent='';setPick(null)}
-    if(r.ok){tx.value='';tx.style.height='auto';msgs.push(r.message);since=Math.max(since,r.message.t);render.done=false;render()}
-    else er.textContent=r.error==='wrong code'?'Your writer code is no longer valid. Unlock writing again in Channels.':r.error==='not allowed'?'You can\'t write in this channel.':r.error==='too big'?'This file is too big (max 10 MB).':r.error==='file type'?'This kind of file can\'t be sent. Use PDF, photos, Excel or Word.':'Not sent. Try again.';}
-   catch(x){er.textContent=x.message==='too big'?'This file is too big (max 10 MB).':x.message==='file type'?'This kind of file can\'t be sent. Use PDF, photos, Excel or Word.':'Not sent: no connection. Try again.'}
-   finally{sb.disabled=false;tx.focus()}};
+   er.textContent='';const team=ANN?document.getElementById('tm').value:'';const file=picked;
+   // show it straight away as "Sending…"; it is replaced by the real message when Google confirms
+   const tmp={id:'tmp'+Date.now(),t:Date.now(),c,n:me.name,x:text,l:'',team,auto:false,pin:false,pending:true,pf:file?(file.name||'Photo'):''};
+   msgs.push(tmp);tx.value='';tx.style.height='auto';if(file)setPick(null);render.done=false;render();
+   const drop=()=>{msgs=msgs.filter(m=>m!==tmp);render()};
+   try{const r=file?await K.upload('../',{code:me.code,c,text,team,file}):await K.post('../',{a:'send',code:me.code,c,text,team});
+    if(r.ok){msgs=msgs.filter(m=>m!==tmp&&m.id!==r.message.id);msgs.push(r.message);msgs.sort((a,b)=>a.t-b.t);since=Math.max(since,r.message.t);render();keep()}
+    else{drop();if(!tx.value)tx.value=text;if(file)setPick(file);
+    er.textContent=r.error==='wrong code'?'Your writer code is no longer valid. Unlock writing again in Channels.':r.error==='not allowed'?'You can\'t write in this channel.':r.error==='too big'?'This file is too big (max 10 MB).':r.error==='file type'?'This kind of file can\'t be sent. Use PDF, photos, Excel or Word.':'Not sent. Try again.';}}
+   catch(x){drop();if(!tx.value)tx.value=text;if(file)setPick(file);er.textContent=x.message==='too big'?'This file is too big (max 10 MB).':x.message==='file type'?'This kind of file can\'t be sent. Use PDF, photos, Excel or Word.':'Not sent: no connection. Try again.'}
+   finally{tx.focus()}};
  }
+ if(msgs.length)render();   // the phone's copy, at once
  composer();await poll();
  setInterval(()=>{if(document.visibilityState==='visible')poll()},ANN?60000:10000);
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')poll()});

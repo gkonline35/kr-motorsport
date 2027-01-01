@@ -31,7 +31,7 @@
   const app=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone?'app':b;return d+(app?' · '+app:'')}
  const approve=r=>{LS.set('kr-dev-ok',{until:Date.now()+GRACE,name:r.name||'',admin:!!r.admin});window.KR_ME={name:r.name||'',admin:!!r.admin};window.dispatchEvent(new Event('kr-me'))};
  if(okNow){   // let them in straight away; check again in the background
-  me().then(r=>{if(!r||!r.ok&&r.status!=='notready')return;if(r.status==='approved')approve(r);else if(r.status!=='notready'){LS.del('kr-dev-ok');location.reload()}}).catch(()=>{});
+  me().then(r=>{if(!r||!r.ok&&r.status!=='notready')return;if(r.status==='approved')approve(r);else if(r.status!=='notready'){LS.del('kr-dev-ok');try{Object.keys(localStorage).filter(k=>k.indexOf('kr-ch-cache-')===0).forEach(k=>localStorage.removeItem(k))}catch(e){}location.reload()}}).catch(()=>{});
   return}
  // ---- locked: show the access screen
  const root=document.documentElement;root.classList.add('kr-locked');

@@ -83,6 +83,11 @@
 .tpno{margin:8px 0 0;font-size:13px;color:var(--mute)}
 .exm{color:var(--kr-orange)}
 .tvw{overflow-x:auto;margin:8px 0 12px}
+.tvl{list-style:none;margin:0 0 12px;padding:0}
+.tvl li{display:flex;align-items:baseline;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:14.5px;line-height:1.3}
+.tvl .tvn{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.tvl .tvp{flex:none;font-weight:800;letter-spacing:.04em;color:var(--kr-blue);min-width:3.2em;text-align:right}
+.tvl .tvw2{flex:none;font-variant-numeric:tabular-nums;color:#c5c6cb;min-width:6.6em;text-align:right}
 .tvt{width:100%;border-collapse:collapse;font-size:14px}
 .tvt th{text-align:left;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);padding:6px 10px 6px 0;border-bottom:1px solid var(--line)}
 .tvt td{padding:8px 10px 8px 0;border-bottom:1px solid var(--line);vertical-align:top}
@@ -168,14 +173,20 @@
      ${g.note?`<p class="tpno">${esc(g.note)}</p>`:''}</div>`}).join('')}</div>`).join('')}
    ${TP.notes?`<p class="mu" style="margin-top:14px">${esc(TP.notes).replace(/\n/g,'<br>')}</p>`:''}${upd(TP)}</div></section>`:'';
  const sheetBtn=TSH?`<a class="btn ghost sm" href="${esc(TSH.url)}" target="_blank" rel="noopener">Open travel sheet ↗</a>`:'';
+ // one line per person: name · where they arrive · day and time (sorted by arrival, so pick-ups read top to bottom)
+ const arr=r=>{const a=String(r.arrival||''),m=a.match(/^(\d{1,2})\/(\d{1,2})\s*([A-Z]{3}\b)?\s*(\d{1,2}[:.]\d{2})?/);
+  const by=r.arrivalBy||'',car=by&&!/^(Flight|Train)$/i.test(by);
+  if(!m)return{k:'9',place:car?by:'',when:a.split('·')[0].trim()};
+  const d=m[1].padStart(2,'0'),mo=m[2].padStart(2,'0'),t=(m[4]||'').replace('.',':');
+  return{k:mo+d+(t||'99:99').padStart(5,'0'),place:m[3]||(car?by:by),when:d+'/'+mo+(t?' '+t:'')}};
+ const tvRows=rows=>rows.map(r=>Object.assign({},r,{_a:arr(r)})).sort((x,y)=>x._a.k<y._a.k?-1:x._a.k>y._a.k?1:0)
+  .map(r=>`<li><span class="tvn">${esc(r.name)}</span><span class="tvp">${esc(r._a.place||'–')}</span><span class="tvw2">${esc(r._a.when||'not set')}</span></li>`).join('');
  const TR=TV&&TV.rows&&TV.rows.length?TV.rows:null;
  const byCount=TR?Object.entries(TR.reduce((a,r)=>{const k=r.arrivalBy||'Not set';a[k]=(a[k]||0)+1;return a},{})).map(([k,n])=>`${n} ${k}`).join(' · '):'';
  const tvSum=TR?`<p class="hn">${TR.length} people</p><p class="mu">${esc(byCount)}</p>`:'';
  const tvFull=TR?`<section id="travellist" class="tps"><h2 class="sec">Who travels how${TV.example?' · <span class="exm">Example</span>':''}</h2><div class="panel box">
    <p class="tpt"><b>Total: ${TR.length} people</b>${TSH?` · from the travel sheet`:''}</p>
-   <div class="tvw"><table class="tvt"><thead><tr><th>Name</th><th>Team</th><th>Arrival</th><th>Return</th></tr></thead><tbody>
-   ${TR.map(r=>`<tr><td class="tvn">${esc(r.name)}</td><td>${esc(r.team||'')}</td><td>${r.arrivalBy?`<b>${esc(r.arrivalBy)}</b> `:''}${esc(r.arrival||'')}</td><td>${r.returnBy?`<b>${esc(r.returnBy)}</b> `:''}${esc(r.ret||'')}</td></tr>`).join('')}
-   </tbody></table></div>${sheetBtn}${upd(TV)}</div></section>`:'';
+   <ul class="tvl">${tvRows(TR)}</ul>${sheetBtn}${upd(TV)}</div></section>`:'';
  const travel0=TP?`<p class="hn">${esc(tpSum)}</p><a class="btn ghost sm" href="#travelplan">See the full plan ↓</a>${upd(TP)}`:Tr&&(Tr.file||Tr.text)?`${Tr.text?`<p>${esc(Tr.text).replace(/\n/g,'<br>')}</p>`:''}${fileLink(Tr.file?Tr:null)}${upd(Tr)}`:none;
  const travel=(TP||(Tr&&(Tr.file||Tr.text)))?travel0+(TR&&!TP?tvSum:'')+(TR?'<a class="btn ghost sm" href="#travellist">Who travels how ↓</a>':'')+sheetBtn:TR?tvSum+'<a class="btn ghost sm" href="#travellist">Who travels how ↓</a>'+sheetBtn:(sheetBtn?'<p class="mu">Not filled in yet.</p>'+sheetBtn:travel0);
  // groups: free practice (from the timetable), qualifying series and heat group, for each of our drivers

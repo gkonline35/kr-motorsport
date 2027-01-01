@@ -54,7 +54,9 @@
  const box=document.getElementById('chs'),wr=document.getElementById('wr'),me=document.getElementById('me');
  const first=s=>String(s||'').split('\n')[0];
  async function load(){
-  let d;try{d=await K.get('../',{a:'summary'})}catch(e){box.innerHTML='<p class="empty">Channels are not connected yet.</p>';return}
+  try{await K.summary('../',show)}catch(e){if(!K.cache.get('summary'))box.innerHTML='<p class="empty">No connection. Trying again…</p>'}
+ }
+ function show(d){
   if(!d.ok){box.innerHTML='<p class="empty">Could not load the channels. Try again later.</p>';return}
   box.innerHTML=K.ORDER.filter(c=>d.channels[c]).map(c=>{const C=K.CH[c],s=d.channels[c],m=s.last;
    const unread=m&&m.t>K.seen(c);

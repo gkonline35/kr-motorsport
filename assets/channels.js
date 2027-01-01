@@ -115,6 +115,15 @@
   const bin=atob(d.data),u8=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);
   const r={name:d.name,type:d.type,blob:new Blob([u8],{type:d.type})};r.url=URL.createObjectURL(r.blob);FC.set(id,r);return r;
  }
+ // ---- speed: keep the last answers on the phone and show them at once; the fresh answer follows (Google needs ~2 s)
+ const CK='kr-ch-cache-';
+ const cache={get(k){try{return JSON.parse(localStorage.getItem(CK+k)||'null')}catch(e){return null}},
+  set(k,v){try{localStorage.setItem(CK+k,JSON.stringify(v))}catch(e){}},
+  clear(){try{Object.keys(localStorage).filter(k=>k.indexOf(CK)===0).forEach(k=>localStorage.removeItem(k))}catch(e){}}};
+ async function summary(root,cb){
+  const old=cache.get('summary');if(old&&old.ok){try{cb(old,true)}catch(e){}}
+  const d=await get(root,{a:'summary'});if(d&&d.ok)cache.set('summary',d);cb(d,false);
+ }
  const fileCached=id=>FC.has(id)?FC.get(id).url:null;
  const preview=m=>m?(String(m.x||'').split('\n')[0]||(m.f?'📎 '+m.f.name:'')):'';
  const size=n=>n>=1048576?(n/1048576).toFixed(1).replace('.0','')+' MB':Math.max(1,Math.round(n/1024))+' KB';
@@ -132,5 +141,5 @@
  function day(t){const d=new Date(t),n=new Date();if(d.toDateString()===n.toDateString())return 'Today';
   const y=new Date(n);y.setDate(n.getDate()-1);if(d.toDateString()===y.toDateString())return 'Yesterday';
   return d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});}
- window.KRCH={CH,ORDER,url,get,post,writer,login,logout,canWrite,seen,markSeen,when,day,pass,upload,file,fileCached,preview,size,prepare,MAX_FILE};
+ window.KRCH={CH,ORDER,url,get,post,writer,login,logout,canWrite,seen,markSeen,when,day,pass,upload,file,fileCached,preview,size,prepare,MAX_FILE,cache,summary};
 })();

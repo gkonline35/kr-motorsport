@@ -300,11 +300,11 @@ document.querySelectorAll('a[aria-disabled="true"]').forEach(a=>a.addEventListen
  try{const d=window.KR_DEV||{};const r=await window.KRCH.post('../',{a:'devices',dev:d.id,key:d.key});if(r.ok){const n=r.devices.filter(x=>x.status==='Pending').length;const b=document.getElementById('phNew');if(n){b.textContent=n+' waiting';b.hidden=false}}}catch(e){}};
  show();window.addEventListener('kr-me',show)})();
 // latest message on the Channels / Announcements tile
-(async()=>{try{const K=window.KRCH;if(!(await K.url('../')))return;document.getElementById('chTile').hidden=false;const d=await K.get('../',{a:'summary'});if(!d.ok)return;
+(async()=>{try{const K=window.KRCH;if(!(await K.url('../')))return;document.getElementById('chTile').hidden=false;await K.summary('../',d=>{if(!d.ok)return;
  const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
  let best=null,unread=false;for(const c of ['team','announce','oknj','ok']){const s=d.channels[c];if(!s||!s.last)continue;if(s.last.t>K.seen(c))unread=true;if(!best||s.last.t>best.t)best=Object.assign({c},s.last)}
  if(best)document.getElementById('chLast').innerHTML='Latest: <b>'+esc((best.auto?'':best.n+' · ')+K.preview(best))+'</b> · '+K.when(best.t);
- document.getElementById('chNew').hidden=!unread;}catch(e){}})();
+ document.getElementById('chNew').hidden=!unread;})}catch(e){}})();
 </script>
 </body>
 </html>
