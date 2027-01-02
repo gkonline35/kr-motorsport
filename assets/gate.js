@@ -73,8 +73,15 @@
     try{const r=await request(n);if(r.ok){dev.name=n;LS.set('kr-device',dev);show(r.status==='approved'?'approved':r.status)}
      else{b.disabled=false;g.querySelector('#krErr').textContent=r.error==='too many'?'Too many open requests. Ask the team manager.':'Not sent. Try again.'}}
     catch(x){b.disabled=false;g.querySelector('#krErr').textContent='No connection. Try again.'}}},
-  pending:()=>{view(`<div class="wait"><i></i>Waiting for approval</div><p>Request sent${dev.name?' as <b>'+esc(dev.name)+'</b>':''} from this ${esc(phoneName())}. The team manager will approve it. This screen opens by itself once approved.</p><button class="gh" type="button" id="krAgain">Check again</button>`);
-   g.querySelector('#krAgain').onclick=()=>check();clearTimeout(timer);timer=setTimeout(check,20000)},
+  pending:()=>{view(`<div class="wait"><i></i>Waiting for approval</div><p>Request sent${dev.name?' as <b>'+esc(dev.name)+'</b>':''} from this ${esc(phoneName())}. The team manager will approve it. This screen opens by itself once approved.</p><p id="krNote"></p><button class="gh" type="button" id="krAgain">Check again</button>`);
+   g.querySelector('#krAgain').onclick=()=>check();
+   {// offer a notification for when the phone is approved (or not)
+    const n=g.querySelector('#krNote'),P=window.KRPUSH;
+    if(P&&P.supported()&&P.permission()==='default'){n.innerHTML='<button class="gh" type="button" id="krNotify">🔔 Notify me when I’m approved</button>';
+     g.querySelector('#krNotify').onclick=async()=>{const b=g.querySelector('#krNotify');b.disabled=true;b.textContent='…';
+      try{const r=await P.enable();n.textContent=r.ok?'✓ You’ll get a notification when the team manager decides.':'Notifications are off for this app.'}catch(e){n.textContent='Could not turn on notifications. Try again later.'}}}
+    else if(P&&P.supported()&&P.permission()==='granted'){P.enable().catch(()=>{});n.textContent='🔔 You’ll get a notification when the team manager decides.'}
+    else if(P&&P.ios&&!P.standalone())n.textContent='Tip: add this app to your Home Screen (Share → Add to Home Screen) to get a notification when you’re approved.';}clearTimeout(timer);timer=setTimeout(check,20000)},
   blocked:()=>view(`<p>This phone doesn't have access to the team area. If you think this is a mistake, ask the team manager.</p>`),
   notready:()=>view(`<p>Team access isn't set up yet. Please try again later.</p>`),
   error:()=>{view(`<p>Can't check this phone right now: no connection.</p><button type="button" id="krAgain">Try again</button>`);g.querySelector('#krAgain').onclick=()=>check()},

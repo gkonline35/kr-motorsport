@@ -62,6 +62,9 @@
    catch(e){b.innerHTML='<p>Could not turn on notifications. Check your connection and try again later.</p><button type="button" id="pOn">Try again</button>';
     document.getElementById('pOn').onclick=()=>{LS.set('kr-push-later',0);show()}}};
  }
+ // used by the "waiting for approval" screen: ask for notifications so the phone hears when it is approved
+ window.KRPUSH={supported:()=>supported(),permission:()=>window.Notification?Notification.permission:'default',ios:ios,standalone:standalone,
+  async enable(){const r=await Notification.requestPermission();if(r!=='granted')return{ok:false,error:r};await register();return{ok:true}}};
  const go=()=>{try{show()}catch(e){}};
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
  window.addEventListener('kr-me',()=>{if(window.Notification&&Notification.permission==='granted')register().catch(()=>{})});
