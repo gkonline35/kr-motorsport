@@ -40,11 +40,11 @@
  const st=document.createElement('style');
  st.textContent=`html.kr-locked body>*:not(#krGate){display:none!important}
 #krGate{position:fixed;inset:0;z-index:99;display:flex;align-items:center;justify-content:center;padding:20px;background:#161617;color:#f4f4f2;font-family:Inter,system-ui,sans-serif;overflow:auto}
-#krGate::before{content:"";position:absolute;top:0;left:0;width:26px;height:28px;background:linear-gradient(90deg,#b92630 0 33.4%,#f36527 0 66.7%,#59aee4 0)}
+#krGate::before{content:"";position:absolute;top:0;left:0;width:26px;height:28px;background:linear-gradient(90deg,#cd1719 0 33.4%,#f18628 0 66.7%,#fdc619 0)}
 #krGate .bx{width:100%;max-width:380px;display:flex;flex-direction:column;gap:14px}
-#krGate .e{font-weight:700;font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;color:#f36527;margin:0}
+#krGate .e{font-weight:700;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#cd1719;margin:0}#krGate .e b{font-weight:800}#krGate .e i{font-style:normal;font-weight:300}
 #krGate h1{margin:0;font-weight:800;text-transform:uppercase;letter-spacing:-.02em;font-size:40px;line-height:1;position:relative;padding-bottom:14px}
-#krGate h1::after{content:"";position:absolute;left:0;bottom:0;width:64px;height:4px;background:linear-gradient(90deg,#b92630 0 33.4%,#f36527 0 66.7%,#59aee4 0)}
+#krGate h1::after{content:"";position:absolute;left:0;bottom:0;width:64px;height:4px;background:linear-gradient(90deg,#cd1719 0 33.4%,#f18628 0 66.7%,#fdc619 0)}
 #krGate p{margin:0;font-size:15px;line-height:1.5;color:#c9cbd0}#krGate p b{color:#f4f4f2}
 #krGate label{font-size:14px;color:#8e9198}
 #krGate input{font:500 18px Inter,system-ui,sans-serif;padding:12px 14px;background:#1d1e21;color:#f4f4f2;border:1px solid #2c2e33;border-radius:2px;width:100%;box-sizing:border-box}
@@ -61,7 +61,7 @@
  const home=ds.home||'../',back=ds.back||'← Home';
  const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
  let g,timer=null;
- const view=html=>{if(!g)return;g.innerHTML=`<div class="bx" role="region" aria-live="polite"><p class="e">KR Motorsport</p><h1>Team</h1>${html}<a href="${home}">${back}</a></div>`};
+ const view=html=>{if(!g)return;g.innerHTML=`<div class="bx" role="region" aria-live="polite"><p class="e"><b>KR</b> <i>Motorsport</i></p><h1>Team</h1>${html}<a href="${home}">${back}</a></div>`};
  const S={
   checking:()=>view(`<p>Checking this phone…</p>`),
   none:()=>{view(`<p>This part of the app is for the KR Motorsport team. Ask for access once: the team manager approves this phone and from then on it opens straight away.</p>
@@ -111,11 +111,11 @@ function krLegacyLock(ds){
  const st=document.createElement('style');
  st.textContent=`html.kr-locked body>*:not(#krGate){display:none!important}
 #krGate{position:fixed;inset:0;z-index:99;display:flex;align-items:center;justify-content:center;padding:20px;background:#161617;color:#f4f4f2;font-family:Inter,system-ui,sans-serif}
-#krGate::before{content:"";position:absolute;top:0;left:0;width:26px;height:28px;background:linear-gradient(90deg,#b92630 0 33.4%,#f36527 0 66.7%,#59aee4 0)}
+#krGate::before{content:"";position:absolute;top:0;left:0;width:26px;height:28px;background:linear-gradient(90deg,#cd1719 0 33.4%,#f18628 0 66.7%,#fdc619 0)}
 #krGate form{width:100%;max-width:360px;display:flex;flex-direction:column;gap:14px}
-#krGate .e{font-weight:700;font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;color:#f36527;margin:0}
+#krGate .e{font-weight:700;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#cd1719;margin:0}#krGate .e b{font-weight:800}#krGate .e i{font-style:normal;font-weight:300}
 #krGate h1{margin:0;font-weight:800;text-transform:uppercase;letter-spacing:-.02em;font-size:40px;line-height:1;position:relative;padding-bottom:14px}
-#krGate h1::after{content:"";position:absolute;left:0;bottom:0;width:64px;height:4px;background:linear-gradient(90deg,#b92630 0 33.4%,#f36527 0 66.7%,#59aee4 0)}
+#krGate h1::after{content:"";position:absolute;left:0;bottom:0;width:64px;height:4px;background:linear-gradient(90deg,#cd1719 0 33.4%,#f18628 0 66.7%,#fdc619 0)}
 #krGate label{font-size:14px;color:#8e9198}
 #krGate input{font:700 28px Inter,system-ui,sans-serif;letter-spacing:.4em;text-align:center;padding:12px;background:#1d1e21;color:#f4f4f2;border:1px solid #2c2e33;border-radius:2px;width:100%}
 #krGate input:focus{outline:2px solid #fdc619;outline-offset:2px}
@@ -128,7 +128,7 @@ function krLegacyLock(ds){
  const home=ds.home||'../',back=ds.back||'← Home';
  const build=()=>{
   const g=document.createElement('div');g.id='krGate';
-  g.innerHTML=`<form autocomplete="off"><p class="e">KR Motorsport</p><h1>${TITLE}</h1>
+  g.innerHTML=`<form autocomplete="off"><p class="e"><b>KR</b> <i>Motorsport</i></p><h1>${TITLE}</h1>
    <label for="krPass">${LABEL}</label>
    <input id="krPass" type="password" inputmode="numeric" autocomplete="off" aria-describedby="krErr">
    <p class="err" id="krErr" role="alert"></p>
